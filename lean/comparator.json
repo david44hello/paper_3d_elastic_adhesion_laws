@@ -1,0 +1,30 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "AdhesionContactLaw.Paper.thm_1a_cohesive_virial",
+    "AdhesionContactLaw.Paper.thm_1a_horizontal_balance",
+    "AdhesionContactLaw.Paper.thm_1b_signorini_scaling",
+    "AdhesionContactLaw.Paper.thm_1c_jkr_scaling",
+    "AdhesionContactLaw.Paper.thm_1d_periodic_virial",
+    "AdhesionContactLaw.Paper.thm_2c_annulus_capacity_monotonicity",
+    "AdhesionContactLaw.Paper.thm_3b_ellipsoid_ceiling",
+    "AdhesionContactLaw.Paper.cor_1_conical_jkr",
+    "AdhesionContactLaw.Paper.thm_4a_gagliardo_floor",
+    "AdhesionContactLaw.Paper.thm_4b_deterministic_destruction",
+    "AdhesionContactLaw.Paper.thm_4b_stationary_expectation",
+    "AdhesionContactLaw.Paper.thm_4c_stiffness_subadditivity",
+    "AdhesionContactLaw.Paper.cor_2_spectral_moment_sandwich",
+    "AdhesionContactLaw.Paper.thm_5a_cohesive_envelope",
+    "AdhesionContactLaw.Paper.thm_5b_rigid_dmt_ellipsoid",
+    "AdhesionContactLaw.Paper.thm_5b_all_tabor_virial",
+    "AdhesionContactLaw.Paper.thm_6a_anisotropic_halfspace",
+    "AdhesionContactLaw.Paper.thm_6b_finite_thickness_layer"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
