@@ -54,6 +54,7 @@ public import AdhesionContactLaw.Paper.AnisotropicPressure
 public import AdhesionContactLaw.Paper.SymbolConvexity
 public import AdhesionContactLaw.Paper.StretchedCrystal
 public import AdhesionContactLaw.Paper.PhysicalLayer
+public import AdhesionContactLaw.Paper.StripFourier
 public import AdhesionContactLaw.Paper.IsotropicLayers
 public import AdhesionContactLaw.Paper.HomogeneousAnisotropic
 public import AdhesionContactLaw.Paper.SpectralDensity

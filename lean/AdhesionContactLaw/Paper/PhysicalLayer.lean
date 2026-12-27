@@ -97,9 +97,9 @@ theorem spectral_mono (F : R2 → ℂ) (q : R2) : Monotone (spectral F q) := by
 /-- Horizontal Fourier decomposition and synthesis, before solving a
 single mode. The lower direction allows limits of smooth depth profiles
 and nonnegative energy in the transverse and unused phase components.
-The upper direction synthesizes a family of attainable longitudinal
-energies. These are analytical inputs on trials. No stiffness, Airy
-equations, minima, derivatives or contact potentials occur in them. -/
+The upper bound requests a trial below each attainable longitudinal
+energy. The deduction from the strip Fourier transform is in
+`Paper/StripFourier.lean`. -/
 structure Separation (FS : FourierScaling2D) : Prop where
   measurable : ∀ u, FiniteField u → Measurable (FS.F u)
   analyze : ∀ (bond : Bool) {E κ H : ℝ}, 0 < E → 1 ≤ κ → κ < 7 → 0 < H →
@@ -111,7 +111,7 @@ structure Separation (FS : FourierScaling2D) : Prop where
     (∀ ξ, 0 < ξ → f ξ ∈ values bond κ ξ) →
     Integrable (fun q => spectral (FS.F u) q (f (‖q‖*H))) volume →
     ∃ F : Trial bond κ H u,
-      raw E κ H F.G = E/4 * ∫ q, spectral (FS.F u) q (f (‖q‖*H))
+      raw E κ H F.G ≤ E/4 * ∫ q, spectral (FS.F u) q (f (‖q‖*H))
 
 noncomputable def symbol (bond : Bool) (κ : ℝ) := if bond then Phi_bond κ else Phi_fric
 
@@ -179,7 +179,7 @@ theorem at_all_depths {FS : FourierScaling2D} (S : Separation FS)
   · intro hv
     apply IsLeast.csInf_eq
     obtain ⟨F,hF⟩ := upper hv
-    refine ⟨⟨F,hF.symm⟩,?_⟩
+    refine ⟨⟨F,le_antisymm (lower S hE hk h7 hH hu hmode F).2 hF⟩,?_⟩
     rintro _ ⟨G,rfl⟩
     exact (lower S hE hk h7 hH hu hmode G).2
 

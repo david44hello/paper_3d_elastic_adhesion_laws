@@ -280,15 +280,14 @@ The definitions and external hypotheses are in `Defs` under
   derives the energy by testing rescaled fields and obtains the full
   trace parabola by adding a flat punch and reversing that shift on
   each competitor.
-* `Paper/TorusMoments.lean` applies the two moment bounds to the
-  actual Fourier energy on the unit torus. Given weak derivatives in
-  Fourier coordinates, Parseval gives mean-square height, slope and
-  Laplacian directly from the zeroth, second and fourth moments.
 * **Corollary 2.** `Paper/SpectralDensity.lean` identifies the energy
   per area with the first radial spectral moment times E*/4, in the
   full-contact spectral model. `torus_energy_eq` treats the Fourier
   series, and `cor_2_full_energy` uses the two-dimensional spectral
   measure, with normalization included in that measure.
+  `Paper/TorusMoments.lean` gives the sandwich for the periodic
+  energy itself and identifies the three mean squares by Parseval
+  given the Fourier coefficients of the weak derivatives.
 
 ## Anisotropy and finite thickness
 
@@ -431,17 +430,48 @@ modal work. The variational route below does not use that input.
   compressible layers `bonded_isotropic` identifies the existing
   `U_slab_3D` on a tensor with that density. `symmetric_example` checks
   the density match on a concrete positive-definite tensor.
-* `PhysicalLayer.Separation` is the external horizontal Fourier
-  decomposition and synthesis input for general trials, before solving
-  the modes. Analysis allows limits of smooth depth profiles with a
-  nonnegative remainder for the unused components. Synthesis realizes
-  a continuous family of attainable longitudinal energy values when
-  the weighted integral is finite. This is an explicit assumption about
-  the Fourier transform, depth approximation and reconstruction on the
-  slab. The cited mode calculations alone do not prove this general
-  functional-analytic input. Lean proves the energy formula and
-  finiteness criterion for every positive thickness, then the height
-  derivative and virial law for the bulk infimum at a local minimum.
+* `Paper/StripFourier.lean` proves `PhysicalLayer.separation` from
+  `StripTransform`. The latter is the general horizontal Sobolev
+  transform of vector fields, independent of the constitutive law.
+  It uses two scalar Parseval identities for the symmetric gradient
+  and the divergence, smooth approximation of the one-dimensional
+  slices with fixed traces, and inverse transformation of continuous
+  longitudinal profiles with integrable strain. These analytic facts
+  are inputs. They involve no elastic energy, stiffness or minimization.
+  See the [Fourier–Plancherel transform and Sobolev spaces, §§4.2–4.3](https://www.dpmms.cam.ac.uk/~cmw50/resources/Part-II-AoF/AoFCh4.pdf#page=16)
+  for the underlying transform. The precise joint formulation for
+  the strip is given explicitly here.
+* In the frame along the horizontal frequency, rotate the complex
+  phase to make the normal trace real. The two real phases then have
+  normal traces equal to its modulus and zero. The two spatial
+  derivatives act by the frequency along that direction and by zero
+  perpendicular to it. After scaling depth, the two shear entries in
+  a given plane have the same phase. This gives the matrix in
+  `Phase.matrix` for the two squared norms, with frequency factor
+  `freqWeight`. Ordinary H¹ approximation in depth preserves the
+  fixed traces. For divergence-free fields approximate the normal
+  component in H² and use its derivative as the longitudinal component
+  with negative sign. For synthesis, reflect opposite frequencies by
+  conjugation. The horizontal displacement for the free base need
+  only have square-integrable gradient. Strain controls that gradient
+  by Korn's inequality. In scaled intervals of length at most one
+  this follows for the longitudinal pair from the vertical zero
+  trace, bounding W by W′ and X′ by X′−W and W. For longer intervals
+  partition into lengths between one and two. On each, test X′−W
+  against a rescaled smooth bump of integral one. Integration by parts
+  bounds the weighted mean of W by the norms of X and X′−W. Poincaré
+  bounds the remainder by the norm of W′, uniformly in the interval.
+  These explanations concern the transform input.
+* Lean applies those identities to the Lamé density, proves the
+  contribution of the transverse component nonnegative, rescales
+  arbitrary trace amplitudes (including zero), and passes the
+  pointwise bound to limits of the two phases. In the reverse
+  direction it constructs continuous Airy profiles and bounds both
+  strain moments even for a negative first Lamé parameter.
+  `bulk_formula`, `bulk_regular` and `bulk_virial` give the energy
+  formula, the finite-energy criterion, continuity and strict sign
+  of the derivative for nonzero traces, and the signed height law
+  for the three-dimensional minimum.
 * `Proofs/SmallFrequency.lean` gives both low-frequency limits.
   `Paper/IsotropicLayers.lean` takes measurable Fourier representatives
   and derives the dilation minimum from the full intersection topology

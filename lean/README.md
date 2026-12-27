@@ -24,7 +24,7 @@ The numerical suites are outside these proofs.
 | 4(b) | Loss of adhesion on a fixed patch | Positive density core, a dyadic increment bound or its expectation version, and the stated measurability hypotheses. |
 | 4(c) and 2(d) | Capacity, splitting and cross-talk | Potential theory, rearrangement and its equality case, quasi-continuity and shape differentiation where used. |
 | 5(a,b) | Strength, crossover and finite-range balance | Smooth density, distributional equilibrium and the patch estimates. The energy branch requires a nonpositive total potential. |
-| 6(a,b) | Crystals and finite thickness | Fourier, Green and boundary inputs, isotropic impedance for the example and horizontal Fourier separation for the two isotropic bases. The bonded three-dimensional argument also treats general positive-definite tensors. |
+| 6(a,b) | Crystals and finite thickness | Fourier, Green and boundary inputs, isotropic impedance for the example and the kinematic strip transform for the isotropic layers. The bonded three-dimensional argument also treats general positive-definite tensors. |
 
 ## Two results selected for comparison
 
@@ -234,7 +234,8 @@ identity for a charge measure from a compact trace representation,
 polar boundary and continuous isolated potentials. Absolute continuity
 of this measure with respect to area is outside that result. The older
 density formulation assumes the equilibrium measures and weak equations.
-The stretched crystal example uses the normal impedance of an isotropic
+The stretched crystal example uses the Fourier convolution input and
+the normal impedance of an isotropic
 half-space, with the tensor, ellipse, transformed compliance, variational
 stiffness and uniform release derived in the two `Stretched` modules.
 
@@ -243,8 +244,9 @@ Korn's inequality, continuity under dilation and the signed layer law.
 A separate attainment statement uses a Hilbert trace representation.
 For isotropic layers, `Proofs/ModeMinimum.lean` proves that the Airy
 solutions minimize the depth energy. Both Fourier multipliers and the
-bulk virial law follow given the general decomposition and synthesis of
-slab trials in `Paper/PhysicalLayer.lean`. The separate calculations
+bulk virial law follow from the general Sobolev transform for a strip.
+`Paper/StripFourier.lean` derives the variational separation in
+`Paper/PhysicalLayer.lean` from that input. The separate calculations
 assuming a modal work formula are superseded by this argument.
 The strong dilation limit transfers local minimality in the layer
 space to the dilation path (`Paper/IsotropicLayers.lean`).
@@ -273,7 +275,7 @@ lake comparator
 ```
 
 The library build includes the results in the table. The axiom
-command lists 67 declarations from those sections. The comparator
+command lists 70 declarations from those sections. The comparator
 checks the two target statements listed below.
 
 `RegistryChallenge.lean` holds only the two target types, with placeholder

@@ -165,3 +165,9 @@ public import AdhesionContactLaw
 #print axioms AdhesionContactLaw.PhysicalLayer.bonded_isotropic
 #check @AdhesionContactLaw.PhysicalLayer.virial
 #print axioms AdhesionContactLaw.PhysicalLayer.virial
+#check @AdhesionContactLaw.PhysicalLayer.bulk_formula
+#print axioms AdhesionContactLaw.PhysicalLayer.bulk_formula
+#check @AdhesionContactLaw.PhysicalLayer.bulk_regular
+#print axioms AdhesionContactLaw.PhysicalLayer.bulk_regular
+#check @AdhesionContactLaw.PhysicalLayer.bulk_virial
+#print axioms AdhesionContactLaw.PhysicalLayer.bulk_virial
