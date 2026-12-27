@@ -171,38 +171,55 @@ They specialize the following results to the normalizations used here.
 
 ## Scope of the larger library
 
-Further library theorems outside the two-theorem comparison cover:
-cohesive and Signorini identities (including `radial_ext_zero_eq_zero` and
-strict positivity in `Paper/Signorini.lean`), sharp-JKR two-parameter pullback,
-$C^1$ trace-curve construction (`Proofs/SharpCurve.lean`), and shifted-origin
-trace-derivative identification (`Paper/SharpJKR.lean`), real periodic-cell
-virial laws on $H^{1/2}(\mathbb{T}_1^2; \mathbb{R})$ with $C^1 \hookrightarrow H^{1/2}$
-and zero net load under gap clearance and domination of the derivative
-(`Paper/Periodic.lean`), the general patch decomposition,
-flat-punch pull-off laws, disk Kelvin–Laplace rigidity, and radial-average
-energy decrease (`Paper/FlatPunch.lean`, `Proofs/DiskKelvin.lean`,
-`Proofs/RadialDecomp.lean`), the annular onset equivalences, the two-axis
-minimum implication, the full subcritical patch ceiling for all $\alpha > 0$
-homogeneous profiles with actual $\mathcal{B}_2$ scale/modulus invariance and
-conical Corollary 1 (`Paper/Subcritical.lean`), the spherical double integral
-and continuous/q.e. trace coincidence (`Paper/OpenTrace.lean`), finite-cutoff
-roughness bounds and genuine Borel measurability of `unrestrictedEnergy` and
-`quasiRough` (`Proofs/MeasurableEnergy.lean`), bounded-set capacity finiteness,
-unit-bounded capacitary minimizers, rearrangement sandwich, q.e. disk rigidity,
-and disk-array radial-shift energy drop (`Proofs/BoundedCapacity.lean`,
-`Paper/CapacityRigidity.lean`), strength-fracture envelopes, crossover scales
-and rigid pull-off (`Paper/Crossover.lean`, `Paper/FiniteRange.lean`,
-`Paper/Rigid.lean`), isotropic finite-thickness layer virial laws without the
-$H/2$ premise and with far-field hydrostatic offset elimination
-(`Paper/LayerCleanup.lean`).
+The proofs beyond the two comparison targets are organized by the
+mathematical question they answer.
 
-For a homogeneous indenter the library constructs a contact measure
-at every positive indentation given the general trace and measure
-inputs in `Proofs/ObstacleBall.lean` and the inverse kernel. It proves
-the sharp-contact ray formula given local Friedrichs approximation,
-and the bounded-test equation for cohesive loading given smooth density.
-The cone trace energy follows from the classical nonadhesive cone
-solution and the flat punch.
+* **Equilibrium.** The cohesive and unilateral contact results include
+  the radial identity and positivity of the unilateral load
+  (`Paper/Signorini.lean`). For a continuous homogeneous indenter of
+  positive degree, continuously differentiable and strictly positive
+  away from the origin, the proof constructs a contact measure at every
+  positive indentation. It uses the critical Sobolev inequality, the
+  trace and measure inputs in `Proofs/ObstacleBall.lean`, and the inverse
+  kernel. The sharp-contact ray identity uses local Friedrichs
+  approximation. The trace curve and its derivative about a shifted
+  origin are in `Proofs/SharpCurve.lean` and `Paper/SharpJKR.lean`.
+  `Paper/Periodic.lean` treats the periodic virial law. The zero-load
+  observation requires gap clearance and domination of the derivative.
+* **Punches.** `Paper/PatchDecomposition.lean` gives the energy
+  decomposition. `Paper/FlatPunch.lean` treats pull-off and an
+  area-preserving outward shift of concentric rings.
+  `Proofs/DiskKelvin.lean` bounds the disk potential outside the disk
+  by its radius divided by distance from the center and proves
+  uniqueness given `RieszHalfSpace`. `Paper/ShapeConsequences.lean`
+  covers the annular onset equivalences and the implication from a
+  two-axis minimum.
+* **Subcritical patches.** `Paper/Subcritical.lean` gives the ceiling
+  on a bounded open patch of positive area for a nonnegative
+  continuous homogeneous profile of positive degree, continuously
+  differentiable off the origin, with positive roughness energy.
+  It uses patch, extension, Sobolev and Coulomb inputs. The scale and
+  modulus invariance result is for degree two. The cone energy in
+  Corollary 1 follows from the nonadhesive cone solution and the
+  flat punch.
+* **Roughness.** The spherical double integral is in `Paper/Sphere.lean`.
+  For data continuous on the closure of an open patch, the almost-everywhere
+  and quasi-everywhere trace energies coincide given
+  `QuasiRepresentativeInput` (`Paper/OpenTrace.lean`).
+  For a jointly measurable surface on a measurable patch of finite
+  positive area, `Proofs/MeasurableEnergy.lean` proves measurability
+  of `unrestrictedEnergy` given the critical Sobolev inequality.
+  Its result for `quasiRough` also requires an open patch, sample
+  paths continuous on the closure and `QuasiRepresentativeInput`.
+  `Proofs/BoundedCapacity.lean` and `Paper/CapacityRigidity.lean`
+  treat capacity bounds, equality for disks up to sets of zero capacity
+  and the energy change when the centers of disks move apart.
+* **Finite range.** The strength and fracture bounds, the two
+  crossover radii and rigid pull-off are in `Paper/Crossover.lean`,
+  `Paper/FiniteRange.lean` and `Paper/Rigid.lean`. The use of bounded
+  tests follows from smooth density and the distributional equation.
+  `Paper/LayerCleanup.lean` eliminates the constant pressure offset
+  given far-field decay.
 
 ### Disk rigidity
 
@@ -235,8 +252,7 @@ polar boundary and continuous isolated potentials. Absolute continuity
 of this measure with respect to area is outside that result. The older
 density formulation assumes the equilibrium measures and weak equations.
 The stretched crystal example uses the Fourier convolution input and
-the normal impedance of an isotropic
-half-space, with the tensor, ellipse, transformed compliance, variational
+the normal impedance of an isotropic half-space, with the tensor, ellipse, transformed compliance, variational
 stiffness and uniform release derived in the two `Stretched` modules.
 
 `Proofs/BondedSlab.lean` constructs the three strain forms and proves
@@ -250,8 +266,10 @@ bulk virial law follow from the general Sobolev transform for a strip.
 assuming a modal work formula are superseded by this argument.
 The strong dilation limit transfers local minimality in the layer
 space to the dilation path (`Paper/IsotropicLayers.lean`).
-The layer results include strict negativity for nonzero finite-energy traces at positive
-modulus and zero net volume for integrable incompressible bonded traces.
+For isotropic layers with positive modulus, the height derivative is
+strictly negative for finite-energy traces nonzero on a set of positive
+area. For a general bonded slab the result is nonpositivity.
+An integrable trace on an incompressible bonded layer has zero net volume.
 The [reading guide](WHAT_TO_READ.md#anisotropy-and-finite-thickness)
 describes the inputs and the precise scope of these results.
 
