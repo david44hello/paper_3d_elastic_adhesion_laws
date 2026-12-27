@@ -9,11 +9,13 @@ gives the background results, their scope and the named assumptions.
 axioms in paper order. Hypotheses occur in the statements themselves.
 The numerical suites are outside these proofs.
 
-Theorem 6(b) uses `StripTransform`, a named assumption combining
+For isotropic layers, the bulk form of Theorem 6(b) uses
+`StripTransform`, a named assumption combining
 Fourier–Plancherel identities on a strip, approximation in depth and
 reconstruction of displacement fields. No cited source states it in
 exactly this form. The energy minima and stiffness formulas are derived
-in Lean from that input.
+in Lean from that input. The bonded slab result for general tensors
+is independent of this assumption.
 
 | Result | Subject | Main inputs and scope |
 | --- | --- | --- |
@@ -292,7 +294,8 @@ space to the dilation path (`Paper/IsotropicLayers.lean`).
 For isotropic layers with positive modulus, the height derivative is
 strictly negative for finite-energy traces nonzero on a set of positive
 area. For a general bonded slab the result is nonpositivity.
-An integrable trace on an incompressible bonded layer has zero net volume.
+An integrable trace of finite layer energy on an incompressible
+bonded layer has zero net volume.
 The [reading guide](WHAT_TO_READ.md#anisotropy-and-finite-thickness)
 describes the inputs and the precise scope of these results.
 
