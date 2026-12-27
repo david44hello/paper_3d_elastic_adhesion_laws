@@ -54,10 +54,9 @@ This module and `Proofs/AnisoGreenAndSlab.lean` use the following results and in
    - `thm_6a_periodic_torus`: 1(d) anisotropic periodic energy per area `U_per_aniso` with exact
      $1/(2L)$ constant, $s^{-1}$ scaling, global minimizer attainment on $H^{1/2}(\mathbb{T}_1^2;\mathbb{R})$,
      concavity, countable exceptional set, and periodic virial sandwich/equality;
-   - `thm_6a_pythagorean_and_flat_punch`: 2(a) orthogonal Pythagorean decomposition with $v_\Omega = 1$
-     on $\Omega$, $d = d_0 - F/K$, and attainment of `U_rough_anisoENN` by $u_0$; 2(b) Hadamard–Kendall
-     identity (derived from `K_anisoENN_scale` + `K_anisoENN_translate`), pinned ceiling, and
-     star-shaped bound; 5(a)(i)-(ii) cohesive flat-punch envelope;
+   - `aniso_patch_parabola` supplies the signed-profile minimum for the sharp contact
+     results of `Paper/SharpLoad.lean`. The weak cohesive envelope is
+     `thm_6a_cohesive_strength` below.
    - `thm_6a_rigid_and_homogeneous_virial`: 5(b)(i) elasticity-independent rigid/DMT coarea ceiling
      (`thm_5b_rigid`) and 5(b)(ii) all-$\mu_T$ anisotropic cohesive homogeneous virial
      $U_{\mathrm{el}}^{\mathrm{aniso}}[u] - \alpha \int p h = 2 U_{\mathrm{adh}}[u]$.
@@ -2331,35 +2330,17 @@ lemma aniso_B_shift (FS : FourierScaling2D) {γ : R2 → ℝ} {γ_min : ℝ}
     ((integrable_aniso_cross_of_finiteField FS hγ_min hγ_meas hγ_ge hv hw).const_mul (c)),
     integral_const_mul]
 
-/-- **Theorem 6(a)(i) — 2(a) Complete Orthogonal Pythagorean Decomposition (with $v_\Omega = 1$ on $\Omega$,
-$d = d_0 - F/K$, and attainment of `U_rough_anisoENN` by $u_0$), 2(b) Hadamard–Kendall Identity &
-Pinned Flat-Punch Ceiling, and 5(a)(i)-(ii) Cohesive Flat-Punch Envelope — ALL TIED DIRECTLY TO
-`U_el_aniso`, `B_el_aniso`, and `K_anisoENN`!** -/
-theorem thm_6a_pythagorean_and_flat_punch {B : Type*} [MeasurableSpace B]
+/-- Cohesive envelope when both total pressure and work on the unit
+potential are supplied. For a weak equilibrium, the direct statement
+`thm_6a_cohesive_strength` below proves the needed work identity. -/
+theorem aniso_cohesive_estimate
     (FS : FourierScaling2D) {γ : R2 → ℝ} {γ_min : ℝ} (hγ_min : 0 < γ_min) (hγ_meas : Measurable γ)
     (hγ_ge : ∀ q, γ_min ≤ γ q)
-    (hγ_hom : ∀ lam : ℝ, 0 < lam → ∀ q : R2, γ (lam • q) = γ q)
     {Ω : Set R2} (hm : MeasurableSet Ω) (hf : volume Ω < ⊤)
     {w σ₀ K F_pull d : ℝ} (hw : 0 < w) (hK : 0 < K)
-    (hK_eq : K_anisoENN FS γ Ω = ENNReal.ofReal K)
     {v_Ω : R2 → ℝ} (hv_fin : FiniteField v_Ω)
-    (hv_tr : ∀ᵐ x ∂volume.restrict Ω, v_Ω x = 1)
     (hv_en : 2 * U_el_aniso γ (FS.F v_Ω) = K) :
-    -- (1) Theorem 2(a): Orthogonality, Pythagorean decomposition, d = d₀ - F/K, AND u₀ attains U_rough_anisoENN!
-    (∀ (u h : R2 → ℝ), FiniteField u →
-      (∀ᵐ x ∂volume.restrict Ω, u x = d - h x) →
-      (∀ v : R2 → ℝ, FiniteField v → (∀ᵐ x ∂volume.restrict Ω, v x = d - h x) →
-        U_el_aniso γ (FS.F u) ≤ U_el_aniso γ (FS.F v)) →
-      F_pull = -B_el_aniso γ (FS.F u) (FS.F v_Ω) →
-      let d₀ : ℝ := d + F_pull / K
-      let u₀ : R2 → ℝ := fun x => u x + (F_pull / K) * v_Ω x
-      d = d₀ - F_pull / K ∧
-      (∀ᵐ x ∂volume.restrict Ω, u₀ x = d₀ - h x) ∧
-      B_el_aniso γ (FS.F u₀) (FS.F v_Ω) = 0 ∧
-      U_el_aniso γ (FS.F u) = U_el_aniso γ (FS.F u₀) + F_pull ^ 2 / (2 * K) ∧
-      U_rough_anisoENN FS γ Ω h = ENNReal.ofReal (U_el_aniso γ (FS.F u₀))) ∧
-    -- (2) Theorem 5(a)(i)-(ii): Cohesive flat-punch envelope deriving F ≤ σ₀|Ω| and U ≤ w|Ω| directly!
-    (0 ≤ F_pull → ∀ (u p : R2 → ℝ) (φ : ℝ → ℝ), FiniteField u →
+    0 ≤ F_pull → ∀ (u p : R2 → ℝ) (φ : ℝ → ℝ), FiniteField u →
       Integrable p (volume.restrict Ω) →
       Integrable (fun x => φ (u x - d)) (volume.restrict Ω) →
       F_pull = -B_el_aniso γ (FS.F u) (FS.F v_Ω) →
@@ -2367,243 +2348,33 @@ theorem thm_6a_pythagorean_and_flat_punch {B : Type*} [MeasurableSpace B]
       (∀ x ∈ Ω, p x ≤ σ₀) →
       U_el_aniso γ (FS.F u) + ∫ x in Ω, φ (u x - d) ≤ 0 →
       (∀ x ∈ Ω, -w ≤ φ (u x - d)) →
-      F_pull ≤ min (σ₀ * volume.real Ω) (Real.sqrt (2 * w * K * volume.real Ω))) ∧
-    -- (3) Theorem 2(b): Hadamard–Kendall identity (DERIVED from K_anisoENN_scale + translate!),
-    --     pinned positive-projection ceiling, and star-shaped bound F_pull ≤ F_EB(w, K, |Ω|)!
-    (0 ≤ F_pull → F_pull = K * (-d) →
-      ∀ (μB : Measure B) (pos normal : B → R2) (G_loc : B → ℝ),
-        (∀ s, 0 ≤ G_loc s) → (∀ s, G_loc s ≤ w) →
-        (∀ x₀ : R2, Integrable (fun s => G_loc s * inner ℝ (pos s - x₀) (normal s)) μB) →
-        (∀ x₀ : R2, Integrable (fun s => max (inner ℝ (pos s - x₀) (normal s)) 0) μB) →
-        (∀ x₀ : R2, HasDerivAt (flatEnergy_aniso FS γ Ω x₀ d)
-          (∫ s : B, G_loc s * inner ℝ (pos s - x₀) (normal s) ∂μB) 1) →
-        (∀ x₀ : R2, F_pull ^ 2 / (2 * K) =
-          ∫ s : B, G_loc s * inner ℝ (pos s - x₀) (normal s) ∂μB) ∧
-        F_pull ≤ projectionCeiling w K μB pos normal ∧
-        (∀ x₀ : R2, (∀ s, 0 ≤ inner ℝ (pos s - x₀) (normal s)) →
-          (1 / 2 : ℝ) * (∫ s : B, inner ℝ (pos s - x₀) (normal s) ∂μB) = volume.real Ω →
-          F_pull ≤ F_EB w K (volume.real Ω))) := by
+      F_pull ≤ min (σ₀ * volume.real Ω) (Real.sqrt (2 * w * K * volume.real Ω)) := by
   have hγ_pos : ∀ q, 0 < γ q := fun q => lt_of_lt_of_le hγ_min (hγ_ge q)
   have hv_int := integrable_aniso_of_finiteField FS hγ_min hγ_meas hγ_ge hv_fin
   have hfin_Ω : IsFiniteMeasure (volume.restrict Ω) := ⟨by rw [Measure.restrict_apply_univ]; exact hf⟩
-  -- Euler–Lagrange orthogonality of v_Ω against any η = 0 on Ω!
-  have hv_EL : ∀ η : R2 → ℝ, FiniteField η → (∀ᵐ x ∂volume.restrict Ω, η x = 0) →
-      B_el_aniso γ (FS.F v_Ω) (FS.F η) = 0 := by
-    intro η hη hη0
-    by_contra hne
-    set t : ℝ := -B_el_aniso γ (FS.F v_Ω) (FS.F η) / (2 * U_el_aniso γ (FS.F η) + 1)
-    have hUη := U_el_aniso_nonneg hγ_pos (FS.F η)
-    have hw_ff := hv_fin.shift hη t
-    have hw_tr : ∀ᵐ x ∂volume.restrict Ω, v_Ω x + t * η x = 1 := by
-      filter_upwards [hv_tr, hη0] with x h1 h2; rw [h1, h2]; ring
-    have hK_le : K_anisoENN FS γ Ω ≤ ENNReal.ofReal (2 * U_el_aniso γ (FS.F (fun x => v_Ω x + t * η x))) := by
-      have h1 : K_anisoENN FS γ Ω ≤ 2 * ENNReal.ofReal (U_el_aniso γ (FS.F (fun x => v_Ω x + t * η x))) :=
-        mul_le_mul_of_nonneg_left (iInf_le_of_le _ (iInf_le_of_le hw_ff (iInf_le_of_le hw_tr
-          (iInf_le _ (integrable_aniso_of_finiteField FS hγ_min hγ_meas hγ_ge hw_ff))))) bot_le
-      rwa [show 2 * ENNReal.ofReal (U_el_aniso γ (FS.F (fun x => v_Ω x + t * η x))) =
-        ENNReal.ofReal (2 * U_el_aniso γ (FS.F (fun x => v_Ω x + t * η x))) by
-        rw [ENNReal.ofReal_mul (by norm_num)]; norm_num] at h1
-    rw [hK_eq] at hK_le
-    have hreal := (ENNReal.ofReal_le_ofReal_iff (by linarith [U_el_aniso_nonneg hγ_pos (FS.F (fun x => v_Ω x + t * η x))])).mp hK_le
-    have hexp := U_el_aniso_add_smul FS hγ_pos hv_fin hη t hv_int
-      (integrable_aniso_of_finiteField FS hγ_min hγ_meas hγ_ge hη)
-      (integrable_aniso_cross_of_finiteField FS hγ_min hγ_meas hγ_ge hv_fin hη)
-    have hEq_t : t * (2 * U_el_aniso γ (FS.F η) + 1) = -B_el_aniso γ (FS.F v_Ω) (FS.F η) :=
-      div_mul_cancel₀ _ (by linarith)
-    have h0_le : 0 ≤ t * B_el_aniso γ (FS.F v_Ω) (FS.F η) + t ^ 2 * U_el_aniso γ (FS.F η) := by linarith
-    have hmul := mul_nonneg h0_le (sq_nonneg (2 * U_el_aniso γ (FS.F η) + 1))
-    have hsimp : (t * B_el_aniso γ (FS.F v_Ω) (FS.F η) + t ^ 2 * U_el_aniso γ (FS.F η)) *
-        (2 * U_el_aniso γ (FS.F η) + 1) ^ 2 =
-        -(B_el_aniso γ (FS.F v_Ω) (FS.F η)) ^ 2 * (U_el_aniso γ (FS.F η) + 1) := by
-      have h1 := congrArg (fun z => z * B_el_aniso γ (FS.F v_Ω) (FS.F η) * (2 * U_el_aniso γ (FS.F η) + 1)) hEq_t
-      have h2 := congrArg (fun z => z ^ 2 * U_el_aniso γ (FS.F η)) hEq_t
-      linarith
-    rw [hsimp] at hmul
-    nlinarith [sq_pos_of_ne_zero hne]
-  refine ⟨?_, ?_, ?_⟩
-  · -- (1) Theorem 2(a): Orthogonality, Pythagorean decomposition, d = d₀ - F/K, AND u₀ attains U_rough_anisoENN!
-    intro u h hu hu_tr hu_min hF_eq d₀ u₀
-    have hint_u := integrable_aniso_of_finiteField FS hγ_min hγ_meas hγ_ge hu
-    have hint_uv := integrable_aniso_cross_of_finiteField FS hγ_min hγ_meas hγ_ge hu hv_fin
-    have hu₀_ff : FiniteField u₀ := hu.shift hv_fin (F_pull / K)
-    have hu₀_tr : ∀ᵐ x ∂volume.restrict Ω, u₀ x = d₀ - h x := by
-      filter_upwards [hu_tr, hv_tr] with x h1 h2; dsimp only [u₀, d₀]; rw [h1, h2]; ring
-    have hB_lin : ∀ (w_test : R2 → ℝ), FiniteField w_test →
-        B_el_aniso γ (FS.F u₀) (FS.F w_test) =
-        B_el_aniso γ (FS.F u) (FS.F w_test) + (F_pull / K) * B_el_aniso γ (FS.F v_Ω) (FS.F w_test) := by
-      intro w_test hw_test
-      exact aniso_B_shift FS hγ_min hγ_meas hγ_ge hu hv_fin hw_test (F_pull / K)
-    have horth : B_el_aniso γ (FS.F u₀) (FS.F v_Ω) = 0 := by
-      rw [hB_lin v_Ω hv_fin, B_el_aniso_self, hv_en, show B_el_aniso γ (FS.F u) (FS.F v_Ω) = -F_pull by linarith]
-      field_simp [hK.ne']; ring
-    have hexp := U_el_aniso_add_smul FS hγ_pos hu hv_fin (F_pull / K) hint_u hv_int hint_uv
-    have hpyth : U_el_aniso γ (FS.F u) = U_el_aniso γ (FS.F u₀) + F_pull ^ 2 / (2 * K) := by
-      change U_el_aniso γ (FS.F u₀) = U_el_aniso γ (FS.F u) +
-          (F_pull / K) * B_el_aniso γ (FS.F u) (FS.F v_Ω) + (F_pull / K) ^ 2 * U_el_aniso γ (FS.F v_Ω) at hexp
-      have hUv : U_el_aniso γ (FS.F v_Ω) = K / 2 := by linarith
-      rw [hUv, show B_el_aniso γ (FS.F u) (FS.F v_Ω) = -F_pull by linarith] at hexp
-      have halg : (F_pull / K) * (-F_pull) + (F_pull / K) ^ 2 * (K / 2) = -(F_pull ^ 2 / (2 * K)) := by
-        field_simp [hK.ne']; ring
-      linarith
-    -- Euler–Lagrange orthogonality of u (hence u₀) against any η = 0 on Ω!
-    have hu_EL : ∀ η : R2 → ℝ, FiniteField η → (∀ᵐ x ∂volume.restrict Ω, η x = 0) →
-        B_el_aniso γ (FS.F u) (FS.F η) = 0 := by
-      intro η hη hη0
-      by_contra hne
-      set t : ℝ := -B_el_aniso γ (FS.F u) (FS.F η) / (2 * U_el_aniso γ (FS.F η) + 1)
-      have hUη := U_el_aniso_nonneg hγ_pos (FS.F η)
-      have hle := hu_min (fun x => u x + t * η x) (hu.shift hη t) (by
-        filter_upwards [hu_tr, hη0] with x h1 h2; rw [h1, h2]; ring)
-      have hexp' := U_el_aniso_add_smul FS hγ_pos hu hη t hint_u
-        (integrable_aniso_of_finiteField FS hγ_min hγ_meas hγ_ge hη)
-        (integrable_aniso_cross_of_finiteField FS hγ_min hγ_meas hγ_ge hu hη)
-      have hEq_t : t * (2 * U_el_aniso γ (FS.F η) + 1) = -B_el_aniso γ (FS.F u) (FS.F η) :=
-        div_mul_cancel₀ _ (by linarith)
-      have h0_le : 0 ≤ t * B_el_aniso γ (FS.F u) (FS.F η) + t ^ 2 * U_el_aniso γ (FS.F η) := by linarith
-      have hmul := mul_nonneg h0_le (sq_nonneg (2 * U_el_aniso γ (FS.F η) + 1))
-      have hsimp : (t * B_el_aniso γ (FS.F u) (FS.F η) + t ^ 2 * U_el_aniso γ (FS.F η)) *
-          (2 * U_el_aniso γ (FS.F η) + 1) ^ 2 =
-          -(B_el_aniso γ (FS.F u) (FS.F η)) ^ 2 * (U_el_aniso γ (FS.F η) + 1) := by
-        have h1 := congrArg (fun z => z * B_el_aniso γ (FS.F u) (FS.F η) * (2 * U_el_aniso γ (FS.F η) + 1)) hEq_t
-        have h2 := congrArg (fun z => z ^ 2 * U_el_aniso γ (FS.F η)) hEq_t
-        linarith
-      rw [hsimp] at hmul
-      nlinarith [sq_pos_of_ne_zero hne]
-    -- Prove u₀ attains U_rough_anisoENN FS γ Ω h!
-    have hatt_rough : U_rough_anisoENN FS γ Ω h = ENNReal.ofReal (U_el_aniso γ (FS.F u₀)) := by
-      unfold U_rough_anisoENN
-      apply le_antisymm
-      · exact iInf_le_of_le d₀ (iInf_le_of_le u₀ (iInf_le_of_le hu₀_ff (iInf_le_of_le hu₀_tr
-          (iInf_le _ (integrable_aniso_of_finiteField FS hγ_min hγ_meas hγ_ge hu₀_ff)))))
-      · refine le_iInf fun d' => le_iInf fun v => le_iInf fun hv => le_iInf fun hv_tr' => le_iInf fun _ => ?_
-        apply ENNReal.ofReal_le_ofReal
-        -- Write v = u₀ + (d' - d₀) * v_Ω + η where η = 0 on Ω!
-        let w_diff : R2 → ℝ := fun x => v x - u₀ x
-        have hw_ff : FiniteField w_diff := by
-          have := hv.shift hu₀_ff (-1); simpa only [neg_one_mul, ← sub_eq_add_neg] using this
-        let η : R2 → ℝ := fun x => w_diff x - (d' - d₀) * v_Ω x
-        have hη_ff : FiniteField η := by
-          have := hw_ff.shift hv_fin (-(d' - d₀))
-          simpa only [neg_mul, ← sub_eq_add_neg] using this
-        have hη0 : ∀ᵐ x ∂volume.restrict Ω, η x = 0 := by
-          filter_upwards [hv_tr', hu₀_tr, hv_tr] with x h1 h2 h3
-          dsimp only [η, w_diff]; rw [h1, h2, h3]; ring
-        have hB_η : B_el_aniso γ (FS.F u₀) (FS.F η) = 0 := by
-          rw [hB_lin η hη_ff, hu_EL η hη_ff hη0, hv_EL η hη_ff hη0]; ring
-        have hB_w : B_el_aniso γ (FS.F u₀) (FS.F w_diff) = 0 := by
-          have hae_w : w_diff =ᵐ[volume] fun x => (d' - d₀) * v_Ω x + 1 * η x :=
-            Eventually.of_forall fun x => by dsimp only [η]; ring
-          have hlin := FS.linear_ae (d' - d₀) 1 v_Ω η hv_fin hη_ff
-          have hzero_ff : FiniteField (0 : R2 → ℝ) := ⟨measurable_const, MemLp.zero, by simp [gagliardoEnergyENN]⟩
-          have hff_rhs : FiniteField (fun x => (d' - d₀) * v_Ω x + 1 * η x) := by
-            have h1 : FiniteField (fun x => (d' - d₀) * v_Ω x) := by
-              have h2 : (fun x => (d' - d₀) * v_Ω x) = fun x => 0 + (d' - d₀) * v_Ω x := by ext x; ring
-              rw [h2]; exact hzero_ff.shift hv_fin _
-            exact h1.shift hη_ff 1
-          have hF_w : FS.F w_diff =ᵐ[volume] fun q => ((d' - d₀ : ℝ) : ℂ) * FS.F v_Ω q + FS.F η q := by
-            filter_upwards [FS.congr_ae hw_ff hff_rhs hae_w, hlin] with q h1 h2
-            rw [h1, h2]; simp
-          unfold B_el_aniso
-          have hcongr : (∫ q : R2, (1 / (2 * Real.pi) ^ 2) * (‖q‖ / γ q) * (FS.F u₀ q * star (FS.F w_diff q)).re) =
-              ∫ q : R2, ((d' - d₀) * ((1 / (2 * Real.pi) ^ 2) * (‖q‖ / γ q) * (FS.F u₀ q * star (FS.F v_Ω q)).re) +
-                (1 / (2 * Real.pi) ^ 2) * (‖q‖ / γ q) * (FS.F u₀ q * star (FS.F η q)).re) := by
-            refine integral_congr_ae ?_
-            filter_upwards [hF_w] with q hq
-            rw [hq, star_add, star_mul, Complex.star_def, Complex.conj_ofReal, mul_add, Complex.add_re]
-            have hre : (FS.F u₀ q * ((starRingEnd ℂ) (FS.F v_Ω q) * ((d' - d₀ : ℝ) : ℂ))).re =
-                (d' - d₀) * (FS.F u₀ q * (starRingEnd ℂ) (FS.F v_Ω q)).re := by
-              rw [← mul_assoc, mul_comm _ ((d' - d₀ : ℝ) : ℂ), Complex.re_ofReal_mul]
-            rw [hre, ← Complex.star_def]; ring
-          rw [hcongr, integral_add
-            ((integrable_aniso_cross_of_finiteField FS hγ_min hγ_meas hγ_ge hu₀_ff hv_fin).const_mul _)
-            (integrable_aniso_cross_of_finiteField FS hγ_min hγ_meas hγ_ge hu₀_ff hη_ff),
-            integral_const_mul]
-          change (d' - d₀) * B_el_aniso γ (FS.F u₀) (FS.F v_Ω) + B_el_aniso γ (FS.F u₀) (FS.F η) = 0
-          rw [horth, hB_η]; ring
-        have hv_eq : v =ᵐ[volume] fun x => u₀ x + 1 * w_diff x :=
-          Eventually.of_forall fun x => by dsimp only [w_diff]; ring
-        have hexp_v := U_el_aniso_add_smul FS hγ_pos hu₀_ff hw_ff 1
-          (integrable_aniso_of_finiteField FS hγ_min hγ_meas hγ_ge hu₀_ff)
-          (integrable_aniso_of_finiteField FS hγ_min hγ_meas hγ_ge hw_ff)
-          (integrable_aniso_cross_of_finiteField FS hγ_min hγ_meas hγ_ge hu₀_ff hw_ff)
-        rw [← U_el_aniso_congr_ae FS γ hv (hu₀_ff.shift hw_ff 1) hv_eq, hB_w] at hexp_v
-        linarith [U_el_aniso_nonneg hγ_pos (FS.F w_diff)]
-    exact ⟨by dsimp only [d₀]; ring, hu₀_tr, horth, hpyth, hatt_rough⟩
-  · -- (2) Theorem 5(a)(i)-(ii): Derive F ≤ σ₀|Ω| and U ≤ w|Ω|, then Cauchy–Schwarz!
-    intro hF u p φ hu hint_p hint_φ hF_inner hF_int hp_le hPi_le hφ_ge
-    have hF_str : F_pull ≤ σ₀ * volume.real Ω := by
-      rw [hF_int]
-      calc (∫ x in Ω, p x) ≤ ∫ _x in Ω, σ₀ :=
-            integral_mono_ae hint_p (integrable_const σ₀) ((ae_restrict_mem hm).mono hp_le)
-        _ = σ₀ * volume.real Ω := by rw [setIntegral_const, smul_eq_mul, mul_comm]
-    have hU_le : U_el_aniso γ (FS.F u) ≤ w * volume.real Ω := by
-      have hφ_lb : -w * volume.real Ω ≤ ∫ x in Ω, φ (u x - d) := by
-        calc -w * volume.real Ω = ∫ _x in Ω, (-w : ℝ) := by rw [setIntegral_const, smul_eq_mul, mul_comm]
-          _ ≤ ∫ x in Ω, φ (u x - d) :=
-              integral_mono_ae (integrable_const (-w)) hint_φ ((ae_restrict_mem hm).mono hφ_ge)
-      linarith
-    apply le_min hF_str
-    have hcs := B_el_aniso_cauchy_schwarz FS hγ_pos hu hv_fin
-      (integrable_aniso_of_finiteField FS hγ_min hγ_meas hγ_ge hu) hv_int
-      (integrable_aniso_cross_of_finiteField FS hγ_min hγ_meas hγ_ge hu hv_fin)
-    rw [show B_el_aniso γ (FS.F u) (FS.F v_Ω) = -F_pull by linarith, neg_sq] at hcs
-    have h2v : 4 * U_el_aniso γ (FS.F u) * U_el_aniso γ (FS.F v_Ω) = 2 * K * U_el_aniso γ (FS.F u) := by
-      have : U_el_aniso γ (FS.F v_Ω) = K / 2 := by linarith
-      rw [this]; ring
-    have h2w : 2 * K * U_el_aniso γ (FS.F u) ≤ 2 * w * K * volume.real Ω := by
-      have hmul := mul_le_mul_of_nonneg_left hU_le (by positivity : 0 ≤ 2 * K); linarith
-    exact (Real.le_sqrt hF (by positivity)).mpr (by linarith)
-  · -- (3) Theorem 2(b): Derive Hadamard–Kendall from K_anisoENN_scale + K_anisoENN_translate!
-    intro hF hFd μB pos normal G_loc hG_nn hG_le hint_G hint_pos hHad
-    have hHK : ∀ x₀ : R2, F_pull ^ 2 / (2 * K) =
-        ∫ s : B, G_loc s * inner ℝ (pos s - x₀) (normal s) ∂μB := by
-      intro x₀
-      have hflat_lin : ∀ lam : ℝ, 0 < lam →
-          flatEnergy_aniso FS γ Ω x₀ d lam = lam * ((1 / 2 : ℝ) * K * d ^ 2) := by
-        intro lam hlam
-        unfold flatEnergy_aniso
-        have hset : (fun x : R2 => x₀ + lam • (x - x₀)) '' Ω =
-            (fun y : R2 => y + x₀) '' ((fun z : R2 => lam • z) '' ((fun x : R2 => x + (-x₀)) '' Ω)) := by
-          ext y; simp only [Set.mem_image]
-          constructor
-          · rintro ⟨x, hxΩ, rfl⟩
-            exact ⟨lam • (x + (-x₀)), ⟨x + (-x₀), ⟨x, hxΩ, rfl⟩, rfl⟩, by rw [← sub_eq_add_neg]; abel⟩
-          · rintro ⟨_, ⟨_, ⟨x, hxΩ, rfl⟩, rfl⟩, rfl⟩
-            exact ⟨x, hxΩ, by rw [← sub_eq_add_neg]; abel⟩
-        rw [hset, K_anisoENN_translate, K_anisoENN_scale FS hγ_pos hγ_hom _ hlam,
-          K_anisoENN_translate, hK_eq, ← ENNReal.ofReal_mul hlam.le,
-          ENNReal.toReal_ofReal (by positivity)]; ring
-      have hd_flat : HasDerivAt (flatEnergy_aniso FS γ Ω x₀ d) ((1 / 2 : ℝ) * K * d ^ 2) 1 := by
-        have hlin : HasDerivAt (fun lam : ℝ => lam * ((1 / 2 : ℝ) * K * d ^ 2)) ((1 / 2 : ℝ) * K * d ^ 2) 1 := by
-          simpa using (hasDerivAt_id (1 : ℝ)).mul_const ((1 / 2 : ℝ) * K * d ^ 2)
-        refine hlin.congr_of_eventuallyEq ?_
-        filter_upwards [Ioi_mem_nhds zero_lt_one] with lam hlam; exact hflat_lin lam hlam
-      have heq := hd_flat.unique (hHad x₀)
-      have hFK : F_pull ^ 2 / (2 * K) = (1 / 2 : ℝ) * K * d ^ 2 := by rw [hFd]; field_simp [hK.ne']
-      linarith
-    have hle_each : ∀ x₀ : R2, F_pull ≤ Real.sqrt (4 * w * K * A_plus μB pos normal x₀) := by
-      intro x₀
-      have h1 := hHK x₀
-      have hle_int : ∫ s : B, G_loc s * inner ℝ (pos s - x₀) (normal s) ∂μB ≤
-          w * ∫ s : B, max (inner ℝ (pos s - x₀) (normal s)) 0 ∂μB := by
-        rw [← integral_const_mul]
-        refine integral_mono (hint_G x₀) ((hint_pos x₀).const_mul w) fun s => ?_
-        exact (mul_le_mul_of_nonneg_left (le_max_left _ _) (hG_nn s)).trans
-          (mul_le_mul_of_nonneg_right (hG_le s) (le_max_right _ _))
-      have hsq : F_pull ^ 2 ≤ 4 * w * K * A_plus μB pos normal x₀ := by
-        unfold A_plus
-        have h2 : F_pull ^ 2 / (2 * K) ≤
-            2 * w * ((1 / 2) * ∫ s : B, max (inner ℝ (pos s - x₀) (normal s)) 0 ∂μB) := by linarith
-        have hmul := mul_le_mul_of_nonneg_left h2 (by positivity : 0 ≤ 2 * K)
-        have hcancel : 2 * K * (F_pull ^ 2 / (2 * K)) = F_pull ^ 2 := by field_simp [hK.ne']
-        linarith
-      have hAp_nn : 0 ≤ A_plus μB pos normal x₀ :=
-        mul_nonneg (by norm_num) (integral_nonneg fun s => le_max_right _ _)
-      exact (Real.le_sqrt hF (by positivity)).mpr hsq
-    refine ⟨hHK, le_ciInf hle_each, fun x₀ hstar hdiv => ?_⟩
-    have hA_eq : A_plus μB pos normal x₀ = volume.real Ω := by
-      unfold A_plus; simp_rw [fun s => max_eq_left (hstar s)]; exact hdiv
-    simpa only [hA_eq, F_EB] using hle_each x₀
+  intro hF u p φ hu hint_p hint_φ hF_inner hF_int hp_le hPi_le hφ_ge
+  have hF_str : F_pull ≤ σ₀ * volume.real Ω := by
+    rw [hF_int]
+    calc (∫ x in Ω, p x) ≤ ∫ _x in Ω, σ₀ :=
+          integral_mono_ae hint_p (integrable_const σ₀) ((ae_restrict_mem hm).mono hp_le)
+      _ = σ₀ * volume.real Ω := by rw [setIntegral_const, smul_eq_mul, mul_comm]
+  have hU_le : U_el_aniso γ (FS.F u) ≤ w * volume.real Ω := by
+    have hφ_lb : -w * volume.real Ω ≤ ∫ x in Ω, φ (u x - d) := by
+      calc -w * volume.real Ω = ∫ _x in Ω, (-w : ℝ) := by rw [setIntegral_const, smul_eq_mul, mul_comm]
+        _ ≤ ∫ x in Ω, φ (u x - d) :=
+            integral_mono_ae (integrable_const (-w)) hint_φ ((ae_restrict_mem hm).mono hφ_ge)
+    linarith
+  apply le_min hF_str
+  have hcs := B_el_aniso_cauchy_schwarz FS hγ_pos hu hv_fin
+    (integrable_aniso_of_finiteField FS hγ_min hγ_meas hγ_ge hu) hv_int
+    (integrable_aniso_cross_of_finiteField FS hγ_min hγ_meas hγ_ge hu hv_fin)
+  rw [show B_el_aniso γ (FS.F u) (FS.F v_Ω) = -F_pull by linarith, neg_sq] at hcs
+  have h2v : 4 * U_el_aniso γ (FS.F u) * U_el_aniso γ (FS.F v_Ω) = 2 * K * U_el_aniso γ (FS.F u) := by
+    have : U_el_aniso γ (FS.F v_Ω) = K / 2 := by linarith
+    rw [this]; ring
+  have h2w : 2 * K * U_el_aniso γ (FS.F u) ≤ 2 * w * K * volume.real Ω := by
+    have hmul := mul_le_mul_of_nonneg_left hU_le (by positivity : 0 ≤ 2 * K); linarith
+  exact (Real.le_sqrt hF (by positivity)).mpr (by linarith)
 
 /-- **Theorem 6(a)(i) — 5(b)(i)-(ii) Anisotropic Rigid/DMT Ceiling & All-$\mu_T$ Homogeneous Cohesive Virial:**
 1. **(5(b)(i)) Rigid/DMT coarea ceiling (`thm_5b_rigid`):** elasticity-independent, holds identically
@@ -3820,17 +3591,20 @@ behaviour of the extension outside the patch. -/
 def PositivePatchReaction (FS : FourierScaling2D) (γ : R2 → ℝ) (Ω : Set R2) (v : R2 → ℝ) : Prop :=
   ∀ η, FiniteField η → (∀ᵐ x ∂volume.restrict Ω, 0 ≤ η x) → 0 ≤ B_el_aniso γ (FS.F v) (FS.F η)
 
-/-- Every displacement has the same reference mean. The minimizer at
+/-- Every displacement has the same reference mean, for profiles of either sign.
+Only the positivity conclusion uses nonnegativity of the profile. The minimizer at
 displacement t is the sum of the minimizer at zero and t times the unit
 potential. This also identifies the unconstrained roughness infimum. -/
 theorem aniso_patch_parabola (FS : FourierScaling2D) {γ : R2 → ℝ} {E γ_min γ_max : ℝ} {hE : 0 < E}
     (hγ_min : 0 < γ_min) (hγ_meas : Measurable γ)
     (hγ_ge : ∀ q, γ_min ≤ γ q) (hγ_le : ∀ q, γ q ≤ γ_max)
     (D : FractionalSobolevData E hE) {Ω : Set R2} (X : ExtensionInput Ω)
-    (hf : volume Ω < ⊤) (hp : 0 < volume Ω) {h : R2 → ℝ} (hn : ∀ x, 0 ≤ h x)
+    (hf : volume Ω < ⊤) (hp : 0 < volume Ω) {h : R2 → ℝ}
     (h₂ : MemLp h 2 (volume.restrict Ω)) (hg : gagliardoEnergyENN Ω h < ⊤) :
     let K := (K_anisoENN FS γ Ω).toReal
     let U := (U_rough_anisoENN FS γ Ω h).toReal
+    K_anisoENN FS γ Ω = ENNReal.ofReal K ∧
+    U_rough_anisoENN FS γ Ω h = ENNReal.ofReal U ∧
     ∃ v u₀ : R2 → ℝ, FiniteField v ∧ (∀ᵐ x ∂volume.restrict Ω, v x = 1) ∧
       0 < K ∧ 2 * U_el_aniso γ (FS.F v) = K ∧ FiniteField u₀ ∧
       B_el_aniso γ (FS.F u₀) (FS.F v) = 0 ∧ U_el_aniso γ (FS.F u₀) = U ∧
@@ -3838,7 +3612,7 @@ theorem aniso_patch_parabola (FS : FourierScaling2D) {γ : R2 → ℝ} {E γ_min
         (∀ f, FiniteField f → (∀ᵐ x ∂volume.restrict Ω, f x = h x) →
           d₀ = B_el_aniso γ (FS.F v) (FS.F f) / K) ∧
         ((∃ k, Nonempty (AnisoKernelIdentity FS γ k)) → PositivePatchReaction FS γ Ω v) ∧
-        (PositivePatchReaction FS γ Ω v → 0 ≤ d₀) ∧
+        ((∀ x, 0 ≤ h x) → PositivePatchReaction FS γ Ω v → 0 ≤ d₀) ∧
         (∀ t : ℝ,
           {y : ℝ | ∃ r : R2 → ℝ, FiniteField r ∧
             Integrable (fun q => (1 / (2 * Real.pi) ^ 2) * (‖q‖ / γ q) * ‖FS.F r q‖ ^ 2) volume ∧
@@ -3932,12 +3706,13 @@ theorem aniso_patch_parabola (FS : FourierScaling2D) {γ : R2 → ℝ} {E γ_min
     unfold d₀ R
     congr 1
     linarith
-  refine ⟨v, cand d₀, hv, ht, hKp, hK.symm, hu.shift hv d₀, horth, hU.symm, d₀,
+  refine ⟨by rw [hK]; exact he, by rw [hU]; exact hrough,
+    v, cand d₀, hv, ht, hKp, hK.symm, hu.shift hv d₀, horth, hU.symm, d₀,
     ht_c d₀, hmean, ?_, ?_, ?_⟩
   · rintro ⟨k, ⟨hkid⟩⟩
     rw [K_anisoENN_eq_obs_of_markovian FS hγ_min hγ_meas hγ_ge hkid Ω] at he
     exact aniso_obstacle_reaction FS hγ_min hγ_meas hγ_ge hv (ht.mono fun _ hx => hx.ge) he
-  · intro hpos
+  · intro hn hpos
     obtain ⟨f, hff, hft⟩ := X h h₂ hg
     rw [hmean f hff hft]
     exact div_nonneg (hpos f hff (hft.mono fun x hx => (hn x).trans_eq hx.symm)) hKp.le
@@ -4168,8 +3943,9 @@ theorem thm_6a_subcritical_patch_bound {B : Type*} [MeasurableSpace B]
   have hf : volume Ω < ⊤ := hbdd.measure_lt_top
   obtain ⟨h₂, hg⟩ := memLp_and_gagliardo_lt_top_of_homogeneous hα ho.measurableSet hbdd
     hcont hdiff hfderiv_cont hom
-  obtain ⟨v, u₀, hv, ht, hK, hvE, hu, horth, huE, d₀, hu0, hmean, hmarkov, hpos, hpar⟩ :=
-    aniso_patch_parabola FS hγ_min hγ_meas hγ_ge hγ_le D X hf hp hn h₂ hg
+  obtain ⟨_, _, v, u₀, hv, ht, hK, hvE, hu, horth, huE, d₀, hu0, hmean, hmarkov, hsign₀, hpar⟩ :=
+    aniso_patch_parabola FS hγ_min hγ_meas hγ_ge hγ_le D X hf hp h₂ hg
+  have hpos := hsign₀ hn
   refine ⟨v, u₀, hv, ht, hK, hvE, hu, horth, huE, d₀, hu0, hmean, fun t => (hpar t).2,
     hmarkov, hpos, fun hsign => ?_⟩
   have hden : 0 < α * K * d₀ + S_alpha α K U := by
@@ -4219,55 +3995,6 @@ theorem thm_6a_subcritical_patch_bound {B : Type*} [MeasurableSpace B]
       rw [hΔ_eq]; exact hreg3 hstar hGw
     exact ⟨hnn, (hceil hnn).1⟩
 
-/-- Theorem 2(a) for a profile of any sign. The load relation identifies
-d + F/K is the capacitary mean of h. -/
-theorem thm_6a_capacitary_mean (FS : FourierScaling2D) {γ : R2 → ℝ} {γ_min K d F : ℝ}
-    (hγ_min : 0 < γ_min) (hγ_meas : Measurable γ) (hγ_ge : ∀ q, γ_min ≤ γ q)
-    {Ω : Set R2} (hK : 0 < K) (hK_eq : K_anisoENN FS γ Ω = ENNReal.ofReal K)
-    {v u h f : R2 → ℝ} (hv : FiniteField v) (hu : FiniteField u) (hf : FiniteField f)
-    (hvt : ∀ᵐ x ∂volume.restrict Ω, v x = 1)
-    (hut : ∀ᵐ x ∂volume.restrict Ω, u x = d - h x)
-    (hft : ∀ᵐ x ∂volume.restrict Ω, f x = h x)
-    (hvE : 2 * U_el_aniso γ (FS.F v) = K)
-    (hF : F = -B_el_aniso γ (FS.F u) (FS.F v)) :
-    d + F / K = B_el_aniso γ (FS.F v) (FS.F f) / K := by
-  have hγ_pos : ∀ q, 0 < γ q := fun q => hγ_min.trans_le (hγ_ge q)
-  have hmin : ∀ r, FiniteField r → (∀ᵐ x ∂volume.restrict Ω, r x = 1) →
-      U_el_aniso γ (FS.F v) ≤ U_el_aniso γ (FS.F r) := by
-    intro r hr hrt
-    have hle : K_anisoENN FS γ Ω ≤ 2 * ENNReal.ofReal (U_el_aniso γ (FS.F r)) :=
-      mul_le_mul_of_nonneg_left (iInf_le_of_le r (iInf_le_of_le hr (iInf_le_of_le hrt
-        (iInf_le _ (integrable_aniso_of_finiteField FS hγ_min hγ_meas hγ_ge hr))))) bot_le
-    rw [hK_eq, show (2 : ENNReal) = ENNReal.ofReal 2 by norm_num,
-      ← ENNReal.ofReal_mul (by norm_num : (0:ℝ) ≤ 2)] at hle
-    have := (ENNReal.ofReal_le_ofReal_iff (by
-      linarith [U_el_aniso_nonneg hγ_pos (FS.F r)])).mp hle
-    linarith
-  have hEL : ∀ r, FiniteField r → (∀ᵐ x ∂volume.restrict Ω, r x = 0) →
-      B_el_aniso γ (FS.F v) (FS.F r) = 0 := by
-    intro r hr hr0
-    have hloc : IsLocalMin (fun t : ℝ => U_el_aniso γ (FS.F v) +
-        t * B_el_aniso γ (FS.F v) (FS.F r) + t ^ 2 * U_el_aniso γ (FS.F r)) 0 := by
-      refine Eventually.of_forall fun t => ?_
-      have hle := hmin (fun x => v x + t * r x) (hv.shift hr t) (by
-        filter_upwards [hvt, hr0] with x hx hy; simp [hx, hy])
-      rw [U_el_aniso_add_smul FS hγ_pos hv hr t
-        (integrable_aniso_of_finiteField FS hγ_min hγ_meas hγ_ge hv)
-        (integrable_aniso_of_finiteField FS hγ_min hγ_meas hγ_ge hr)
-        (integrable_aniso_cross_of_finiteField FS hγ_min hγ_meas hγ_ge hv hr)] at hle
-      simpa using hle
-    have hd := (((hasDerivAt_id' (0 : ℝ)).mul_const (B_el_aniso γ (FS.F v) (FS.F r))).const_add
-      (U_el_aniso γ (FS.F v))).add ((hasDerivAt_pow 2 (0 : ℝ)).mul_const (U_el_aniso γ (FS.F r)))
-    simpa using hloc.hasDerivAt_eq_zero hd
-  have h1 : FiniteField (fun x => u x + 1 * f x) := hu.shift hf 1
-  have h2 : FiniteField (fun x => (u x + 1 * f x) + (-d) * v x) := h1.shift hv (-d)
-  have h0 := hEL _ h2 (by
-    filter_upwards [hvt, hut, hft] with x a b c; rw [a, b, c]; ring)
-  rw [B_el_aniso_symm, aniso_B_shift FS hγ_min hγ_meas hγ_ge h1 hv hv (-d),
-    aniso_B_shift FS hγ_min hγ_meas hγ_ge hu hf hv 1, B_el_aniso_self, hvE] at h0
-  rw [B_el_aniso_symm γ (FS.F v), hF]
-  field_simp
-  linarith
 
 /-- The two-sided energy comparison transfers the smooth-test extension. -/
 theorem aniso_bounded_test (FS : FourierScaling2D) {γ : R2 → ℝ} {γ_min γ_max : ℝ}

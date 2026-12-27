@@ -3,8 +3,8 @@ project:
   name: "Annular separation and the elliptical force ceiling in elastic adhesion"
   description: >-
     A quantitative radial capacity bound and a calculation of the maximum
-    complementary energy over the two Galin pressure modes. The area-normalized
-    stiffness has positive derivative at every ratio in (0,1).
+    complementary energy over the two Galin pressure modes. The radial model's
+    area-normalized stiffness has positive derivative at every ratio in (0,1).
     The elliptical force ceiling has an attained maximum strictly below
     (3/2) pi w sqrt(R1 R2) for unequal principal radii.
     Further implications connect both models to elastic fields given
@@ -19,11 +19,11 @@ classification:
 sources:
 - title: "Six Exact 3D Laws Break the 50-Year Smooth-Shape Barrier in Elastic Adhesion"
   authors: [Dave Goel]
-  id: 10.5281/zenodo.25641597
+  id: 10.5281/zenodo.25679119
   type: paper
-  location: https://doi.org/10.5281/zenodo.25641597
+  location: https://doi.org/10.5281/zenodo.25679119
   relationship: formalizes
-  note: "Selected results of Theorems 2(c) and 3(b) in version 1."
+  note: "Selected results of Theorems 2(c) and 3(b) in version 2."
 prover:
   name: Lean
   version: v4.37.1
@@ -46,16 +46,20 @@ automation:
 fidelity:
   divergences: >-
     Two results only. For annuli, radial stiffness uses an infimum over
-    probability measures. The proof derives normalized partial derivatives
-    and leading thin-ring equivalents. The connection to the half-order
-    obstacle and displacement problems takes PlanarCapacityInput for every valid
-    annulus, CoulombDualEstimate, and PlanarTraceInput and PlanarShapeInput
-    for the given annulus, including the planar shape derivatives. Intensity uses the opening convention,
-    without an annular pressure limit. For ellipses the force bound
+    probability measures. The rim rates are defined by normalized stiffness
+    derivatives. The proof derives the leading thin-ring equivalents.
+    The link to the half-order obstacle and displacement problems,
+    including the identification of the rates with K_I^2/(2 E*),
+    uses PlanarCapacityInput for every valid annulus, CoulombDualEstimate,
+    and PlanarTraceInput and PlanarShapeInput for the given annulus.
+    Intensity uses the opening convention without an annular pressure
+    limit. For ellipses the force bound
     assumes a nonpositive dilation derivative. This sign follows from
     local scale minimization or both signed axis intensities equal to
     sqrt(2 E* w) for a maximizing Galin pair. The rate law is G = K_I^2/(2 E*).
-    Identifying the pressure and unrestricted minimum uses RieszHalfSpace.
+    The reduced ellipse model specifies the stiffness and mean height.
+    Identifying these, the pressure, the unrestricted minimum and the
+    patch potential with those of the elastic problem uses RieszHalfSpace.
     Both use almost-everywhere traces in the surface model. The bulk
     elasticity reduction, physical model existence, all other theorems
     and both corollaries are outside this comparison.

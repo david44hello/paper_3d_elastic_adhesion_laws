@@ -123,6 +123,8 @@ public import AdhesionContactLaw
 #print axioms AdhesionContactLaw.Paper.thm_6a_periodic_torus
 #check @AdhesionContactLaw.Paper.thm_6a_periodic_torus_unconstrained
 #print axioms AdhesionContactLaw.Paper.thm_6a_periodic_torus_unconstrained
+#check @AdhesionContactLaw.Paper.thm_6a_capacitary_mean
+#print axioms AdhesionContactLaw.Paper.thm_6a_capacitary_mean
 #check @AdhesionContactLaw.Paper.thm_6a_pythagorean_and_flat_punch
 #print axioms AdhesionContactLaw.Paper.thm_6a_pythagorean_and_flat_punch
 #check @AdhesionContactLaw.Paper.thm_6a_cohesive_strength

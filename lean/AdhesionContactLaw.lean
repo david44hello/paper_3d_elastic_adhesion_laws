@@ -49,6 +49,7 @@ public import AdhesionContactLaw.Proofs.HydrostaticOffset
 public import AdhesionContactLaw.Proofs.SmallFrequency
 public import AdhesionContactLaw.Proofs.AiryModes
 public import AdhesionContactLaw.Paper.Anisotropic
+public import AdhesionContactLaw.Paper.SharpLoad
 public import AdhesionContactLaw.Paper.AnisoCharge
 public import AdhesionContactLaw.Paper.AnisotropicPressure
 public import AdhesionContactLaw.Paper.SymbolConvexity

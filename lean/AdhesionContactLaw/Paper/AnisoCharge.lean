@@ -111,7 +111,7 @@ def ContinuousUnitPotential (FS : FourierScaling2D) (γ : R2 → ℝ) (Ω : Set 
     K_anisoENN FS γ Ω = ENNReal.ofReal (2 * U_el_aniso γ (FS.F v)) →
     ∃ f, FiniteField f ∧ Continuous f ∧ v =ᵐ[volume] f
 
-/-- Theorem 6(a)(iii) for the total charge as a measure. The measure
+/-- Theorem 6(a)(iii) for bounded islands and the total charge as a measure. The measure
 and the interaction identity are conclusions. Its trace representation
 uses the Riesz input, polar boundary and continuous isolated potentials. -/
 theorem thm_6a_cross_talk_charge (FS : FourierScaling2D) {γ k : R2 → ℝ} {E γ_min γ_max : ℝ} {hE : 0 < E}
@@ -121,6 +121,7 @@ theorem thm_6a_cross_talk_charge (FS : FourierScaling2D) {γ k : R2 → ℝ} {E 
     (hK_id : AnisoKernelIdentity FS γ k) (hroute : StrictKernelRoute hK_id)
     {N : ℕ} (hN : 2 ≤ N) (A : Fin N → Set R2)
     (ho : ∀ i, IsOpen (A i)) (hd : Pairwise (Function.onFun Disjoint A))
+    (_hb : ∀ i, Bornology.IsBounded (A i))
     (hf : volume (⋃ i, A i) < ⊤) (hp : ∀ i, 0 < volume (A i))
     (X : ExtensionInput (⋃ i, A i)) (Xi : ∀ i, ExtensionInput (A i))
     (rep : CompactTraceRepresentation (⋃ i, A i)) (pol : PolarPatchBoundary (⋃ i, A i))

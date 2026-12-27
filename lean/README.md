@@ -1,13 +1,16 @@
 <!-- LIVE-LINKS-START -->
 **Checked by Lean 4 and nanoda. Lake Comparator checked two selected statements.**
 
-**Partial formalization.** Of the 14 result groups below, 13 are proved under the stated mathematical conditions and named background inputs without assuming steps of this paper's own proof. In the remaining group, Theorem 6(a)(i) takes two load identities as hypotheses for anisotropic contact. The patch decomposition uses the negative reaction pairing as the tensile load. The flat-punch bound uses the stiffness times the negative displacement. The numerical studies are outside Lean.
+The library treats the 14 main result groups below under the stated
+conditions and named background inputs. In Theorem 6(a)(i) it derives
+the reaction formula and the flat-punch load law from the minimum
+elastic energy. The numerical studies are outside Lean.
 
 | Check | Scope | Result |
 | --- | --- | --- |
-| Lean 4 | Library proofs, with axiom reports for 70 declarations | Passed |
-| nanoda | Independent check of the exported library | Passed |
-| Comparator | The two selected results of Theorems 2(c) and 3(b) match their Lean statements in `RegistryChallenge.lean` | Passed |
+| Lean 4 | Library proofs, with axiom reports for 71 declarations | Passed |
+| nanoda 0.4.32 | Independent check of the exported library | Passed |
+| Comparator | Two selected results from Theorems 2(c) and 3(b) against their Lean statements in `RegistryChallenge.lean` | Passed |
 
 Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_3d_elastic_adhesion_laws/
 <!-- LIVE-LINKS-END -->
@@ -18,10 +21,9 @@ Theorem numbers as in version 2 of the paper.
 
 Lean 4 source: https://github.com/david44hello/paper_3d_elastic_adhesion_laws/tree/main/lean
 
-This is a partial formalization. Lean's kernel and nanoda 0.4.32 checked
-the proofs. The run of `lake comparator` matches the statements for
-Theorems 2(c) and 3(b) to their formal specifications. The other results
-are outside this comparison. There are no custom axioms.
+The mathematical inputs occur as hypotheses in the Lean statements.
+There are no custom axioms. The comparison covers the selected
+Theorems 2(c) and 3(b) only.
 
 ## Results by theorem
 
@@ -29,7 +31,7 @@ The table lists the
 main deductions and summarizes their inputs. The [reading guide](WHAT_TO_READ.md)
 gives the background results, their scope and the named assumptions.
 [PrintAxioms.lean](PrintAxioms.lean) prints the full statements and their
-axioms in paper order. Hypotheses occur in the statements themselves.
+axioms by result group. Hypotheses occur in the statements themselves.
 The numerical suites are outside these proofs.
 
 For isotropic layers, the bulk form of Theorem 6(b) uses
@@ -51,24 +53,25 @@ is independent of this assumption.
 | 2(c) | The annulus | The radial proof is unconditional within its parameter range. The field implication uses the planar inputs listed below. |
 | 3(a) | Subcritical patches and the spherical limit | Trace and patch inputs, boundary variation, dilation condition and the Riesz solution. |
 | 3(b) and Corollary 1 | Elliptical ceiling and conical pull-off | Galin signs or scale minimality for the physical bound, the Riesz solution and the nonadhesive cone solution. |
-| 4(a) and Corollary 2 | Energy floor and spectral bounds | Quasi-continuous representatives and the modulo-constants identity. Stationary full energy uses the spectral model. Periodic energy uses the Fourier series on the torus. |
+| 4(a) and Corollary 2 | Energy floor and spectral bounds | Quasi-continuous representatives and the modulo-constants identity. The sphere ratio uses `RieszHalfSpace`. Stationary full energy uses the spectral model. Periodic energy uses the Fourier series on the torus. |
 | 4(b) | Loss of adhesion on a fixed patch | Positive density core, a dyadic increment bound or its expectation version, and the stated measurability hypotheses. |
 | 4(c) and 2(d) | Capacity, splitting and cross-talk | Potential theory, rearrangement and its equality case, quasi-continuity and shape differentiation where used. |
-| 5(a,b) | Strength, crossover and finite-range balance | Smooth density, distributional equilibrium and the patch estimates. The energy branch requires a nonpositive total potential. |
-| 6(a,b) | Crystals and finite thickness | Theorem 6(a)(i) assumes the two load identities above. The cross-talk result uses compact trace representation for bounded arrays. The layer results use the stated Fourier, Green and boundary inputs, isotropic impedance for the example and the kinematic strip transform for isotropic layers. The bonded three-dimensional argument also treats general positive-definite tensors. |
+| 5(a,b) | Strength, crossover and finite-range balance | Smooth density, distributional equilibrium and the patch estimates. The disk calculation uses `RieszHalfSpace`. The energy branch requires a nonpositive total potential. |
+| 6(a,b) | Crystals and finite thickness | Fourier, Sobolev and trace extension inputs, compliance bounds and boundary variation where used. Cross-talk uses compact trace representation for bounded arrays. The layers use the stated Fourier, Green and boundary inputs, isotropic impedance for the example and the kinematic strip transform for isotropic layers. The bonded three-dimensional argument also treats general positive-definite tensors. |
 
 ## Two results selected for comparison
 
 Theorem numbers follow [version 2 of the paper](https://doi.org/10.5281/zenodo.25679119).
-The mathematical statements are unchanged from version 1.
 Lean compares two results, Theorems 2(c) and 3(b). Each proves a shape
 bound directly and separately connects it to an elastic displacement
 problem **given named external results**. These are supplementary
 references for the formalization. The comparison covers neither the other
 theorems nor the two corollaries.
 
-For annuli, stiffness is differentiable at every hole ratio in (0,1).
-In the radial model the rim rates are normalized stiffness derivatives.
+For annuli, the stiffness of the radial model is differentiable at
+every hole ratio in (0,1). Its equality with the elastic stiffness
+uses the four planar inputs described below. In the radial model
+the rim rates are normalized stiffness derivatives.
 The outer rim reaches the critical rate first. The onset force exceeds
 the energy-balance force `sqrt(4 w K A)` computed with the ring's own
 stiffness K and area A. It is strictly below the positive-projection
@@ -227,8 +230,8 @@ mathematical question they answer.
   `Proofs/DiskKelvin.lean` bounds the disk potential outside the disk
   by its radius divided by distance from the center and proves
   uniqueness given `RieszHalfSpace`. `Paper/ShapeConsequences.lean`
-  covers the annular onset equivalences and the implication from a
-  two-axis minimum.
+  covers the annular onset equivalences and, given `RieszHalfSpace`,
+  the implication from a local minimum over both semiaxes.
 * **Subcritical patches.** `Paper/Subcritical.lean` gives the ceiling
   on a bounded open patch of positive area for a nonnegative
   continuous homogeneous profile of positive degree, continuously
@@ -249,8 +252,9 @@ mathematical question they answer.
   Its result for `quasiRough` also requires an open patch, sample
   paths continuous on the closure and `QuasiRepresentativeInput`.
   `Proofs/BoundedCapacity.lean` and `Paper/CapacityRigidity.lean`
-  treat capacity bounds and the energy change when disk centers
-  move apart. In the lower bound for a bounded measurable patch of
+  treat capacity bounds and the energy change under radial separation
+  of congruent disks with disjoint closures. In the lower bound for
+  a bounded measurable patch of
   positive area, equality holds exactly when a disk of the same area
   satisfies two conditions. The part of the open disk missing from the
   patch has zero area. The part of the patch outside the closed disk
@@ -265,7 +269,9 @@ mathematical question they answer.
 
 ### Disk rigidity
 
-`Paper/ExteriorRigidity.lean` derives the disk conclusion from the
+`Paper/ExteriorRigidity.lean` uses `PatchInput`, `CoulombDualEstimate`,
+`FractionalSobolevData`, the exterior geometry and the boundary law
+to derive the disk conclusion from the
 [exterior theorem of Soave and Valdinoci, Theorem 1.1](https://arxiv.org/pdf/1412.5074#page=2).
 It allows finitely many separated components and a disconnected exterior.
 The boundary input includes half-Hölder regularity, a continuous
@@ -277,9 +283,19 @@ with zero area rate.
 
 ### Anisotropic contacts and layers
 
-`Paper/Anisotropic.lean` gives the periodic virial inequalities for any
-nonempty admissible class. Attainment uses wall coercivity, with negative
-trial energy for free mean. It identifies the fixed-patch energy parabola
+For a sharp contact, [SharpLoad.lean](AdhesionContactLaw/Paper/SharpLoad.lean)
+defines tensile load as minus the displacement derivative of the
+minimum. It proves differentiability and identifies the load with
+minus the elastic reaction on any finite-energy test equal to one
+on the patch. This holds for signed profiles and loads.
+For a flat punch the capacitary mean is zero, so
+the load equals minus the stiffness times the approach. The pinned
+ceiling also uses the Hadamard formula and the release-rate bounds.
+
+`Paper/Anisotropic.lean` gives the periodic virial inequalities at
+each minimizer in a nonempty admissible class. Attainment uses wall
+coercivity, with negative trial energy for free mean. The same file
+identifies the fixed-patch energy parabola
 and the capacitary mean. The patch ceiling requires a nonpositive
 dilation derivative of the patch potential at fixed displacement.
 It also requires a nonnegative kernel, a nonnegative reaction or
@@ -321,7 +337,7 @@ space to the dilation path (`Paper/IsotropicLayers.lean`).
 For isotropic layers with positive modulus, the height derivative is
 strictly negative for finite-energy traces nonzero on a set of positive
 area. For a general bonded slab the result is nonpositivity.
-An integrable trace of finite layer energy on an incompressible
+An integrable trace of finite layer energy on an isotropic incompressible
 bonded layer has zero net volume.
 The [reading guide](WHAT_TO_READ.md#anisotropy-and-finite-thickness)
 describes the inputs and the precise scope of these results.
@@ -346,7 +362,7 @@ lake comparator
 ```
 
 The library build includes the results in the table. The axiom
-command lists 70 declarations from those sections. The comparator
+command lists 71 declarations from those sections. The comparator
 checks the two target statements listed below.
 
 `RegistryChallenge.lean` holds only the two target types, with placeholder

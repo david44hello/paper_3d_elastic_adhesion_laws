@@ -1,15 +1,20 @@
 # Reading the two shape bounds
 
 Theorem numbers follow [version 2 of the paper](https://doi.org/10.5281/zenodo.25679119).
-The mathematical statements are unchanged from version 1.
 Lean compares two results, Theorems 2(c) and 3(b). Each proves a shape
 bound directly and separately connects it to an elastic displacement
 problem **given named external results**. These are supplementary
 references for the formalization. The comparison covers neither the other
 theorems nor the two corollaries.
 
-For annuli, stiffness is differentiable at every hole ratio in (0,1).
-In the radial model the rim rates are normalized stiffness derivatives.
+The comments above the two comparison targets describe their inputs.
+Elsewhere, comments summarize the argument and may omit conditions.
+Read the full Lean statement below each comment for its hypotheses.
+
+For annuli, the stiffness of the radial model is differentiable at
+every hole ratio in (0,1). Its equality with the elastic stiffness
+uses the four planar inputs described below. In the radial model
+the rim rates are normalized stiffness derivatives.
 The outer rim reaches the critical rate first. The onset force exceeds
 the energy-balance force `sqrt(4 w K A)` computed with the ring's own
 stiffness K and area A. It is strictly below the positive-projection
@@ -308,13 +313,38 @@ The definitions and external hypotheses are in `Defs` under
 
 ## Anisotropy and finite thickness
 
-Theorem 6(a)(i) carries two steps of the paper as hypotheses in
-`thm_6a_pythagorean_and_flat_punch`. Part (1) assumes
-`F_pull = -B_el_aniso γ (FS.F u) (FS.F v_Ω)` and part (3) assumes
-`F_pull = K * (-d)`. The former connects the physical load to the unit
-test. The latter is the flat-punch load law. The conclusions follow given
-these identities. The weak cohesive result `thm_6a_cohesive_strength`
-derives the pairing in its own setting.
+For Theorem 6(a)(i), start with [SharpLoad.lean](AdhesionContactLaw/Paper/SharpLoad.lean).
+The patch has finite positive area, the compliance is measurable with
+positive lower and finite upper bounds, and the proof uses
+`FourierScaling2D`, `FractionalSobolevData` and `ExtensionInput`.
+The profile is square integrable on the patch with finite half-order
+seminorm. It may change sign.
+
+1. `aniso_patch_parabola` in `Paper/Anisotropic.lean` constructs the
+   unit field and the orthogonal zero-load field. It evaluates the
+   minimum at every displacement. The capacitary mean uses the reaction
+   on any finite-energy extension of the profile.
+2. `thm_6a_capacitary_mean` differentiates this minimum in the approach
+   variable. The tensile load `anisoPull` is minus that derivative.
+   For a test with constant trace c, the trial field obtained by adding
+   t times the test is admissible at approach d + tc. Its energy touches
+   the minimum at t = 0. Equating derivatives in `aniso_virtual_work`
+   gives zero on zero-trace tests and the compressive load on every
+   unit test. This proves the force identification for every minimizing
+   field, uniqueness up to almost-everywhere equality, and the orthogonal
+   energy decomposition for every signed load. When an integrable
+   pressure gives the balance on smooth tests, smooth density also
+   identifies the tensile load with minus the pressure integral.
+3. `thm_6a_pythagorean_and_flat_punch` takes the zero profile and zero
+   extension. The mean vanishes, giving `F_pull = K * (-d)`. The
+   boundary identity uses degree-zero homogeneity of compliance and a
+   Hadamard shape derivative. With nonnegative tensile load and release
+   rates between zero and the work of adhesion it gives the pinned
+   ceiling. The star-shaped case uses the area formula for the flux.
+
+For cohesive contact, `aniso_cohesive_estimate` is a separate estimate
+given a work pairing. The weak equilibrium result
+`thm_6a_cohesive_strength` derives the pairing from smooth tests.
 
 Other inputs have separate proofs. In `Proofs/PressureVariation.lean`,
 `radial_ext_zero_eq_zero` identifies the continuous radial derivative
@@ -339,7 +369,7 @@ Barnett–Lothe tensor from bulk elastic coefficients.
   unit potential. The strength bound does not require a favorable total
   energy. The fracture bound does.
 * **Periodic cells.** `thm_6a_periodic_any_class` gives the virial
-  inequalities without coercivity. The free-mean zero-load result needs
+  inequalities at an attained minimum without coercivity. The free-mean zero-load result needs
   gap clearance and domination of the derivative.
   `torusElasticControl_aniso` establishes two-sided
   spectral control and compactness with lower semicontinuity. The
