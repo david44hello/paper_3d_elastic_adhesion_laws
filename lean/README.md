@@ -9,6 +9,12 @@ gives the background results, their scope and the named assumptions.
 axioms in paper order. Hypotheses occur in the statements themselves.
 The numerical suites are outside these proofs.
 
+Theorem 6(b) uses `StripTransform`, a named assumption combining
+Fourier–Plancherel identities on a strip, approximation in depth and
+reconstruction of displacement fields. No cited source states it in
+exactly this form. The energy minima and stiffness formulas are derived
+in Lean from that input.
+
 | Result | Subject | Main inputs and scope |
 | --- | --- | --- |
 | 1(a) | Cohesive dilation and translation | Local minimality or stationarity, admissible gaps and integrable bounds on the differentiated potential. |
