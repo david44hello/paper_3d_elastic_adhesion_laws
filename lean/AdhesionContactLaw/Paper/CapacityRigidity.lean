@@ -394,7 +394,7 @@ noncomputable def diskArrayCoulombEnergy {N : ℕ} (c : Fin N → R2) (a₁ : �
         ENNReal.ofReal ((‖(x + t • c i) - (y + t • c j)‖)⁻¹) ∂(μ j) ∂(μ i)
 
 /-- **Theorem 2(d) — Radial Center-Shift Strict Coulomb Energy Drop on $N \ge 2$ Disjoint
-Congruent Circular Disks (TeX line 403):**
+Congruent Circular Disks:**
 For any $N \ge 2$ disjoint congruent circular disks $B(c_i, a_1)$ ($2 a_1 < \|c_i - c_j\|$ for
 $i \ne j$) and any family of Borel measures $\mu_i$ on $B(c_i, a_1)$ with positive finite mass on
 at least two distinct disks $i_0 \ne j_0$ and finite initial Coulomb energy $I(0) < \infty$:

@@ -533,7 +533,7 @@ theorem rearrange_ge_one_on_disk_of_equimeasurable {Ω : Set R2}
       _ ≤ volume (Metric.ball (0 : R2) ‖x₀‖) := measure_mono hsub_ball
   exact not_lt_of_ge hcontra hvol_ball_lt
 
-/-- **Theorem 2(d) radial center-shift pointwise inter-disk distance increase (TeX line 403):**
+/-- **Theorem 2(d) radial center-shift pointwise inter-disk distance increase:**
 For $N \ge 2$ disjoint congruent circular disks $B(c_k, a)$ ($a > 0$, $\|c_j - c_k\| > 2a$ for $j \ne k$),
 shifting the centers radially via $c_k(t) = (1 + t) c_k$ ($t > 0$):
 1. Strictly increases every inter-disk pairwise distance, with exact strictly positive inner product

@@ -6,7 +6,7 @@ Mathlib 4 is a dependency under the Apache License, Version 2.0.
 
 Earlier Lean work and repository documentation published at
 https://github.com/david44hello/paper_3d_elastic_adhesion_laws/tree/8ca948f0dd411f0c0e88650f62d89ed830445e39
-retain the Apache License, Version 2.0 (see LICENSE-APACHE).
+retain the Apache License, Version 2.0 (see third_party/Apache-2.0.txt).
 This includes the following unchanged source files.
 
 lean/AdhesionContactLaw/Defs/Core.lean

@@ -254,5 +254,5 @@ proofs by design. `RegistrySolution.lean` imports their proofs. The
 ## Terms
 
 Copyright (C) Dave Goel 2026–now. All rights reserved for new Lean
-files and documentation. Earlier material retains its Apache license.
+files and documentation. Earlier material retains its Apache License, Version 2.0.
 See [NOTICE](../NOTICE) and [LICENSE](../LICENSE).

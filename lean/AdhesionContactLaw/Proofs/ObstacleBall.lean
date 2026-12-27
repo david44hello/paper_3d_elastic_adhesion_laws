@@ -46,7 +46,7 @@ structure Form (U : Field → ℝ) (B : Field → Field → ℝ) : Prop where
 variable {U : Field → ℝ} {B : Field → Field → ℝ}
 
 /-- Positive pressure gives nonnegative displacement on the whole plane,
-even when the quadratic form does not admit Markov truncation. -/
+even when Markov truncation can increase the energy. -/
 theorem green_nonnegative (A : Form U B) {u : Field} (hu : FiniteField u)
     (hp : ∀ v, FiniteField v → (∀ᵐ x ∂volume, 0 ≤ v x) → 0 ≤ B u v) :
     ∀ᵐ x ∂volume, 0 ≤ u x := by
