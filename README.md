@@ -27,7 +27,8 @@ Earlier versions remain available at their tags.
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now, and for the files of other public libraries in `lean/` their authors, see `NOTICE`. Apache License, Version 2.0.
+- New Lean files and documentation are copyright (C) Dave Goel 2026–now. All rights reserved.
+- Earlier material retains its Apache License, Version 2.0. See [NOTICE](NOTICE) for the affected files and [LICENSE](LICENSE) for scope.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs

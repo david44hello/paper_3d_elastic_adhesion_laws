@@ -1,45 +1,487 @@
-# Proof Guide (`WHAT_TO_READ.md`)
+# Reading the two shape bounds
 
-**Paper:** *Six Exact 3D Laws Break the 50-Year Smooth-Shape Barrier in Elastic Adhesion* (version 1).  
-**Lean toolchain:** `leanprover/lean4:v4.37.1`, Mathlib `v4.37.1` (`58f6e1abecd1`).
+Theorem numbers follow [version 2 of the paper](https://doi.org/10.5281/zenodo.25679119).
+The mathematical statements are unchanged from version 1.
+Lean compares two results, Theorems 2(c) and 3(b). Each proves a shape
+bound directly and separately connects it to an elastic displacement
+problem **given named external results**. These are supplementary
+references for the formalization. The comparison covers neither the other
+theorems nor the two corollaries.
 
-## Note on Library Comments
+For annuli, stiffness is differentiable at every hole ratio in (0,1).
+In the radial model the rim rates are normalized stiffness derivatives.
+The outer rim reaches the critical rate first. The onset force lies
+strictly between the equal-area bound and the positive-projection
+bound at the centre of the ring.
+For ellipses, a nonpositive dilation derivative gives the force ceiling.
+The proof derives that sign for local minimizers over scale and for
+maximizing Galin pressures whose two signed axis intensities equal
+`sqrt(2 E* w)`.
 
-The comments above the 18 compared theorems in `RegistryChallenge.lean` describe the exact scope and hypotheses of each compared theorem. All 18 compared theorems in `RegistryChallenge.lean` / `comparator.json` have zero assumed own-paper steps (`A: 0, B: 0`) and zero untied free variables. Additional conditional PDE/algebraic helper lemmas (e.g., for `1b`, `1c`, `2a`, `2b`, `2d`, `3a`, and conditional strict `4c`) live in the library modules `AdhesionContactLaw/Proofs/*.lean` and are not listed in `comparator.json`. What is proved is the Lean statement below each comment.
+The field implications use the half-order surface energy with measurable
+L⁴ fields of finite Gagliardo energy. The annular field result assumes planar equilibrium and capacity
+identities for every annulus, potential traces and planar shape derivatives
+for the given annulus, and a Coulomb dual norm bound. Under these inputs
+the rim rates equal `K_I²/(2 E*)` in the opening convention.
+The ellipse uses the inverse half-Laplacian for L^(4/3) loads.
+The comparison starts with the surface description. It leaves out the
+bulk elasticity reduction and existence of detachment states for the
+named physical models. Annular intensities use the displacement opening
+convention. Their independent identification by pressure limits is outside
+the comparison.
 
-## Repository Layout
+The [source list](README.md#external-results-in-the-two-field-implications)
+gives the hypotheses and page references.
 
-- `AdhesionContactLaw/Defs/Core.lean` — Single-source definitions for all compared statements:
-  - Planar domain `R2 := EuclideanSpace ℝ (Fin 2)`, spatial/Fourier dilations and translations, exact 2D Fourier transform `fourierTransform2D`, and periodic-cell torus definitions (`torusCell`, `fourierCoeffTorus`, `U_el_torus`, `Phi_torus`, `U_adh_torus`, `Pi_torus`).
-  - Real-space Gagliardo–Slobodeckij seminorm and elastic energy (`gagliardoEnergyENN`, `U_gagENN`, `U_gag`, `U_el`, `U_elENN`, `B_el`) using extended nonnegative Lebesgue integrals (`ENNReal`).
-  - Variational functionals (`U_roughENN` over measurable fields; `K_varENN`, `E_signoriniENN`, `E_signorini`, `E_jkrENN`, `E_jkr` over measurable $L^4(\mathbb{R}^2)$ fields, excluding nonzero constants), cohesive energies (`Phi_cohesive`, `U_adh`, `Pi_total`).
-  - Complete elliptic integrals (`ellipticK`, `ellipticE`) as Mathlib interval integrals on `[0, π/2]`, spherical Bessel function `sphericalBesselJ2`, Galin pressure modes (`galinMuPlus`, `galinMuMinus`, `galinPressure`), elliptical matrix integrals (`M_int`, `M0_closed`, `M1_closed`, `M2_closed`, `ellipQuadForm`, `B2_ellipsoid`), axisymmetric Boussinesq ring kernel `G_axi` / `G_axiENN`, radial charge energy `ringEnergyENN`, and variational annular stiffness `K_ringInvENN`, `K_ring`, `K_tilde_ring`.
-  - Lebesgue-density core `densityCore`, dyadic annuli `dyadicAnnulus`, spectral moments `spectralMoment`.
-  - Anisotropic half-space energy `U_el_aniso`, finite-thickness layer energy `U_el_layer`, and closed-form hyperbolic stiffness multipliers `Phi_fric`, `Phi_bond`.
-- `AdhesionContactLaw/Proofs/EllipticIntegrals.lean` — Self-contained proofs from interval integrals: $K(0)=E(0)=\pi/2$, $E(m) < K(m)$, Legendre's derivative $dK/dm = (E(m) - (1-m)K(m))/(2m(1-m))$, Theorem 2(c)'s area-preserving ring-kernel derivative $\frac{d}{d\lambda}G_{\mathrm{axi}}(\sqrt{r_{\min}^2+\lambda},\sqrt{r_{\max}^2+\lambda})\big|_0 = (E(m)-K(m))/(\pi^2 r_{\max} r_{\min}^2) < 0$, closed forms for $M_0(m), M_1(m), M_2(m)$ with $M(0)=\operatorname{diag}(2\pi,\pi)$, $M_1(m) > 0$, $\det\mathbf{M}(m) > 0$, and continuity of `ellipticK` and `M0/M1/M2` on `[0, 1)`.
-- `AdhesionContactLaw/Proofs/SonineWeber.lean` — Self-contained Stage-3 analytic derivation of Theorem 3(b) Steps 3–4: exact Dirichlet–Fejér integral $\int_0^\infty \frac{\sin^2 x}{x^2}\,dx = \frac{\pi}{2}$ via double Laplace differentiation + DCT, exact Weber–Schafheitlin integral $\int_0^\infty j_2(\rho)^2\,d\rho = \frac{\pi}{10}$, exact Sonine 2D Fourier transforms `fourierTransform2D_galinMuPlus` and `fourierTransform2D_galinMuMinus` via 2D rotation + semicircle moments + Legendre-2 FTC, and exact 2D Fourier elastic energy `theorem_3b_galin_fourier_energy` of `galinPressure` yielding $\frac{\pi}{10 E^* a}(M_0 c_1^2 + 2 M_1 c_1 c_2 + M_2 c_2^2)$.
-- `AdhesionContactLaw/Proofs/SphereGagliardo.lean` — Self-contained Stage-3 analytic derivation of Theorem 4(a) Step 3: Tonelli proofs of the three exact elliptic moments $\int_0^1 K = 2$, $\int_0^1 E = \frac{4}{3}$, $\int_0^1 u K = \frac{10}{9}$, exact geometric chord-substitution proof of Landen's transformation `landen_ellipticE`, exact sphere integral `integral_sphere_landen` ($= \frac{8}{9}$), and unconditional exact ratio $U_{\mathrm{Gag}}(D_a)/U_{\mathrm{rough}}(D_a) = \frac{1}{2}$.
-- `AdhesionContactLaw/Proofs/AnnulusCapacity.lean` — Unconditional proof of Theorem 2(c) Step 4 (ZERO assumed inputs!): joint measurability of `G_axiENN`, full-flow derivative and MVT uniform quantitative drop of `G_axi` under $T_\lambda(r) = \sqrt{r^2+\lambda}$, pushforward energy decrease `ringEnergyENN_map_flow_le`, quantitative variational decrease `K_ringInvENN_flow_quantitative`, non-degeneracy $0 < K_{\mathrm{ringInv}}(b, a) < \infty$, linear scale homogeneity `K_ring_scale`, exact link `K_tilde_ring_eq_kappa`, unconditional strict monotonicity `StrictMonoOn (K_tilde_ring E_star) (Set.Ioo 0 1)`, and unconditional strict derivative positivity `HasDerivAt (K_tilde_ring E_star) D ρ → 0 < D`.
-- `AdhesionContactLaw/Proofs/Theorem1.lean` — Real-space dilation scaling (`U_elENN_dilate`, `U_el_dilate`), `L⁴` dilation preservation (`memLp_dilate`), translation invariance, cohesive change of variables, DCT differentiation under the integral sign, Theorem 1(a) cohesive virial law & horizontal balance/origin-shift invariance, unconditional measurable-$L^4$ variational scaling `E_signorini_scaling` and `E_jkr_scaling`, and concrete $\mathbb{T}_L^2 = [0, L]^2$ torus scaling (`fourierCoeffTorus_scale`, `U_el_torus_scale`, `Phi_torus_scale`, `theorem_1d_periodic_torus_complete`) proving concavity, one-sided derivatives everywhere, countable non-differentiability, and virial brackets directly from `Pi_torus`.
-- `AdhesionContactLaw/Proofs/Theorem2.lean` — Library helper lemmas for Theorem 2(a)–(d) (Pythagorean decomposition, flat-punch bounds, annular equivalences, and $N^{1/4}$ contact-splitting algebra).
-- `AdhesionContactLaw/Proofs/Theorem3Algebra.lean` & `Theorem3.lean` — Theorem 3(b) Step 0 Johnson–Greenwood Jensen bound, Step 5 complementary-energy maximization, continuity of `B2_ellipsoid` on $(0, 1]$, and Step 6 uniform strict global ceiling $M < \frac{3}{2}\pi w \sqrt{R_1 R_2}$; Corollary 1 conical JKR pull-off $54 w^2/(\pi E^*\tan^3\theta)$ (plus library helper lemmas for Theorem 3(a)).
-- `AdhesionContactLaw/Proofs/Theorem4.lean` — Theorem 4(a) real-space Gagliardo lower bound & full-contact equality; Theorem 4(b) $H^{1/2}$ seminorm bound, Besicovitch Lebesgue-density convergence `tendsto_volume_densityCore`, bounded-domain $L^2(\Omega)$ embedding, dyadic-annulus lower bound (2.31), exact $H=1/2$ and $H<1/2$ closed forms, divergence, destruction $U_{\mathrm{rough}} = \infty$, and Tonelli expectation bound; Theorem 4(c) unconditional Beurling–Deny lattice contraction, 2-set and $N$-island non-strict subadditivity (`K_varENN_subadditive`, `K_varENN_N_subadditive`), exact linear dilation scaling `K_varENN_scale`, strict $L^4$-positivity `U_elENN_pos_of_memLp_ne_zero` (plus conditional strict $N$-island subadditivity in the library); and Corollary 2 spectral-moment sandwich.
-- `AdhesionContactLaw/Proofs/Theorem5.lean` — Real-space $\dot{H}^{1/2}$ quadratic expansion `U_el_add_smul`, variational Theorem 2(a) Pythagorean library lemma `theorem_2a_pythagoras_variational`, Theorem 5(a) pointwise strength ceiling, thermodynamic energy ceiling from $\Pi_\Omega \le 0$, real-space $\dot{H}^{1/2}$ Cauchy–Schwarz, equilibrium & Gao–Yao crossovers; Theorem 5(b)(i) 2D linear-polar + improper FTC rigid/DMT ellipsoid pull-off law; and Theorem 5(b)(ii) all-$\alpha > 0$ homogeneous cohesive virial balance `theorem_5b_all_tabor_virial_hom` (without requiring `fderiv` at $0$).
-- `AdhesionContactLaw/Proofs/LayerMultipliers.lean` & `Theorem6.lean` — Exact 2D Fourier transform dilation identity `fourierTransform2D_dilate`, closed-form proofs of $\Phi_{\mathrm{fric}}(\xi) > 1$, $\Phi'_{\mathrm{fric}}(\xi) < 0$, $\Phi_{\mathrm{bond}}(\kappa,\xi) > 1$, $\Phi'_{\mathrm{bond}}(\kappa,\xi) < 0$, `antitoneOn_Phi_fric`, `antitoneOn_Phi_bond`, uniform relative derivative bounds `Phi_fric_mul_deriv_bound` ($C = 2$) and `Phi_bond_mul_deriv_bound` ($C = \kappa + 3$), incompressible $\kappa=1$ limit, DCT thickness differentiability `hasDerivAt_U_el_layer_of_bound` with `dU_dH ≤ 0`, linked Theorem 6(a) anisotropic virial & $E^*_{\min}$ floor, and linked Theorem 6(b) frictionless and bonded signed layer virial laws (`theorem_6b_fric_layer_virial`, `theorem_6b_bond_layer_virial`).
-- `AdhesionContactLaw/Proofs/NonVacuity.lean` — Concrete non-vacuity witnesses including `K_tilde_ring 1 (1/4) < K_tilde_ring 1 (1/2)`, Weber–Schafheitlin `∫_0^∞ j_2^2 = π/10`, Landen sphere ratio `1/2`, Johnson–Greenwood Jensen strict inequality, anisotropic ellipsoid global ceiling, conical JKR attainment, unit-ball Lebesgue-density convergence, `L⁴` compactly supported bump with `0 < U_elENN 1 v`, monochromatic Dirac spectral measure, linked real-space unit-disk 5(a), and frictionless/bonded layer multipliers.
-- `AdhesionContactLaw/Paper/Statements.lean` — All 18 Stage-3 `A: 0, B: 0` compared declarations.
-- `RegistryChallenge.lean`, `RegistrySolution.lean`, `comparator.json` — Comparator challenge/solution pair verifying all 18 declarations against Lean's three standard axioms only.
-- `PrintAxioms.lean` — Direct `#check` and `#print axioms` verification for all 18 declarations.
+## Compared proofs
 
-## Verification
+Read `RegistryChallenge.lean` beside `AdhesionContactLaw/Paper/ShapeBounds.lean`.
+The definitions and external hypotheses are in `Defs` under
+`AdhesionContactLaw`. All module paths below are relative to that folder.
 
-```bash
-lake build
-lake env lean PrintAxioms.lean
-lake comparator
-```
+1. `Proofs/AnnulusCapacity.lean` compares infima by pushing forward trial
+   charges. `Proofs/RadialQuantile.lean` couples arbitrary trial charges
+   by ordering them on one uniform interval. `Proofs/RadialKernel.lean`
+   compares the angular kernel under interpolation and translation.
+   `Proofs/RadialVariation.lean` passes both estimates to the infimum.
+   `Proofs/RadialDerivative.lean` proves equality of the two one-sided
+   derivatives and rescales to unit outer radius. `AnnulusRims.lean`
+   then recovers the normalized rates and force for every ratio.
+   `InnerRim.lean` moves a small part of a trial charge into the hole.
+   The Thin modules compare increments of weighted kernels and
+   pass logarithmic and derivative bounds through the infimum.
+2. `Proofs/GalinWork.lean` integrates chords of the disk in both orders
+   to compute pressure work and shows attainment of the aspect-ratio
+   maximum. `Proofs/SonineWeber.lean` evaluates Fourier cost.
+   `Proofs/EllipseCeiling.lean` proves attainment over coefficients,
+   differentiates the reduced potential and applies the square identity.
+   `Proofs/EllipseEdge.lean` starts at the two prescribed axis intensities.
+   `Proofs/EllipseModels.lean` uses variations of a maximizing pressure to
+   prove the angular identity. Its other case takes only local minimality
+   in the scale variable. The general subcritical implication is separate.
+3. For the annular field implication, `AngularAverage.lean` evaluates
+   the kernel off the diagonal. `RadialAverage.lean` and
+   `PlanarReduction.lean` project an equilibrium to radii and lift trial
+   charges. `ObstacleCapacity.lean` compares compact tests with almost
+   everywhere obstacles. `PlanarPairing.lean` varies the equality case
+   of the Coulomb bound to recover the weak reaction. `AnnularHadamard.lean`
+   and `AnnularField.lean` recover the opening rates for that field.
+4. For the ellipse, `GalinChord.lean` through `GalinPotential.lean`
+   integrate the pressure along chords and then over directions.
+   `GalinMinimum.lean` solves for both coefficients and compares all
+   feasible fields. `GalinFlat.lean` and `TraceMinimum.lean` prove the
+   stiffness and the energy decomposition. `EllipseMeasure.lean` permits
+   the use of the closed ellipse. `EllipsePatch.lean` relates the two
+   potentials. `EllipsePressure.lean`, `EllipseLimit.lean` and
+   `EllipseReaction.lean` give the pressure moment, normal limit and
+   weak reaction. `ShapeGeometry.lean` computes the annular area and
+   positive projection and proves smoothness of the angular moments.
+5. Outside the comparison, `Proofs/EllipseTrace.lean` takes the inward
+   limit on a homothetic ray and computes its normal projection.
+   `Proofs/ShapeExamples.lean` exhibits a noncircular equal-axis solution
+   with principal radii 64 and 1, aspect ratio 1/4 and positive force.
+   It also constructs a local scale minimum at positive force for
+   every valid scale, aspect ratio and positive pair of radii by
+   choosing the work of adhesion.
 
-All 18 declarations build cleanly with zero `sorry`, zero custom `axiom`, and pass `lake comparator` (standard and `--paranoid` modes with independent kernel checkers including `nanoda`).
+## Additional results outside the comparison
 
----
-Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see `LICENSE`.
+* `Paper/Cohesive.lean` proves the dilation and directional translation
+  identities of 1(a) for a local minimum in the finite-field energy
+  topology or for the respective stationary motion. The potential is
+  extended measurably, differentiable at admissible gaps. The gaps
+  remain admissible almost everywhere on the motion interval. The
+  work density and derivative bounds are integrable. The proof derives
+  the chain rules and continuity of the motions without differentiating
+  the displacement. The pressure is minus the derivative of the potential.
+* `Paper/ShapeConsequences.lean` proves the chain of strict inequalities
+  and equivalences for any nonnegative onset displacement. Given
+  `RieszHalfSpace`, local minimization over both semiaxes implies the
+  scale condition in the ellipse result. The radial-model equivalences
+  follow because all three inequalities hold. The ellipse result does
+  not construct a two-axis minimum.
+* `Paper/Signorini.lean` gives both virial identities, horizontal balance
+  for a continuously differentiable profile, strict positivity of energy and
+  load (`thm_1b_strict_pos`), and the force power law for given contact states
+  at positive displacement d and at one (`thm_1b_signorini_complete`). The force
+  is total pressure mass. `Proofs/ContactPressure.lean` specifies a finite
+  nonnegative pressure of compact support, concentrated on contact, whose weak
+  equation holds against all quasi-continuous finite-energy fields. This
+  formulation assumes that equation and the critical Sobolev inequality. Each
+  such state minimizes the energy. `Proofs/PressureVariation.lean` proves
+  `radial_ext_zero_eq_zero` via the radial Mean Value Theorem, deriving
+  $g(0) = 0$ from any continuous extension $g$ of $\mathbf{x}\cdot\nabla h$
+  by a radial limit. For positive homogeneous profiles,
+  `thm_1b_homogeneous_exists` and `thm_6a_homogeneous_pressure`
+  construct states at every positive indentation, with positive unit
+  load and the stated force exponent. See `Paper/HomogeneousPressure.lean`,
+  `Paper/AnisotropicPressure.lean` and `Proofs/ObstacleBall.lean`.
+  A ball contains the positive part of the obstacle. A local extension
+  gives a competitor. Projecting onto the closed inequality gives a
+  positive reaction. The inverse kernel then enforces the constraint
+  outside the ball. Testing toward the extension gives coincidence.
+  These proofs use `Obstacle.Background` for extension on balls,
+  measurable quasi-continuous representatives and representation of a
+  positive continuous functional by a finite-energy measure. For the
+  latter two facts see [Klimsiak and Rozkosz, §2](https://arxiv.org/pdf/1410.4927#page=2)
+  and Fukushima, Oshima and Takeda, *Dirichlet Forms and Symmetric Markov
+  Processes*, §§2.1–2.2. The input applies this theory to the extended
+  half-order space. Positivity on a ball gives zero on tests supported
+  off its closure, hence compact support. The load is total pressure mass.
+* `Paper/SharpJKR.lean` and `Proofs/SharpCurve.lean` prove the two-parameter
+  scaling pullback $\mathcal{E}(\lambda_1,\lambda_2) = \lambda_1\varphi(\lambda_2/\lambda_1)$,
+  construct the Hilbert-space harmonic extension $T_1 = P_{K_\Omega^\perp}$,
+  construct the $C^1$ trace-extension curve $w(r)$ directly from
+  $h, \mathbf{x}\cdot\nabla h \in H^{1/2}(U)$ (`exists_C1_trace_curve`, using
+  the ray identity proved in `Proofs/DistributionalRadial.lean`), differentiate $\varphi(r)$ along $w(r)$
+  to obtain $B_{\mathrm{el}}(u_0, w'(1))$, derive the trace identity
+  $w'(1)|_\Omega = +\mathbf{x}\cdot\nabla h$ a.e. for both $C^1$ and singular
+  profiles, and prove the shifted-origin version (`thm_1c_shifted_origin` and
+  `thm_1c_shifted_from_Hhalf_profile`) given the cited fixed-profile Hadamard
+  boundary derivative. In both materials the distributional formulation
+  uses `ShiftedRadial` and the general local approximation
+  `FriedrichsRadial`. See [Ruppenthal, Theorem 3.1](https://www2.math.uni-wuppertal.de/~ruppenth/papers/friedrichs14102009.pdf#page=5).
+  Localize on a smooth compact neighborhood inside U and select a
+  subsequence with summable errors in L². The sum of their absolute
+  values plus the limit gives an integrable majorant there. Lean proves
+  integrability on almost every ray and passes the smooth fundamental
+  theorem to the limit for each endpoint. Both distributional equations
+  use `SmoothPlane` for all finite orders of differentiability.
+  `smooth_test_on_ball` constructs a test of positive integral in every
+  disk, equal to one at its center.
+* `Paper/Periodic.lean` proves Theorem 1(d) in pure Mathlib (no cited inputs)
+  on real-valued $H^{1/2}(\mathbb{T}_1^2; \mathbb{R})$ with an extended-real
+  coercive wall $g_{\mathrm{wall}} \in [-\infty, \infty)$: explicit
+  constant-gap trial field, concavity, finite one-sided derivatives and
+  countable exceptional set, attainment, uniqueness-implies-differentiability
+  for both prescribed mean (`thm_1d_prescribed_mean`) and unconstrained mean
+  with Chebyshev/Fatou mean-escape exclusion (`thm_1d_unconstrained_mean`),
+  zero net load (`thm_1d_unconstrained_zero_load`, under gap clearance and
+  $L^1$ domination), and the automatic $C^1(\mathbb{T}_1^2) \hookrightarrow H^{1/2}(\mathbb{T}_1^2)$
+  embedding (`inHhalfTorus_of_C1`, `thm_1d_prescribed_mean_of_C1`). The
+  general virial sandwich without a coercive wall is in `Statements.lean`.
+* `Paper/FlatPunch.lean`, `Proofs/DiskKelvin.lean`, and `Proofs/RadialDecomp.lean`
+  prove translation invariance of `K_varENN`, exact linear scaling of
+  `flatEnergy` around every origin $x_0$, the Hadamard–Kendall identity for all
+  $x_0$, uniform $G_{\mathrm{loc}} \equiv w \implies F_{\mathrm{pull}} = F_{\mathrm{EB}}$,
+  the positive-projection ceiling, star-shaped collapse $A_+ = A$, strictly
+  star-shaped equality $\implies G_{\mathrm{loc}} \equiv w$ everywhere
+  (`thm_2b_flat_punch_complete`), the disk's uniform release and an
+  energy drop for concentric rings. The older converse in that module
+  assumes radial symmetry under constant release and a Hadamard formula
+  with zero area rate.
+* `Paper/ExteriorRigidity.lean` proves `thm_2b_uniform_release_disk` and
+  `thm_2b_strict_pinned_exterior`. The external symmetry input is
+  [Soave and Valdinoci, Theorem 1.1](https://arxiv.org/pdf/1412.5074#page=2)
+  for a bounded C² patch with finitely many separated components.
+  The boundary law gives half-Hölder regularity, a continuous half-order
+  normal derivative, and release proportional to its square. The proof
+  uses the weak exterior equation, decay, the upper bound one and the
+  common sign of the edge derivatives. This route needs no ring-flow
+  derivative. The strict pinned ceiling uses the ordinary dilation
+  Hadamard derivative and the divergence formula.
+* `Paper/PatchDecomposition.lean` gives the mean against the equilibrium
+  probability, a unique displacement up to null sets, the energy
+  decomposition and force as the negative derivative and negative weak
+  reaction on any unit test. It uses the critical Sobolev inequality,
+  `CoulombDualEstimate`, and `PatchInput`. The latter supplies an
+  absolutely continuous equilibrium on the closure with no mass outside
+  the patch, the capacity identity and the unit potential's trace and
+  norm. `ExtensionInput` uses the half-order
+  extension property for Lipschitz domains with bounded boundary
+  [Di Nezza, Palatucci and Valdinoci, Theorem 5.4, p. 36](https://arxiv.org/pdf/1104.4345#page=36)
+  and the whole-space Sobolev embedding.
+* `Paper/CrossTalk.lean` computes the exact interaction sum for at
+  least two disjoint measurable islands. It uses `PatchInput` on the
+  union and each island and `CoulombDualEstimate`. Strict positivity
+  also uses the critical Sobolev inequality. Uniform release on
+  disjoint disks is not ruled out by this proof. The separate splitting
+  bound in `Paper/Statements.lean` has additional assumptions.
+* `Paper/Destruction.lean` and `Proofs/MeasurableEnergy.lean` cover Theorem 4(b).
+  `Paper/Destruction.lean` uses the quasi-everywhere trace in
+  `Defs/QuasiEnergy.lean` and extended-real work, including infinite
+  energy, with finite area sufficing for the necessary condition, closed
+  shells, and cutoff-dependent final indices (`shellBound` in
+  `Proofs/DyadicCutoff.lean`; no external results). `Proofs/MeasurableEnergy.lean`
+  proves lower semicontinuity of `unrestrictedEnergy` on $L^2(\Omega)$ via
+  Banach–Alaoglu, separability of $L^2(\Omega)$, genuine Borel measurability
+  of both `unrestrictedEnergy E Ω (h ω)` (for any jointly measurable `h`) and
+  `quasiRough E Ω (h ω)` (for continuous sample paths on open `Ω` given
+  `QuasiRepresentativeInput`), and the Bochner expectation bound
+  (`thm_4b_random_measurable`).
+* `Proofs/BoundedCapacity.lean` and `Paper/CapacityRigidity.lean` cover
+  Theorems 4(c) and 2(d). `BoundedCapacity.lean` proves finiteness of
+  `K_varENN E Ω` for every bounded set (pure Mathlib), existence of a
+  unit-bounded nonnegative capacitary minimizer $0 \le v \le 1$ given
+  `FractionalSobolevData`, superlevel rearrangement $v^* \ge 1$ on $D_a$,
+  and pointwise inter-disk distance increase under radial center shifts.
+  `CapacityRigidity.lean` restricts `AlmgrenLiebInput` to $0 \le v \le 1$ in
+  $L^4$, proves the two-sided stiffness sandwich, strict subadditivity for
+  bounded islands, disk rigidity (including the exterior $< 1$ arcsin
+  derivation, converse, and q.e. capacity rigidity $\mathrm{Cap}(\Omega \setminus \overline{D}) = 0$),
+  the $N^{1/4}$ congruent-disks ceiling (`thm_2d_congruent_disks_ceiling`),
+  and the radial center-shift strict Coulomb energy drop with $K'(0) > 0$
+  linked directly to `K_varENN` and `G_loc`.
+* `outerHalfCap` uses the squared L⁴ norm plus the squared seminorm on
+  open neighborhoods. `Proofs/QuasiTrace.lean` bounds this cost by a constant
+  times the seminorm cost given the critical Sobolev estimate. For the space and inequality see
+  [Brasco, Gómez-Castro and Vázquez, (3.1) and Theorem 3.1](https://arxiv.org/pdf/2007.08000#page=11).
+
+* `Paper/Rigid.lean` derives the ellipsoid coarea identity, integrability
+  equivalence and rigid pull-off formula in 5(b) under the potential
+  hypotheses on the realized half-line. `Paper/FiniteRange.lean`
+  derives the homogeneous balance from admissible gaps, integrable
+  potential and derivative bound, positive homogeneity and either
+  energy minimality or dilation stationarity. Its 5(a) envelope uses
+  `PatchInput`, `CoulombDualEstimate`, an integrable pressure with
+  pointwise strength bound, and the weak equilibrium equation against
+  smooth compactly supported tests. The energy branch requires an integrable
+  face potential bounded below by minus the work of adhesion and
+  nonpositive total energy. Pressure and face potential are general,
+  with the cohesive law recovered by substitution. `Proofs/WeakTest.lean`
+  extends the equation to fields bounded on the face. The input
+  `SmoothDensity` uses positive mollifiers and cutoffs between zero and
+  one as in [Brasco, Gómez-Castro and Vázquez, proof of Theorem 3.1](https://arxiv.org/pdf/2007.08000#page=12).
+  This preserves a global bound. Lean proves the energy limit under
+  truncation to remove that global restriction, including for the
+  anisotropic pairing. The rigid result includes the ceiling and equality criterion at zero
+  displacement field. It does not assert convergence as stiffness grows.
+* `Paper/Crossover.lean` proves the two disk radii with the variational
+  disk stiffness, the positive total energy at Kendall's load, the factor √2,
+  exact equality `disk_projection_ceiling_eq_Kendall` (`projectionCeiling = F_Kendall`
+  on a disk), and the unified `thm_5a_complete` given `RieszHalfSpace` and
+  `CoulombDualEstimate`. `arbitrary_crossover` compares scaled strength and
+  projection ceilings on arbitrary geometrically similar punches.
+* `Paper/Sphere.lean` integrates the original two-point Gagliardo kernel
+  on a disk by the chord method in `Proofs/PlaneChords.lean`,
+  `ChordMoments.lean` and `SphericalKernel.lean`. This calculation needs
+  no hypothesis beyond the parameters. The ratio to the almost-everywhere
+  minimum uses `RieszHalfSpace`. `Paper/OpenTrace.lean` proves
+  `continuous_halfQuasiContinuous`, `thm_4a_full_continuous`, and
+  `thm_4a_coincides_2a` (agreement of the trace infima on open patches for
+  data continuous on the closure given `QuasiRepresentativeInput`). Its
+  full-contact equality uses `ModuloConstantsInput`.
+* `Paper/Subcritical.lean` proves Theorem 3(a) and Corollary 1:
+  `memLp_and_gagliardo_lt_top_of_homogeneous` derives `MemLp h 2` and
+  `gagliardoEnergyENN Ω h < ⊤` automatically for every $\alpha > 0$ homogeneous
+  profile in $C^0(\mathbb{R}^2) \cap C^1(\mathbb{R}^2 \setminus \{0\})$ on a
+  bounded patch; `thm_3a_homogeneous_complete` combines `thm_3a_by_dilation`
+  (virial quadratic, nonnegative square deficit, ceiling, equality criterion)
+  with `thm_3a_hadamard_link` (equating $\Delta = 2 w A - \int G_{\mathrm{loc}}(x\cdot\hat{n})$
+  and proving $F \le \mathcal{B}_\alpha$ in all three paper regimes);
+  `thm_3a_actual_B2_invariance_with_mean` proves scale and modulus invariance
+  of $\mathcal{B}_2$ on the actual functionals `K_varENN`, `volume.real`,
+  equilibrium capacitary mean $\int h\,d\mu_\lambda = \lambda^2 \int h\,d\mu$,
+  and `unrestrictedEnergy`; `thm_3a_invariance_and_sphere` verifies the sphere
+  exact values. `cor_1_conical_full` uses `RieszHalfSpace` and the
+  nonadhesive `LoveCone` pressure, load and displacement solution in
+  [Popov, Heß and Willert, §2.5.2](https://pdf.lib.vntu.edu.ua/books/Springer/2020/2019_Book_HandbookOfContactMechanics.pdf#page=27).
+  The logarithmic pressure belongs to L¹ and L⁴ᐟ³. `Proofs/ConeEnergy.lean`
+  derives the energy by testing rescaled fields and obtains the full
+  trace parabola by adding a flat punch and reversing that shift on
+  each competitor.
+* **Corollary 2.** `Paper/SpectralDensity.lean` identifies the energy
+  per area with the first radial spectral moment times E*/4, in the
+  full-contact spectral model. `torus_energy_eq` treats the Fourier
+  series, and `cor_2_full_energy` uses the two-dimensional spectral
+  measure, with normalization included in that measure.
+
+## Anisotropy and finite thickness
+
+Read `Paper/Anisotropic.lean` alongside `Proofs/AnisoGreenAndSlab.lean`.
+`FourierScaling2D` is an input. It supplies agreement with the integral
+transform on integrable fields, linearity almost everywhere, dilation,
+translation and the half-space Plancherel identities. The Abel limit for
+the Green function is proved in `aniso_green_abel_limit`. The elastic
+symbol of the crystal is given. The proofs do not construct the
+Barnett–Lothe tensor from bulk elastic coefficients.
+
+* **Equilibria.** `thm_6a_dilation` and `thm_6a_translation` allow either
+  local minimality in the ambient energy space or stationarity along
+  the indicated path. `thm_6a_homogeneous_continuous` in
+  `Paper/HomogeneousAnisotropic.lean` includes profiles with a cusp at
+  the origin. `thm_6a_cohesive_strength` tests the weak equation on the
+  unit potential. The strength bound does not require a favorable total
+  energy. The fracture bound does.
+* **Periodic cells.** `thm_6a_periodic_any_class` gives the virial
+  inequalities without coercivity. The free-mean zero-load result needs
+  gap clearance and domination of the derivative.
+  `torusElasticControl_aniso` establishes two-sided
+  spectral control and compactness with lower semicontinuity. The
+  weighted theorems in `Paper/Periodic.lean` then apply.
+  `thm_6a_periodic_torus` includes prescribed-mean attainment and the
+  one-sided virial inequalities. `thm_6a_periodic_torus_unconstrained`
+  assumes a negative trial energy, a bounded profile, a coercive wall
+  and decay of the interaction at positive infinity. In both cases a
+  unique minimizer gives the derivative of the minimum.
+* **Patch bounds.** `aniso_flat_potential` and `aniso_patch_parabola`
+  use `FractionalSobolevData` and `ExtensionInput`. The mean is the
+  normalized reaction pairing with any extension of the profile.
+  `thm_6a_subcritical_patch_bound` uses the actual positive roughness
+  energy. It proves the dilation identity, the square deficit and the
+  bound in the sign regimes of the paper. A boundary interpretation
+  requires the Hadamard derivative and the divergence identity.
+  `thm_6a_capacitary_mean` identifies the mean for profiles of either
+  sign. `thm_6a_ellipse_reaction` uses the Galin–Willis constant-mode
+  density. Directional release rates enter the Hadamard input. The
+  stretched crystal is treated separately below.
+  `Paper/SymbolConvexity.lean` proves convexity of the symbol on the
+  plane equivalent to nonnegative angular curvature. It uses the
+  transverse second derivative in one direction and the integral
+  representation as a weighted integral of absolute values in the other.
+  `kernel_of_convex` constructs the nonnegative kernel input for splitting.
+* **Stretched crystal.** `Paper/StretchedCrystal.lean` constructs a
+  positive-definite tensor with three orthogonal symmetry planes and
+  unequal moduli. `impedance_rule` transforms both phases of an arbitrary
+  horizontal wave in both directions. With the classical isotropic
+  normal impedance at E-star equal to one as input, `crystal_symbol`
+  gives the transformed compliance. `Paper/StretchedPunch.lean` uses
+  the general Fourier inversion input below. It transforms the
+  circular potential, obtains the unit-pressure solution and actual
+  variational stiffness of an ellipse of semiaxes s and 1/s, and
+  computes its edge limit along the physical inward normal. The
+  factor from the normal derivative cancels the directional compliance.
+  The release is constant w and the force equals the energy-balance
+  ceiling. The pressure in the limit is the positive tensile magnitude.
+* **Splitting.** `AnisoKernelIdentity` takes twice continuously differentiable, π-periodic
+  directional stiffness, nonnegative rotated curvature density and
+  `AngularPlancherel` as inputs. The angular factor uses the cosine
+  transform of [Ros-Oton, Serra and Valdinoci, proof of Lemma 3.1](https://www.ub.edu/pde/xros/articles/poh_anisotropic_6.pdf#page=8).
+  The full normalized Plancherel identity on homogeneous half-order
+  fields is an explicit background assumption. `angular_inversion`
+  proves the inversion for this stiffness. `StrictKernelRoute` gives
+  two alternatives. For a smooth symbol, `AbelConvolution` supplies
+  the Fourier convolution theorem for the inverse of an even,
+  degree-one multiplier on dual loads in L⁴ᐟ³. This combines ordinary
+  [Fourier inversion and convolution on distributions, §§3.4 and 3.9](https://users.jyu.fi/~salomi/lecturenotes/FA_distributions.pdf#page=61)
+  with the order-one Riesz estimate, as in [Lu, Moroz and Muratov,
+  §4](https://arxiv.org/pdf/1405.4949#page=17). In detail, convolve
+  first on smooth compact loads. The bound by a constant times the
+  inverse distance gives the extension from L⁴ᐟ³ to L⁴. The weak
+  solution extends by duality and ellipticity. The combined general
+  input is stated explicitly, including almost-everywhere integrability
+  of the convolution. The Abel integral is
+  evaluated in Lean. Its positive lower bound gives a probe on each
+  compact set. `Proofs/PositiveInverse.lean` tests this probe against
+  a positive reaction and uses `SmoothDensity` to rule out a
+  positive-area zero set of its potential. This argument does not
+  need strict positivity of the angular density. If the symbol is
+  analytic, `Proofs/AngularKernel.lean` gives the alternative proof
+  by showing that exceptional directions give a null set in the plane.
+  `aniso_strict_subadditivity_N` uses finite capacities with two
+  positive ones. `Paper/AnisoCharge.lean` derives a total charge
+  measure using positive functional representation on continuous
+  traces, zero boundary capacity, and continuous representatives
+  of isolated potentials. `thm_6a_cross_talk_charge` derives the
+  exact interaction sum and its strict positivity. The separate
+  `thm_6a_cross_talk_deficit` assumes area-absolutely-continuous
+  equilibrium measures and their weak equations. No density for the
+  constructed measure is asserted.
+* **Compressible bonded slabs.** `BondedSlabField` specifies square-integrable
+  displacements and gradients by horizontal and vertical line integral
+  identities. The vertical identity reaches both faces. `U_slab_3DENN`
+  assigns infinite energy to an empty admissible class. Use the real
+  infimum `U_slab_3D` only for admissible traces. `Proofs/SlabExample.lean`
+  proves a positive-energy example with a smooth bump and the symmetric
+  strain tensor. `slab_domain_iff` uses the unit-strip trace lifting.
+  `Proofs/BondedSlab.lean` constructs the forms on the closure of
+  the space of displacement gradients. `BondedSlab.unit_korn_half`
+  gives the Korn estimate. `thm_6b_slab_regular` gives the derivative,
+  continuity and sign for every admissible trace. The strong dilation
+  limit leads from a local minimum to the virial identity.
+  `slab_attainment_via_trace_realization` is a separate result about
+  attainment given the unit-slab Hilbert identification
+  (`UnitSlabTrace`, `UnitSlabForms`, `UnitSlabKornInput`).
+* **Isotropic layers.** `FiniteLayerField` requires the real homogeneous
+  half-order field and finite Fourier multiplier energy. The three
+  `finiteLayerField_*_iff` theorems give the spectral characterizations.
+  `layer_domains_L2` uses the two-way L² Plancherel identification.
+  `thm_6b_bonded_volume_conservation` proves zero net displacement when
+  an incompressible bonded trace is integrable. The two
+  `thm_6b_plancherel_*_regular` theorems give the derivative, continuity
+  and strict sign for a nonzero trace at positive modulus. The
+  incompressible case uses the multiplier at κ = 1. The separate
+  divergence-preserving bulk argument is outside this proof.
+  `Paper/LayerCleanup.lean` proves the half-thickness integrability
+  estimate and eliminates a constant hydrostatic offset given decay.
+
+The modal calculation in `Proofs/AiryModes.lean` starts from the Airy
+stress-function reduction in a plane through the wavevector.
+For the general biharmonic Fourier basis see
+[Appendix A, equations A.3–A.6](https://arxiv.org/pdf/1905.13509#page=27).
+The preliminary `AiryReduction` statements condition the energy on
+modal work. The variational route below does not use that input.
+
+* `Proofs/AiryExistence.lean` solves both boundary systems and proves
+  positivity of the compliance. `Proofs/ModeMinimum.lean` starts with
+  the two longitudinal displacement components and their ordinary
+  isotropic strain energy. The normal strain sum vanishes at
+  incompressibility. Integration of the traction-displacement pairing
+  gives virtual work. The strain energy of the difference supplies the
+  lower bound, attained by the explicit Airy response. Both multipliers
+  follow as minima. For a classical plane-wave treatment see [Greenwood
+  and Barber, sections on the two bases](https://websites.umich.edu/~jbarber/Greenwood.pdf).
+* `Paper/PhysicalLayer.lean` defines three-dimensional displacement
+  trials with line derivatives and Lamé energy. In the frictionless
+  case horizontal displacements are free at the base. For bonded
+  compressible layers `bonded_isotropic` identifies the existing
+  `U_slab_3D` on a tensor with that density. `symmetric_example` checks
+  the density match on a concrete positive-definite tensor.
+* `PhysicalLayer.Separation` is the external horizontal Fourier
+  decomposition and synthesis input for general trials, before solving
+  the modes. Analysis allows limits of smooth depth profiles with a
+  nonnegative remainder for the unused components. Synthesis realizes
+  a continuous family of attainable longitudinal energy values when
+  the weighted integral is finite. This is an explicit assumption about
+  the Fourier transform, depth approximation and reconstruction on the
+  slab. The cited mode calculations alone do not prove this general
+  functional-analytic input. Lean proves the energy formula and
+  finiteness criterion for every positive thickness, then the height
+  derivative and virial law for the bulk infimum at a local minimum.
+* `Proofs/SmallFrequency.lean` gives both low-frequency limits.
+  `Paper/IsotropicLayers.lean` takes measurable Fourier representatives
+  and derives the dilation minimum from the full intersection topology
+  and the stated gap and domination bounds.
+`Proofs/HydrostaticOffset.lean` derives a constant pressure offset from
+mean-zero tests, then eliminates it by decay, almost everywhere.
+The full traction equation is outside these results. These modules are
+separate from the comparison pair.
+
+## Earlier library statements and their limits
+
+The fourteen results in `Paper/Statements.lean` are outside the two proof
+targets. In particular the records in `Defs/CitedInputs.lean` mix classical
+inputs with extra hypotheses. The following limitations concern those earlier statements.
+
+- **1(a), 5(b), 6.** Local minimality along each dilation or translation
+  path, or the specified stationarity, is used directly. Strong continuity
+  from the ambient energy space is now proved for the isotropic half-space in `Proofs/StrongMotion.lean`. The full layer traction equation remains open.
+  The layer statements use multipliers, without the three-dimensional
+  slab argument.
+- **1(b), 2(a), 5(a).** Projection uses the critical Sobolev inequality
+  and feasible competitors. The general Signorini measure identity and
+  the identification of its mass with the derivative are outside those earlier statements.
+- **1(c), 2(b), 3(a).** Conditional inputs include the profile derivative
+  and its continuity, boundary flux, the alternative between a disk
+  and a stationary annulus, the strict positive deficit, denominator positivity and
+  the scalar homogeneity, decomposition and traction pairings. The
+  disk is a metric ball. Multi-ring exclusion is unresolved.
+- **1(d).** Compact embedding is proved. The attainment and derivative
+  conclusions use bounds on minimizing sequences and nearby minimizers.
+  The unconstrained derivative argument does not cover prescribed means.
+- **2(c), 3(b).** The older auxiliary formulations use additional
+  hypotheses on shape derivatives and pressure moments.
+  Use the two compared statements above for the stronger results.
+  The additional cone claim in Corollary 1 remains conditional.
+- **4(a,b).** The sphere calculation starts at the reduced integral. The
+  roughness infimum does not enforce the full homogeneous-space condition.
+  The square-integrability result uses bounded patches. See `Paper/Destruction.lean` for the finite-area formulation.
+- **4(c), 2(d).** The library uses rearrangement and rigidity, the disk
+  capacity value and the critical Sobolev inequality. The projection
+  in `Proofs/CapacityProjection.lean` proves attainment for finite
+  capacity. A variational argument forces two positive-capacity
+  minimizers to overlap, sufficient for strict subadditivity. The
+  equality case in the rearrangement argument still takes a nonnegative
+  minimizer as input. Almost-everywhere constraints do not encode capacity
+  exceptions. The full disk characterization and cross-talk integral
+  are outside the comparison. See `Paper/CrossTalk.lean` for the interaction sum.

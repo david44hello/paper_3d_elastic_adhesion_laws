@@ -1,26 +1,17 @@
 version: v0.4
 project:
-  name: >-
-    Six exact 3D laws in elastic adhesion (Stage-3 unconditional Mathlib formalizations)
+  name: "Annular separation and the elliptical force ceiling in elastic adhesion"
   description: >-
-    Eighteen compared declarations covering parts of all six main theorems and both corollaries of
-    version 1 of the paper on three-dimensional linear-elastic adhesive contact, proved directly
-    from Mathlib with zero sorry, zero custom Lean axioms, zero untied free variables, and zero
-    assumed own-paper intermediate steps (A: 0, B: 0). Elastic energies of Theorems 1(a)-(c),
-    4(a)-(c), 5(a), 5(b)(ii), and 6 are defined directly on EuclideanSpace R (Fin 2) via extended
-    nonnegative Gagliardo-Slobodeckij integrals (over measurable L^4 fields for K_varENN,
-    E_signorini, and E_jkr, excluding nonzero constants, and measurable fields for U_roughENN) and
-    the exact 2D Fourier transform fourierTransform2D, with Theorem 1(d) scaling proved directly
-    on the concrete periodic cell torusCell L = [0, L]^2. Theorem 2(c) proves strict monotonicity
-    and strict positive derivative of K_tilde_ring unconditionally via T_lambda(r) = sqrt(r^2 + lambda).
-    Theorem 3(b) proves Sonine's 2D Fourier transforms of Galin's pressure modes, the
-    Weber-Schafheitlin integral pi/10, Galin's 2D Fourier elastic energy, complementary-energy
-    maximization, complete elliptic matrix reductions, and the uniform strict global ceiling.
-    Theorem 4(a) proves Landen's transformation, the three exact elliptic moments, and the exact
-    sphere Gagliardo ratio 1/2. Theorem 6(b) derives AntitoneOn, uniform derivative bounds, DCT
-    thickness differentiability, and dU_dH <= 0 internally for both Phi_fric and Phi_bond kappa.
+    A quantitative radial capacity bound and a calculation of the maximum
+    complementary energy over the two Galin pressure modes. The area-normalized
+    stiffness has positive derivative at every ratio in (0,1).
+    The elliptical force ceiling has an attained maximum strictly below
+    (3/2) pi w sqrt(R1 R2) for unequal principal radii.
+    Further implications connect both models to elastic fields given
+    named results on planar capacity, Coulomb duality, the potential
+    trace, planar energy shape derivatives and Riesz potentials.
   authors: [Dave Goel]
-  license: Apache-2.0
+  license: "All rights reserved"
   responsible_maintainers: [Dave Goel]
 classification:
   arxiv: [cond-mat.soft, physics.class-ph, math-ph, math.AP]
@@ -32,11 +23,7 @@ sources:
   type: paper
   location: https://doi.org/10.5281/zenodo.25641597
   relationship: formalizes
-  note: >-
-    Preprint version 1 (December 25, 2026; doi:10.5281/zenodo.25641597; permanent record
-    https://mathpreprints.org/BVXGV.XDGGZ). Stage-3 compared suite covers standalone parts of
-    Theorems 1(a)-(d), 2(c), 3(b), Corollary 1, Theorems 4(a)-(c), Corollary 2,
-    Theorems 5(a)-(b), and Theorems 6(a)-(b).
+  note: "Selected results of Theorems 2(c) and 3(b) in version 1."
 prover:
   name: Lean
   version: v4.37.1
@@ -58,93 +45,32 @@ automation:
     tool_setup: "Written with the help of AI."
 fidelity:
   divergences: >-
-    The 18 compared statements formalize standalone analytical and variational parts of all six
-    main theorems and both corollaries of version 1 of the paper directly from Mathlib with zero
-    sorry, zero custom axioms, zero untied free variables, and zero assumed own-paper steps.
-    Conditional PDE/algebraic helper lemmas for 1(b), 1(c), 2(a), 2(b), 2(d), 3(a), and conditional
-    strict 4(c) remain proved in the library modules AdhesionContactLaw/Proofs/*.lean outside
-    RegistryChallenge.lean. Parts of the paper not formalized in the compared suite (including
-    Sections 3-4 numerical and experimental benchmarks, 3D PDE derivations of Signorini duality,
-    Hadamard boundary shape derivatives, fractional Serrin rigidity, thin-ring asymptotic in 2(c),
-    Galin's polynomial theorem, Polya-Szego disk rearrangement in 4(c), weak fractional-Laplacian
-    pairing in 5(a), and 21-constant Barnett-Lothe / 3D Navier-Cauchy slab derivations in 6) are
-    listed explicitly in README.md and WHAT_TO_READ.md.
+    Two results only. For annuli, radial stiffness uses an infimum over
+    probability measures. The proof derives normalized partial derivatives
+    and leading thin-ring equivalents. The connection to the half-order
+    obstacle and displacement problems takes PlanarCapacityInput for every valid
+    annulus, CoulombDualEstimate, and PlanarTraceInput and PlanarShapeInput
+    for the given annulus, including the planar shape derivatives. Intensity uses the opening convention,
+    without an annular pressure limit. For ellipses the force bound
+    assumes a nonpositive dilation derivative. This sign follows from
+    local scale minimization or both signed axis intensities equal to
+    sqrt(2 E* w) for a maximizing Galin pair. The rate law is G = K_I^2/(2 E*).
+    Identifying the pressure and unrestricted minimum uses RieszHalfSpace.
+    Both use almost-everywhere traces in the surface model. The bulk
+    elasticity reduction, physical model existence, all other theorems
+    and both corollaries are outside this comparison.
 review:
-  status: machine-checked
-  reviewers: []
-  notes: "Lean's kernel and lake comparator (standard and paranoid with nanoda) check all 18 declarations."
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
 alignment:
   namespace: AdhesionContactLaw.Paper
   statements:
-  - source: "Theorem 1(a): cohesive Pohozaev-Virial identity on R^2 (for local minimizers or dilation-stationary equilibria under L^1 domination)."
-    lean: AdhesionContactLaw.Paper.thm_1a_cohesive_virial
+  - source: "Theorem 2(c), radial capacity, differentiability and strict force bounds for every hole ratio in (0,1), and thin-ring asymptotics."
+    lean: AdhesionContactLaw.Paper.thm_2c_variational_annulus
     module: RegistryChallenge
     status: proved
-  - source: "Theorem 1(a): horizontal force balance and origin-shift invariance on R^2 (for local minimizers or translation-stationary equilibria under L^1 domination)."
-    lean: AdhesionContactLaw.Paper.thm_1a_horizontal_balance
-    module: RegistryChallenge
-    status: proved
-  - source: "Theorem 1(b): unconditional linear lambda-homogeneity of variational Signorini obstacle energy E_signoriniENN and E_signorini over measurable L^4(R^2) fields."
-    lean: AdhesionContactLaw.Paper.thm_1b_signorini_scaling
-    module: RegistryChallenge
-    status: proved
-  - source: "Theorem 1(c): unconditional linear lambda-homogeneity of variational JKR Dirichlet energy E_jkr over measurable L^4(R^2) fields."
-    lean: AdhesionContactLaw.Paper.thm_1c_jkr_scaling
-    module: RegistryChallenge
-    status: proved
-  - source: "Theorem 1(d): concrete torusCell L = [0, L]^2 discrete-Fourier and integral scaling, concavity of s -> Pi*(1/s) s^2, existence of finite left/right derivatives everywhere on (0, infty), countable non-differentiability set, and one-sided/exact virial brackets."
-    lean: AdhesionContactLaw.Paper.thm_1d_periodic_virial
-    module: RegistryChallenge
-    status: proved
-  - source: "Theorem 2(c) Step 4: unconditional annular capacity non-degeneracy, linear scaling, strict monotonicity StrictMonoOn K_tilde_ring (0, 1), strict positive derivative D > 0, and exact negative ring-kernel derivative via T_lambda(r) = sqrt(r^2 + lambda)."
-    lean: AdhesionContactLaw.Paper.thm_2c_annulus_capacity_monotonicity
-    module: RegistryChallenge
-    status: proved
-  - source: "Theorem 3(b): Step 0 Johnson-Greenwood Jensen bound, Step 3 Sonine 2D Fourier transforms, Step 4 Weber-Schafheitlin integral pi/10 and Galin 2D Fourier elastic energy, Step 5 complementary-energy maximization, complete-elliptic-integral M_j reductions, and Step 6 uniform strict global ceiling < (3/2) pi w sqrt(R1 R2)."
-    lean: AdhesionContactLaw.Paper.thm_3b_ellipsoid_ceiling
-    module: RegistryChallenge
-    status: proved
-  - source: "Corollary 1: exact conical JKR virial quadratic, global maximum 54 w^2/(pi E* tan^3 theta), attainment at a_opt with F_opt = (1/3) S_1, and fixed-patch ceiling."
-    lean: AdhesionContactLaw.Paper.cor_1_conical_jkr
-    module: RegistryChallenge
-    status: proved
-  - source: "Theorem 4(a): Gagliardo-Slobodeckij lower bound, full-contact equality (a.e. constraint, measurable h), effective-work ceiling, exact Landen transformation, three exact elliptic moments (2, 4/3, 10/9), and exact sphere Gagliardo ratio 1/2."
-    lean: AdhesionContactLaw.Paper.thm_4a_gagliardo_floor
-    module: RegistryChallenge
-    status: proved
-  - source: "Theorem 4(b)(i)-(ii): H^(1/2) seminorm bound, Besicovitch Lebesgue-density convergence |E_delta| -> |Omega|, bounded-domain h in L^2(Omega) embedding, dyadic-annulus lower bound, closed forms, divergence, and U_rough = infinity."
-    lean: AdhesionContactLaw.Paper.thm_4b_deterministic_destruction
-    module: RegistryChallenge
-    status: proved
-  - source: "Theorem 4(b)(iii): Tonelli expectation dyadic lower bound on any sigma-finite measure space."
-    lean: AdhesionContactLaw.Paper.thm_4b_stationary_expectation
-    module: RegistryChallenge
-    status: proved
-  - source: "Theorem 4(c): unconditional Beurling-Deny lattice contraction, 2-set and N-island capacity subadditivity, exact linear dilation scaling, and strict L^4 energy positivity for K_varENN."
-    lean: AdhesionContactLaw.Paper.thm_4c_stiffness_subadditivity
-    module: RegistryChallenge
-    status: proved
-  - source: "Corollary 2: exact two-sided Cauchy-Schwarz and Holder spectral-moment sandwich."
-    lean: AdhesionContactLaw.Paper.cor_2_spectral_moment_sandwich
-    module: RegistryChallenge
-    status: proved
-  - source: "Theorem 5(a): pointwise strength ceiling, thermodynamic energy ceiling from Pi_Omega <= 0, linked real-space H^(1/2) Cauchy-Schwarz bound, and equilibrium/Gao-Yao crossovers."
-    lean: AdhesionContactLaw.Paper.thm_5a_cohesive_envelope
-    module: RegistryChallenge
-    status: proved
-  - source: "Theorem 5(b)(i): rigid/DMT ellipsoid pull-off ceiling 2 pi R_e (-phi(-d)) <= 2 pi w R_e and attainment at g_min."
-    lean: AdhesionContactLaw.Paper.thm_5b_rigid_dmt_ellipsoid
-    module: RegistryChallenge
-    status: proved
-  - source: "Theorem 5(b)(ii): all-Tabor-parameter cohesive virial balance for all positively alpha-homogeneous indenters (covering alpha in (0, 1] without fderiv at 0)."
-    lean: AdhesionContactLaw.Paper.thm_5b_all_tabor_virial
-    module: RegistryChallenge
-    status: proved
-  - source: "Theorem 6(a): linked real/Fourier 0-homogeneous anisotropic scaling, cohesive virial law, and isotropic floor via fourierTransform2D u."
-    lean: AdhesionContactLaw.Paper.thm_6a_anisotropic_halfspace
-    module: RegistryChallenge
-    status: proved
-  - source: "Theorem 6(b): linked real/Fourier signed finite-thickness layer virial law for Phi_fric and Phi_bond kappa (kappa >= 1, including kappa = 1) with internal DCT thickness differentiation and unconditional multiplier bounds/derivatives."
-    lean: AdhesionContactLaw.Paper.thm_6b_finite_thickness_layer
+  - source: "Theorem 3(b), Galin-mode work and energy, force bound under subcriticality with two model cases and an attained maximum strictly below (3/2) pi w sqrt(R1 R2) for unequal radii."
+    lean: AdhesionContactLaw.Paper.thm_3b_galin_ceiling
     module: RegistryChallenge
     status: proved

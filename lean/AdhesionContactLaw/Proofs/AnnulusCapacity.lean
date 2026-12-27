@@ -1,3 +1,5 @@
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
+-- Modified since the earlier Apache-licensed version listed in NOTICE.
 module
 
 public import AdhesionContactLaw.Defs.Core
@@ -829,14 +831,12 @@ theorem theorem_2c_K_tilde_strictMono {E_star : ℝ} (hE : 0 < E_star) :
   unfold K_tilde_ring K_ring
   exact div_lt_div_of_pos_left hE hI2_pos hI2_lt_I1
 
-/-- **Theorem 2(c) Step 4 (Unconditional Strict Derivative Positivity $\tilde{K}'(\rho) > 0$):**
-For every `E_star > 0` and every `ρ ∈ (0, 1)`, whenever `K_tilde_ring E_star` has derivative `D` at `ρ`,
-we have **strictly `0 < D`** — proved directly from the quantitative pushforward drop, with
-**zero assumed monotonicity or equilibrium-existence inputs**. -/
-theorem theorem_2c_K_tilde_deriv_pos {E_star ρ D : ℝ}
-    (hE : 0 < E_star) (hρ0 : 0 < ρ) (hρ1 : ρ < 1)
-    (hD : HasDerivAt (K_tilde_ring E_star) D ρ) :
-    0 < D := by
+/-- At every hole ratio the lower right slope has a strictly positive
+lower bound. No differentiability or existence of a minimizing charge is needed. -/
+theorem annulus_positive_right_slope {E_star ρ : ℝ}
+    (hE : 0 < E_star) (hρ0 : 0 < ρ) (hρ1 : ρ < 1) :
+    ∃ c : ℝ, 0 < c ∧ ∀ᶠ r in 𝓝[>] ρ,
+      c ≤ (K_tilde_ring E_star r - K_tilde_ring E_star ρ) / (r - ρ) := by
   have h1m : 0 < 1 - ρ ^ 2 := by nlinarith
   set b1 := ρ * (1 - ρ ^ 2) ^ (-(1 / 2 : ℝ))
   set a1 := (1 - ρ ^ 2) ^ (-(1 / 2 : ℝ))
@@ -874,12 +874,6 @@ theorem theorem_2c_K_tilde_deriv_pos {E_star ρ D : ℝ}
         positivity
       exact (continuousAt_const.mul h1).mul (continuousAt_const.div h3 hden_ne)
     exact hc.tendsto.mono_left nhdsWithin_le_nhds
-  have hslope_tendsto : Tendsto (fun r : ℝ => (K_tilde_ring E_star r - K_tilde_ring E_star ρ) / (r - ρ))
-      (𝓝[>] ρ) (𝓝 D) := by
-    have h1 := (hasDerivAt_iff_tendsto_slope.mp hD).mono_left
-      (nhdsWithin_mono ρ (show Set.Ioi ρ ⊆ {ρ}ᶜ from fun r hr => ne_of_gt hr))
-    refine h1.congr (fun r => ?_)
-    simp [slope_def_field]
   have hmem : Set.Ioo ρ 1 ∈ 𝓝[>] ρ :=
     Ioo_mem_nhdsGT hρ1
   have hle_ev : ∀ᶠ r in 𝓝[>] ρ,
@@ -945,16 +939,29 @@ theorem theorem_2c_K_tilde_deriv_pos {E_star ρ D : ℝ}
       rw [hsq]
       field_simp [hne, ne_of_gt h1m, ne_of_gt h1mr]
     rwa [← hgr_eq] at hdiv
-  have hD_ge : (E_star / I1 ^ 2) * ((ρ + ρ) / ((1 - ρ ^ 2) * (1 - ρ ^ 2))) *
-      ((ellipticK (ρ ^ 2) - ellipticE (ρ ^ 2)) /
-        (Real.pi ^ 2 * (1 - ρ ^ 2)⁻¹ * Real.sqrt (1 - ρ ^ 2)⁻¹)) ≤ D :=
-    le_of_tendsto_of_tendsto hg_tendsto hslope_tendsto hle_ev
   have hlim_pos : 0 < (E_star / I1 ^ 2) * ((ρ + ρ) / ((1 - ρ ^ 2) * (1 - ρ ^ 2))) *
       ((ellipticK (ρ ^ 2) - ellipticE (ρ ^ 2)) /
         (Real.pi ^ 2 * (1 - ρ ^ 2)⁻¹ * Real.sqrt (1 - ρ ^ 2)⁻¹)) := by
     have h1 : 0 < (1 - ρ ^ 2)⁻¹ := inv_pos.mpr h1m
     have h2 : 0 < Real.sqrt (1 - ρ ^ 2)⁻¹ := Real.sqrt_pos.mpr h1
     positivity
-  exact lt_of_lt_of_le hlim_pos hD_ge
+  obtain ⟨c, hc, hlt⟩ := exists_between hlim_pos
+  refine ⟨c, hc, ?_⟩
+  filter_upwards [hg_tendsto.eventually (Ioi_mem_nhds hlt), hle_ev] with r hr hle
+  exact le_trans (le_of_lt hr) hle
+
+/-- Every existing derivative of the normalized stiffness is positive. -/
+theorem theorem_2c_K_tilde_deriv_pos {E_star ρ D : ℝ}
+    (hE : 0 < E_star) (hρ0 : 0 < ρ) (hρ1 : ρ < 1)
+    (hD : HasDerivAt (K_tilde_ring E_star) D ρ) :
+    0 < D := by
+  have hslope_tendsto : Tendsto (fun r : ℝ => (K_tilde_ring E_star r - K_tilde_ring E_star ρ) / (r - ρ))
+      (𝓝[>] ρ) (𝓝 D) := by
+    have h1 := (hasDerivAt_iff_tendsto_slope.mp hD).mono_left
+      (nhdsWithin_mono ρ (show Set.Ioi ρ ⊆ {ρ}ᶜ from fun r hr => ne_of_gt hr))
+    refine h1.congr (fun r => ?_)
+    simp [slope_def_field]
+  obtain ⟨c, hc, hle⟩ := annulus_positive_right_slope hE hρ0 hρ1
+  exact hc.trans_le (ge_of_tendsto hslope_tendsto hle)
 
 end AdhesionContactLaw

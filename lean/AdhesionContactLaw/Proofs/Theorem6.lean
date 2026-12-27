@@ -1,3 +1,5 @@
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
+-- Modified since the earlier Apache-licensed version listed in NOTICE.
 module
 
 public import AdhesionContactLaw.Defs.Core
@@ -150,11 +152,10 @@ theorem theorem_6a_aniso_virial_localMin {γ : R2 → ℝ}
   unfold U_adh
   linarith
 
-/-- **Theorem 6a(ii) (Anisotropic Roughness Floor & Stiffness Lower Bound with $E^*_{\min} = 2/\gamma_{\max}$):**
+/-- **Theorem 6a(ii) (Anisotropic Roughness Floor with $E^*_{\min} = 2/\gamma_{\max}$):**
 Given $0 < \gamma(\mathbf{q}) \le \gamma_{\max}$ and the Fourier–Gagliardo equivalence
 $U_{\mathrm{el}}^{\mathrm{four}}(E^*_{\min}, \hat{u}) = U_{\mathrm{el}}(E^*_{\min}, u)$,
-both the intrinsic Gagliardo lower bound $U_{\mathrm{Gag}}(E^*_{\min}, \Omega; h) \le U_{\mathrm{el}}^{\mathrm{aniso}}$
-and the isoperimetric stiffness lower bound $2 E^*_{\min} \sqrt{A/\pi} \le K_{\mathrm{aniso}}(\Omega)$ hold. -/
+the intrinsic Gagliardo lower bound $U_{\mathrm{Gag}}(E^*_{\min}, \Omega; h) \le U_{\mathrm{el}}^{\mathrm{aniso}}$ holds. -/
 theorem theorem_6a_aniso_rough_floor {γ : R2 → ℝ} {γ_max : ℝ}
     (hγ_pos : ∀ q : R2, 0 < γ q) (hγ_le : ∀ q : R2, γ q ≤ γ_max)
     {Ω : Set R2} {u h : R2 → ℝ} {u_hat : R2 → ℂ} {d : ℝ}
@@ -196,7 +197,7 @@ theorem theorem_6b_bonded_zero_extension_mono
   rw [← h_energy_eq w]
   exact h2_glb.1 ⟨zeroExt w, rfl⟩
 
-/-- **Theorem 6b (Exact Signed Finite-Thickness Layer Virial Law, eq. (6.1)):**
+/-- **Theorem 6b (Exact Signed Finite-Thickness Layer Virial Law, `eq:thm6b_vir`):**
 For any rigidly backed elastic layer of thickness $H > 0$ whose strain energy satisfies
 exact 3D scaling $U_{\mathrm{el}}^{(H)}[u_\lambda] = \lambda^{-1} U_{\mathrm{el}}^{(\lambda H)}[u]$
 (proved unconditionally for isotropic layers in `U_el_layer_dilate`) and is monotonically

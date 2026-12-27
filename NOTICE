@@ -1,4 +1,44 @@
 Exact Universal Laws for Three-Dimensional Elastic Contact, Adhesive Pull-Off, and Rough-Surface Stickiness — Lean 4 Formalization
 Copyright (C) Dave Goel 2026--now
 
-This product includes software developed by Dave Goel and built on Mathlib 4 (Apache License 2.0).
+This product includes software developed by Dave Goel.
+Mathlib 4 is a dependency under the Apache License, Version 2.0.
+
+Earlier Lean work and repository documentation published at
+https://github.com/david44hello/paper_3d_elastic_adhesion_laws/tree/8ca948f0dd411f0c0e88650f62d89ed830445e39
+retain the Apache License, Version 2.0 (see LICENSE-APACHE).
+This includes the following unchanged source files.
+
+lean/AdhesionContactLaw/Defs/Core.lean
+lean/AdhesionContactLaw/Proofs/EllipticIntegrals.lean
+lean/AdhesionContactLaw/Proofs/LayerMultipliers.lean
+lean/AdhesionContactLaw/Proofs/SonineWeber.lean
+lean/AdhesionContactLaw/Proofs/SphereGagliardo.lean
+lean/AdhesionContactLaw/Proofs/Theorem1.lean
+lean/AdhesionContactLaw/Proofs/Theorem2.lean
+lean/AdhesionContactLaw/Proofs/Theorem3.lean
+lean/AdhesionContactLaw/Proofs/Theorem3Algebra.lean
+lean/AdhesionContactLaw/Proofs/Theorem4.lean
+lean/AdhesionContactLaw/Proofs/Theorem5.lean
+lean/lakefile.toml
+lean/lean-toolchain
+lean/.gitignore
+
+These Lean files have been modified. The earlier versions and all
+material from them remain under the same Apache terms.
+
+lean/AdhesionContactLaw/Paper/Statements.lean
+lean/AdhesionContactLaw/Proofs/AnnulusCapacity.lean
+lean/AdhesionContactLaw/Proofs/NonVacuity.lean
+lean/AdhesionContactLaw/Proofs/Theorem6.lean
+lean/AdhesionContactLaw.lean
+lean/PrintAxioms.lean
+lean/RegistryChallenge.lean
+lean/RegistrySolution.lean
+
+The root README, licenses and notices, Lean README and reading guide,
+comparison configuration, metadata, declaration manifest, claim map
+and dependency manifest also differ from the earlier distribution.
+All prior grants remain in effect for the earlier material.
+For new material see LICENSE. Mathlib is a dependency under its own
+Apache License, Version 2.0.
