@@ -1,10 +1,11 @@
 <!-- LIVE-LINKS-START -->
 **Checked by Lean 4 and nanoda. Lake Comparator checked two selected statements.**
 
-The library treats the 14 main result groups below under the stated
-conditions and named background inputs. In Theorem 6(a)(i) it derives
-the reaction formula and the flat-punch load law from the minimum
-elastic energy. The numerical studies are outside Lean.
+The library treats all 14 of 14 main result groups below under the stated
+conditions and named background inputs, with no own proof steps assumed.
+In Theorem 6(a)(i) it derives the reaction formula and the flat-punch
+load law from the minimum elastic energy. The numerical studies are
+outside Lean.
 
 | Check | Scope | Result |
 | --- | --- | --- |
@@ -39,8 +40,8 @@ For isotropic layers, the bulk form of Theorem 6(b) uses
 Fourier–Plancherel identities on a strip, approximation in depth and
 reconstruction of displacement fields. No cited source states it in
 exactly this form. The energy minima and stiffness formulas are derived
-in Lean from that input. The bonded slab result for general tensors
-is independent of this assumption.
+in Lean from that input. The bonded slab result for general compressible
+tensors is independent of this assumption.
 
 | Result | Subject | Main inputs and scope |
 | --- | --- | --- |
@@ -49,7 +50,7 @@ is independent of this assumption.
 | 1(c) | Sharp contact about arbitrary origins | Local first-order approximation, trace extension and the boundary shape derivative. |
 | 1(d) | Periodic variational law | A coercive wall for attainment. The zero-load observation needs gap clearance and derivative domination. |
 | 2(a) | Patch decomposition | Extension, Sobolev and Coulomb estimates and regular-patch potential theory. |
-| 2(b) | Pinned force and disk rigidity | Boundary variation, edge normalization, divergence and fractional exterior symmetry. |
+| 2(b) | Pinned force and disk rigidity | Boundary variation, edge normalization, divergence and fractional exterior symmetry. The strict pinned exterior theorem (`thm_2b_strict_pinned_exterior`) applies to strictly positive tensile loads `F_pull > 0` (`d < 0`); flat-punch stiffness and `F_pull = K * (-d)` enter as parameters discharged by Theorem 2(a) at `h = 0`. |
 | 2(c) | The annulus | The radial proof is unconditional within its parameter range. The field implication uses the planar inputs listed below. |
 | 3(a) | Subcritical patches and the spherical limit | Trace and patch inputs, boundary variation, dilation condition and the Riesz solution. |
 | 3(b) and Corollary 1 | Elliptical ceiling and conical pull-off | Galin signs or scale minimality for the physical bound, the Riesz solution and the nonadhesive cone solution. |
@@ -57,7 +58,7 @@ is independent of this assumption.
 | 4(b) | Loss of adhesion on a fixed patch | Positive density core, a dyadic increment bound or its expectation version, and the stated measurability hypotheses. |
 | 4(c) and 2(d) | Capacity, splitting and cross-talk | Potential theory, rearrangement and its equality case, quasi-continuity and shape differentiation where used. |
 | 5(a,b) | Strength, crossover and finite-range balance | Smooth density, distributional equilibrium and the patch estimates. The disk calculation uses `RieszHalfSpace`. The energy branch requires a nonpositive total potential. |
-| 6(a,b) | Crystals and finite thickness | Fourier, Sobolev and trace extension inputs, compliance bounds and boundary variation where used. Cross-talk uses compact trace representation for bounded arrays. The layers use the stated Fourier, Green and boundary inputs, isotropic impedance for the example and the kinematic strip transform for isotropic layers. The bonded three-dimensional argument also treats general positive-definite tensors. |
+| 6(a,b) | Crystals and finite thickness | Fourier, Sobolev and trace extension inputs, a given bounded surface compliance symbol γ (derived from a three-dimensional elastic tensor only for the stretched orthotropic crystal), and boundary variation where used. Cross-talk uses compact trace representation for bounded arrays. The layers use the stated Fourier, Green and boundary inputs, isotropic impedance for the example and the kinematic strip transform for isotropic layers (covering isotropic incompressible bonded slabs). The bonded three-dimensional argument also treats general positive-definite compressible tensors. |
 
 ## Two results selected for comparison
 
@@ -274,12 +275,15 @@ mathematical question they answer.
 to derive the disk conclusion from the
 [exterior theorem of Soave and Valdinoci, Theorem 1.1](https://arxiv.org/pdf/1412.5074#page=2).
 It allows finitely many separated components and a disconnected exterior.
-The boundary input includes half-Hölder regularity, a continuous
-normal opening coefficient and its squared relation to the release rate.
-The proof derives the constant normal derivative and exterior equation
-for the capacitary potential. The older ring-flow implication separately
-assumes radial symmetry for uniform release and a Hadamard derivative
-with zero area rate.
+The boundary input (`PunchBoundaryLaw`) includes half-Hölder regularity,
+a continuous normal opening coefficient and its squared relation to the
+release rate with a strictly positive proportionality factor; accordingly
+`thm_2b_strict_pinned_exterior` applies strictly to positive tensile
+loads `F_pull > 0` (`d < 0`), excluding the zero-load case `F_pull = 0`
+(`d = 0`). The proof derives the constant normal derivative and exterior
+equation for the capacitary potential. The older ring-flow implication
+separately assumes radial symmetry for uniform release and a Hadamard
+derivative with zero area rate.
 
 ### Anisotropic contacts and layers
 
@@ -289,8 +293,16 @@ minimum. It proves differentiability and identifies the load with
 minus the elastic reaction on any finite-energy test equal to one
 on the patch. This holds for signed profiles and loads.
 For a flat punch the capacitary mean is zero, so
-the load equals minus the stiffness times the approach. The pinned
-ceiling also uses the Hadamard formula and the release-rate bounds.
+the load equals minus the stiffness times the approach for every
+displacement. In `thm_6a_pythagorean_and_flat_punch`, the final
+implication places both the Hadamard–Kendall boundary identity and the
+pinned ceiling together under `0 ≤ F_pull`, `0 ≤ G_loc ≤ w`, the
+Hadamard shape derivative, and integrability of both the release-weighted
+flux and the positive-projection term (so unlike `thm_2b_flat_punch_complete`, this single declaration
+does not separate the boundary identity for supercritical tensile states
+with `max G_loc > w`). The surface compliance symbol γ is taken as a
+given surface input (constructed from a three-dimensional elastic tensor
+only for the stretched orthotropic crystal below).
 
 `Paper/Anisotropic.lean` gives the periodic virial inequalities at
 each minimizer in a nonempty admissible class. Attainment uses wall
@@ -336,7 +348,7 @@ The strong dilation limit transfers local minimality in the layer
 space to the dilation path (`Paper/IsotropicLayers.lean`).
 For isotropic layers with positive modulus, the height derivative is
 strictly negative for finite-energy traces nonzero on a set of positive
-area. For a general bonded slab the result is nonpositivity.
+area. For a general compressible bonded slab the result is nonpositivity.
 An integrable trace of finite layer energy on an isotropic incompressible
 bonded layer has zero net volume.
 The [reading guide](WHAT_TO_READ.md#anisotropy-and-finite-thickness)

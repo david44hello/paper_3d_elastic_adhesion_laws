@@ -185,12 +185,16 @@ The definitions and external hypotheses are in `Defs` under
   Its exterior may be disconnected. The common edge derivative is a
   special case of the derivative prescribed on each component.
   In the strict pinned theorem the shape need not be symmetric in advance.
-  The boundary law gives half-Hölder regularity, a continuous half-order
-  normal derivative, and release proportional to its square. The proof
-  uses the weak exterior equation, decay, the upper bound one and the
-  common sign of the edge derivatives. This argument uses no ring-flow
-  derivative. The strict pinned ceiling uses the ordinary dilation
-  Hadamard derivative and the divergence formula.
+  The boundary law (`PunchBoundaryLaw`) gives half-Hölder regularity, a
+  continuous half-order normal derivative, and release proportional to its
+  square with a strictly positive proportionality factor `0 < c`;
+  accordingly `thm_2b_strict_pinned_exterior` applies strictly to positive
+  tensile loads `F_pull > 0` (`d < 0`), excluding the zero-load case
+  `F_pull = 0` (`d = 0`), where `0 < F_EB` holds immediately from
+  `w, K, A > 0`. The proof uses the weak exterior equation, decay, the
+  upper bound one and the common sign of the edge derivatives. This
+  argument uses no ring-flow derivative. The strict pinned ceiling uses
+  the ordinary dilation Hadamard derivative and the divergence formula.
 * `Paper/PatchDecomposition.lean` gives the mean against the equilibrium
   probability, a unique displacement up to null sets, the energy
   decomposition and force as the negative derivative and negative weak
@@ -336,11 +340,15 @@ seminorm. It may change sign.
    pressure gives the balance on smooth tests, smooth density also
    identifies the tensile load with minus the pressure integral.
 3. `thm_6a_pythagorean_and_flat_punch` takes the zero profile and zero
-   extension. The mean vanishes, giving `F_pull = K * (-d)`. The
-   boundary identity uses degree-zero homogeneity of compliance and a
-   Hadamard shape derivative. With nonnegative tensile load and release
-   rates between zero and the work of adhesion it gives the pinned
-   ceiling. The star-shaped case uses the area formula for the flux.
+   extension. The mean vanishes, giving `F_pull = K * (-d)` for every
+   displacement `d`. In its final implication, both the Hadamard–Kendall
+   boundary identity (from degree-zero homogeneity of compliance and the
+   Hadamard shape derivative) and the pinned ceiling sit together under
+   the combined hypotheses `0 ≤ F_pull`, `0 ≤ G_loc ≤ w`, and
+   integrability of both the release-weighted flux and the
+   positive-projection term (so unlike `thm_2b_flat_punch_complete`, this single declaration excludes
+   supercritical tensile states with `max G_loc > w` from the boundary
+   identity). The star-shaped case uses the area formula for the flux.
 
 For cohesive contact, `aniso_cohesive_estimate` is a separate estimate
 given a work pairing. The weak equilibrium result
@@ -575,7 +583,9 @@ inputs with extra hypotheses. The following limitations concern those earlier st
 - **2(c), 3(b).** The older auxiliary formulations use additional
   hypotheses on shape derivatives and pressure moments.
   Use the two compared statements above for the stronger results.
-  The additional cone claim in Corollary 1 remains conditional.
+  The additional cone claim in Corollary 1 remains conditional in that
+  earlier file; see `Paper/Subcritical.lean` (`cor_1_conical_full`) for
+  the proof given `RieszHalfSpace` and `LoveCone`.
 - **4(a,b).** The sphere calculation starts at the reduced integral. The
   roughness infimum does not enforce the full homogeneous-space condition.
   The square-integrability result uses bounded patches. See `Paper/Destruction.lean` for the finite-area formulation.
@@ -586,5 +596,6 @@ inputs with extra hypotheses. The following limitations concern those earlier st
   minimizers to overlap, sufficient for strict subadditivity. The
   equality case in the rearrangement argument still takes a nonnegative
   minimizer as input. Almost-everywhere constraints do not encode capacity
-  exceptions. The full disk characterization and cross-talk integral
+  exceptions in that earlier file; see `Paper/CapacityRigidity.lean`
+  (`thm_4c_qcap_complete`) for the quasi-capacity characterization. The full disk characterization and cross-talk integral
   are outside the comparison. See `Paper/CrossTalk.lean` for the interaction sum.
