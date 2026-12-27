@@ -438,7 +438,8 @@ modal work. The variational route below does not use that input.
   slices with fixed traces, and inverse transformation of continuous
   longitudinal profiles with integrable strain. These analytic facts
   are inputs. They involve no elastic energy, stiffness or minimization.
-  See the [Fourier–Plancherel transform and Sobolev spaces, §§4.2–4.3](https://www.dpmms.cam.ac.uk/~cmw50/resources/Part-II-AoF/AoFCh4.pdf#page=16)
+  See [Parseval, Theorem 4.6](https://www.dpmms.cam.ac.uk/~cmw50/resources/Part-II-AoF/AoFCh4.pdf#page=12)
+  and [Sobolev spaces, §4.6](https://www.dpmms.cam.ac.uk/~cmw50/resources/Part-II-AoF/AoFCh4.pdf#page=39)
   for the underlying transform. The precise joint formulation for
   the strip is given explicitly here.
 * In the frame along the horizontal frequency, rotate the complex
