@@ -1,4 +1,32 @@
-# Shape bounds in elastic adhesion
+# Elastic adhesion
+
+## Results by theorem
+
+Theorem numbers as in version 2 of the paper. The table lists the
+main deductions and summarizes their inputs. The [reading guide](WHAT_TO_READ.md)
+gives the background results, their scope and the named assumptions.
+[PrintAxioms.lean](PrintAxioms.lean) prints the full statements and their
+axioms in paper order. Hypotheses occur in the statements themselves.
+The numerical suites are outside these proofs.
+
+| Result | Subject | Main inputs and scope |
+| --- | --- | --- |
+| 1(a) | Cohesive dilation and translation | Local minimality or stationarity, admissible gaps and integrable bounds on the differentiated potential. |
+| 1(b) | Unilateral contact and the load exponent | General profiles take a finite contact pressure. Homogeneous profiles use Sobolev extension, positive functional representation and the inverse kernel. |
+| 1(c) | Sharp contact about arbitrary origins | Local first-order approximation, trace extension and the boundary shape derivative. |
+| 1(d) | Periodic variational law | A coercive wall for attainment. The zero-load observation needs gap clearance and derivative domination. |
+| 2(a) | Patch decomposition | Extension, Sobolev and Coulomb estimates and regular-patch potential theory. |
+| 2(b) | Pinned force and disk rigidity | Boundary variation, edge normalization, divergence and fractional exterior symmetry. |
+| 2(c) | The annulus | The radial proof is unconditional within its parameter range. The field implication uses the planar inputs listed below. |
+| 3(a) | Subcritical patches and the spherical limit | Trace and patch inputs, boundary variation, dilation condition and the Riesz solution. |
+| 3(b) and Corollary 1 | Elliptical ceiling and conical pull-off | Galin signs or scale minimality for the physical bound, the Riesz solution and the nonadhesive cone solution. |
+| 4(a) and Corollary 2 | Energy floor and spectral bounds | Quasi-continuous representatives and the modulo-constants identity. Stationary full energy uses the spectral model. Periodic energy uses the Fourier series on the torus. |
+| 4(b) | Loss of adhesion on a fixed patch | Positive density core, a dyadic increment bound or its expectation version, and the stated measurability hypotheses. |
+| 4(c) and 2(d) | Capacity, splitting and cross-talk | Potential theory, rearrangement and its equality case, quasi-continuity and shape differentiation where used. |
+| 5(a,b) | Strength, crossover and finite-range balance | Smooth density, distributional equilibrium and the patch estimates. The energy branch requires a nonpositive total potential. |
+| 6(a,b) | Crystals and finite thickness | Fourier, Green and boundary inputs, isotropic impedance for the example and horizontal Fourier separation for the two isotropic bases. The bonded three-dimensional argument also treats general positive-definite tensors. |
+
+## Two results selected for comparison
 
 Theorem numbers follow [version 2 of the paper](https://doi.org/10.5281/zenodo.25679119).
 The mathematical statements are unchanged from version 1.
@@ -239,13 +267,14 @@ Use Lean and Mathlib v4.37.1 with the pinned manifest. From this directory run
 
 ```sh
 lake exe cache get
-lake build RegistrySolution
+lake build AdhesionContactLaw RegistrySolution
 lake env lean PrintAxioms.lean
-lake comparator --paranoid
+lake comparator
 ```
 
-`lake build AdhesionContactLaw` checks the additional results. The
-axiom command above reports only on the two comparison targets.
+The library build includes the results in the table. The axiom
+command lists 67 declarations from those sections. The comparator
+checks the two target statements listed below.
 
 `RegistryChallenge.lean` holds only the two target types, with placeholder
 proofs by design. `RegistrySolution.lean` imports their proofs. The

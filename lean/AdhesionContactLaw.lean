@@ -57,6 +57,7 @@ public import AdhesionContactLaw.Paper.PhysicalLayer
 public import AdhesionContactLaw.Paper.IsotropicLayers
 public import AdhesionContactLaw.Paper.HomogeneousAnisotropic
 public import AdhesionContactLaw.Paper.SpectralDensity
+public import AdhesionContactLaw.Paper.TorusMoments
 
 @[expose] public section
 

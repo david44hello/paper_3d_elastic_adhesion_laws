@@ -177,7 +177,7 @@ The definitions and external hypotheses are in `Defs` under
   The boundary law gives half-Hölder regularity, a continuous half-order
   normal derivative, and release proportional to its square. The proof
   uses the weak exterior equation, decay, the upper bound one and the
-  common sign of the edge derivatives. This route needs no ring-flow
+  common sign of the edge derivatives. This argument uses no ring-flow
   derivative. The strict pinned ceiling uses the ordinary dilation
   Hadamard derivative and the divergence formula.
 * `Paper/PatchDecomposition.lean` gives the mean against the equilibrium
@@ -280,6 +280,10 @@ The definitions and external hypotheses are in `Defs` under
   derives the energy by testing rescaled fields and obtains the full
   trace parabola by adding a flat punch and reversing that shift on
   each competitor.
+* `Paper/TorusMoments.lean` applies the two moment bounds to the
+  actual Fourier energy on the unit torus. Given weak derivatives in
+  Fourier coordinates, Parseval gives mean-square height, slope and
+  Laplacian directly from the zeroth, second and fourth moments.
 * **Corollary 2.** `Paper/SpectralDensity.lean` identifies the energy
   per area with the first radial spectral moment times E*/4, in the
   full-contact spectral model. `torus_energy_eq` treats the Fourier

@@ -1458,8 +1458,8 @@ theorem U_slab_3D_pos_of_L2_pos (T : ElasticTensor3D) {H : ℝ} (hH : 0 < H)
   exact lt_of_lt_of_le (mul_pos (by positivity) hu_pos)
     (U_slab_3D_ge_poincare T hH hα₀ hpd hu_adm hu_sq)
 
-/-- **PROVED concrete 3D dilation scaling and antitone thickness monotonicity of `U_slab_3D`
-(ZERO `hAdm_scale`, ZERO `hAdm_zero_ext`, ZERO `hAdm_bdd`, and nonemptiness ONLY for the given `u`!):** -/
+/-- Dilation scaling and monotonicity of the concrete three-dimensional
+slab minimum. Nonemptiness is required only for the prescribed trace. -/
 theorem U_slab_3D_scale_and_antitone (T : ElasticTensor3D) :
     (∀ {H lam : ℝ} {u : R2 → ℝ}, 0 < H → 0 < lam →
       Nonempty (BondedSlabField T (lam * H) u) →
