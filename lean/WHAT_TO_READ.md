@@ -51,9 +51,9 @@ The definitions and external hypotheses are in `Defs` under
    compares the angular kernel under interpolation and translation.
    `Proofs/RadialVariation.lean` passes both estimates to the infimum.
    `Proofs/RadialDerivative.lean` proves equality of the two one-sided
-   derivatives and rescales to unit outer radius. `AnnulusRims.lean`
+   derivatives and rescales to unit outer radius. `Proofs/AnnulusRims.lean`
    then recovers the normalized rates and force for every ratio.
-   `InnerRim.lean` moves a small part of a trial charge into the hole.
+   `Proofs/InnerRim.lean` moves a small part of a trial charge into the hole.
    The Thin modules compare increments of weighted kernels and
    pass logarithmic and derivative bounds through the infimum.
 2. `Proofs/GalinWork.lean` integrates chords of the disk in both orders
@@ -65,22 +65,22 @@ The definitions and external hypotheses are in `Defs` under
    `Proofs/EllipseModels.lean` uses variations of a maximizing pressure to
    prove the angular identity. Its other case takes only local minimality
    in the scale variable. The general subcritical implication is separate.
-3. For the annular field implication, `AngularAverage.lean` evaluates
-   the kernel off the diagonal. `RadialAverage.lean` and
-   `PlanarReduction.lean` project an equilibrium to radii and lift trial
-   charges. `ObstacleCapacity.lean` compares compact tests with almost
-   everywhere obstacles. `PlanarPairing.lean` varies the equality case
-   of the Coulomb bound to recover the weak reaction. `AnnularHadamard.lean`
-   and `AnnularField.lean` recover the opening rates for that field.
-4. For the ellipse, `GalinChord.lean` through `GalinPotential.lean`
+3. For the annular field implication, `Proofs/AngularAverage.lean` evaluates
+   the kernel off the diagonal. `Proofs/RadialAverage.lean` and
+   `Proofs/PlanarReduction.lean` project an equilibrium to radii and lift trial
+   charges. `Proofs/ObstacleCapacity.lean` compares compact tests with almost
+   everywhere obstacles. `Proofs/PlanarPairing.lean` varies the equality case
+   of the Coulomb bound to recover the weak reaction. `Proofs/AnnularHadamard.lean`
+   and `Proofs/AnnularField.lean` recover the opening rates for that field.
+4. For the ellipse, `Proofs/GalinChord.lean` through `Proofs/GalinPotential.lean`
    integrate the pressure along chords and then over directions.
-   `GalinMinimum.lean` solves for both coefficients and compares all
-   feasible fields. `GalinFlat.lean` and `TraceMinimum.lean` prove the
-   stiffness and the energy decomposition. `EllipseMeasure.lean` permits
-   the use of the closed ellipse. `EllipsePatch.lean` relates the two
-   potentials. `EllipsePressure.lean`, `EllipseLimit.lean` and
-   `EllipseReaction.lean` give the pressure moment, normal limit and
-   weak reaction. `ShapeGeometry.lean` computes the annular area and
+   `Proofs/GalinMinimum.lean` solves for both coefficients and compares all
+   feasible fields. `Proofs/GalinFlat.lean` and `Proofs/TraceMinimum.lean` prove the
+   stiffness and the energy decomposition. `Proofs/EllipseMeasure.lean` permits
+   the use of the closed ellipse. `Proofs/EllipsePatch.lean` relates the two
+   potentials. `Proofs/EllipsePressure.lean`, `Proofs/EllipseLimit.lean` and
+   `Proofs/EllipseReaction.lean` give the pressure moment, normal limit and
+   weak reaction. `Proofs/ShapeGeometry.lean` computes the annular area and
    positive projection and proves smoothness of the angular moments.
 5. Outside the comparison, `Proofs/EllipseTrace.lean` takes the inward
    limit on a homothetic ray and computes its normal projection.
@@ -167,7 +167,7 @@ The definitions and external hypotheses are in `Defs` under
   `thm_1d_unconstrained_zero_load` takes gap clearance and integrable
   domination. The same file proves the $C^1(\mathbb{T}_1^2) \hookrightarrow H^{1/2}(\mathbb{T}_1^2)$
   embedding (`inHhalfTorus_of_C1`, `thm_1d_prescribed_mean_of_C1`). The
-  general virial sandwich without a coercive wall is in `Statements.lean`.
+  general virial sandwich without a coercive wall is in `Paper/Statements.lean`.
 * `Paper/FlatPunch.lean`, `Proofs/DiskKelvin.lean`, and `Proofs/RadialDecomp.lean`
   prove translation invariance of `K_varENN`, exact linear scaling of
   `flatEnergy` around every origin $x_0$, the Hadamard–Kendall identity for all
@@ -223,12 +223,12 @@ The definitions and external hypotheses are in `Defs` under
   expectation estimate. Its Bochner form also requires almost sure
   finiteness and integrability of the real-valued energy.
 * `Proofs/BoundedCapacity.lean` and `Paper/CapacityRigidity.lean` cover
-  Theorems 4(c) and 2(d). `BoundedCapacity.lean` proves finiteness of
+  Theorems 4(c) and 2(d). `Proofs/BoundedCapacity.lean` proves finiteness of
   `K_varENN E Ω` for every bounded set (pure Mathlib), existence of a
   unit-bounded nonnegative capacitary minimizer $0 \le v \le 1$ given
   `FractionalSobolevData`, superlevel rearrangement $v^* \ge 1$ on $D_a$,
   and pointwise inter-disk distance increase under radial center shifts.
-  `CapacityRigidity.lean` restricts `AlmgrenLiebInput` to $0 \le v \le 1$ in
+  `Paper/CapacityRigidity.lean` restricts `AlmgrenLiebInput` to $0 \le v \le 1$ in
   $L^4$, proves the two-sided stiffness sandwich, strict subadditivity for
   bounded islands, disk rigidity and the $N^{1/4}$ congruent-disks
   ceiling. In `thm_4c_qcap_complete`, equality means zero outer capacity
@@ -273,7 +273,7 @@ The definitions and external hypotheses are in `Defs` under
   projection ceilings on arbitrary geometrically similar punches.
 * `Paper/Sphere.lean` integrates the original two-point Gagliardo kernel
   on a disk by the chord method in `Proofs/PlaneChords.lean`,
-  `ChordMoments.lean` and `SphericalKernel.lean`. This calculation needs
+  `Proofs/ChordMoments.lean` and `Proofs/SphericalKernel.lean`. This calculation needs
   no hypothesis beyond the parameters. The ratio to the almost-everywhere
   minimum uses `RieszHalfSpace`. `Paper/OpenTrace.lean` proves
   `continuous_halfQuasiContinuous` and `thm_4a_full_continuous`.

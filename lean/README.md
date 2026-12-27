@@ -167,7 +167,7 @@ Each angular moment extends smoothly through the circular limit.
 The rate law is `G = K_I²/(2 E*)`. The independent lemma `inward_intensity`
 computes the inward normal pressure limit. The comparison uses this lemma
 in the implication given `RieszHalfSpace`. There the proof constructs the
-unit flat-punch field in `GalinFlat.lean`. The statement gives the total
+unit flat-punch field in `Proofs/GalinFlat.lean`. The statement gives the total
 pressure, pressure-weighted height and variational stiffness. It proves
 that the unrestricted zero-load minimum over offsets and fields is
 the maximum over the two Galin modes. The fixed-displacement minimum
