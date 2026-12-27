@@ -225,10 +225,12 @@ mathematical question they answer.
   paths continuous on the closure and `QuasiRepresentativeInput`.
   `Proofs/BoundedCapacity.lean` and `Paper/CapacityRigidity.lean`
   treat capacity bounds and the energy change when disk centers
-  move apart. In the lower capacity bound, equality holds exactly
-  when there is a disk of the same area such that the part of the patch
-  outside the closed disk has zero capacity and the part of the open
-  disk missing from the patch has zero area.
+  move apart. In the lower bound for a bounded measurable patch of
+  positive area, equality holds exactly when a disk of the same area
+  satisfies two conditions. The part of the open disk missing from the
+  patch has zero area. The part of the patch outside the closed disk
+  has zero capacity for the quasi-everywhere stiffness `K_qcapENN`,
+  or zero area for the almost-everywhere stiffness `K_varENN`.
 * **Finite range.** The strength and fracture bounds, the two
   crossover radii and rigid pull-off are in `Paper/Crossover.lean`,
   `Paper/FiniteRange.lean` and `Paper/Rigid.lean`. The use of bounded
@@ -252,8 +254,10 @@ with zero area rate.
 `Paper/Anisotropic.lean` gives the periodic virial inequalities for any
 nonempty admissible class. Attainment uses wall coercivity, with negative
 trial energy for free mean. It identifies the fixed-patch energy parabola
-and the capacitary mean. The patch bound applies under kernel
-nonnegativity, reaction positivity or the separate denominator sign.
+and the capacitary mean. The patch ceiling requires a nonpositive
+dilation derivative of the patch potential at fixed displacement.
+It also requires a nonnegative kernel, a nonnegative reaction or
+a positive denominator.
 The ellipse reaction uses the Galin–Willis density as an input.
 The Fourier, extension, Sobolev and Hadamard inputs are explicit.
 
@@ -261,9 +265,13 @@ The real-space energy identity follows from angular inversion and a
 general directional Plancherel input. The full convexity equivalence
 is in `Paper/SymbolConvexity.lean`. Strict splitting uses general
 Abel convolution and smooth density, or analytic stiffness as a
-separate alternative. `Paper/AnisoCharge.lean` derives the cross-talk
-identity for a charge measure from a compact trace representation,
-polar boundary and continuous isolated potentials. Absolute continuity
+separate alternative. For two or more pairwise disjoint open islands
+of positive area and finite total area, `Paper/AnisoCharge.lean`
+derives the cross-talk identity for a charge measure. It takes a
+nonnegative kernel, a compliance bounded above and away from zero,
+the strictness, extension and Sobolev inputs, a compact trace
+representation, polar boundary and continuous isolated potentials.
+Absolute continuity
 of this measure with respect to area is outside that result. The older
 density formulation assumes the equilibrium measures and weak equations.
 The stretched crystal example uses the Fourier convolution input and
