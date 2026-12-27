@@ -150,15 +150,17 @@ The definitions and external hypotheses are in `Defs` under
   use `SmoothPlane` for all finite orders of differentiability.
   `smooth_test_on_ball` constructs a test of positive integral in every
   disk, equal to one at its center.
-* `Paper/Periodic.lean` proves Theorem 1(d) in pure Mathlib (no cited inputs)
-  on real-valued $H^{1/2}(\mathbb{T}_1^2; \mathbb{R})$ with an extended-real
-  coercive wall $g_{\mathrm{wall}} \in [-\infty, \infty)$: explicit
-  constant-gap trial field, concavity, finite one-sided derivatives and
-  countable exceptional set, attainment, uniqueness-implies-differentiability
-  for both prescribed mean (`thm_1d_prescribed_mean`) and unconstrained mean
-  with Chebyshev/Fatou mean-escape exclusion (`thm_1d_unconstrained_mean`),
-  zero net load (`thm_1d_unconstrained_zero_load`, under gap clearance and
-  $L^1$ domination), and the automatic $C^1(\mathbb{T}_1^2) \hookrightarrow H^{1/2}(\mathbb{T}_1^2)$
+* `Paper/Periodic.lean` treats the two coercive-wall cases in Theorem 1(d)
+  in Mathlib. For a prescribed mean with clearance,
+  `thm_1d_prescribed_mean` gives a constant-gap trial, concavity,
+  finite one-sided derivatives, a countable exceptional set, attainment
+  and differentiability at uniqueness. For a free mean,
+  `thm_1d_unconstrained_mean` gives concavity, attainment at the chosen
+  scale and differentiability there at uniqueness. It uses a bounded
+  measurable profile, decay of the potential at positive infinity and a
+  negative trial at that scale. The zero-load result
+  `thm_1d_unconstrained_zero_load` takes gap clearance and integrable
+  domination. The same file proves the $C^1(\mathbb{T}_1^2) \hookrightarrow H^{1/2}(\mathbb{T}_1^2)$
   embedding (`inHhalfTorus_of_C1`, `thm_1d_prescribed_mean_of_C1`). The
   general virial sandwich without a coercive wall is in `Statements.lean`.
 * `Paper/FlatPunch.lean`, `Proofs/DiskKelvin.lean`, and `Proofs/RadialDecomp.lean`
@@ -207,12 +209,14 @@ The definitions and external hypotheses are in `Defs` under
   energy, with finite area sufficing for the necessary condition, closed
   shells, and cutoff-dependent final indices (`shellBound` in
   `Proofs/DyadicCutoff.lean`; no external results). `Proofs/MeasurableEnergy.lean`
-  proves lower semicontinuity of `unrestrictedEnergy` on $L^2(\Omega)$ via
-  Banach–Alaoglu, separability of $L^2(\Omega)$, genuine Borel measurability
-  of both `unrestrictedEnergy E Ω (h ω)` (for any jointly measurable `h`) and
-  `quasiRough E Ω (h ω)` (for continuous sample paths on open `Ω` given
-  `QuasiRepresentativeInput`), and the Bochner expectation bound
-  (`thm_4b_random_measurable`).
+  uses `FractionalSobolevData` on a measurable patch of finite positive
+  area. Lower semicontinuity on $L^2(\Omega)$ and separability yield
+  measurability of `unrestrictedEnergy E Ω (h ω)` for jointly measurable
+  data. For `quasiRough` the patch is open, the paths are continuous on
+  its closure and `QuasiRepresentativeInput` is given. Under the
+  increment bound, `thm_4b_random_measurable` gives the extended-real
+  expectation estimate. Its Bochner form also requires almost sure
+  finiteness and integrability of the real-valued energy.
 * `Proofs/BoundedCapacity.lean` and `Paper/CapacityRigidity.lean` cover
   Theorems 4(c) and 2(d). `BoundedCapacity.lean` proves finiteness of
   `K_varENN E Ω` for every bounded set (pure Mathlib), existence of a
@@ -221,11 +225,13 @@ The definitions and external hypotheses are in `Defs` under
   and pointwise inter-disk distance increase under radial center shifts.
   `CapacityRigidity.lean` restricts `AlmgrenLiebInput` to $0 \le v \le 1$ in
   $L^4$, proves the two-sided stiffness sandwich, strict subadditivity for
-  bounded islands, disk rigidity (including the exterior $< 1$ arcsin
-  derivation, converse, and q.e. capacity rigidity $\mathrm{Cap}(\Omega \setminus \overline{D}) = 0$),
-  the $N^{1/4}$ congruent-disks ceiling (`thm_2d_congruent_disks_ceiling`),
-  and the radial center-shift strict Coulomb energy drop with $K'(0) > 0$
-  linked directly to `K_varENN` and `G_loc`.
+  bounded islands, disk rigidity and the $N^{1/4}$ congruent-disks
+  ceiling. In `thm_4c_qcap_complete`, equality means zero outer capacity
+  outside the closed disk and zero missing area inside the open disk.
+  For separated congruent disks, `thm_2d_disk_array_no_uniform_G`
+  assumes the radial center-shift derivative exists and proves it is
+  positive. The exclusion of uniform release uses the Hadamard formula
+  for that derivative and the vanishing normal integral on each circle.
 * `outerHalfCap` uses the squared L⁴ norm plus the squared seminorm on
   open neighborhoods. `Proofs/QuasiTrace.lean` bounds this cost by a constant
   times the seminorm cost given the critical Sobolev estimate. For the space and inequality see
@@ -253,18 +259,25 @@ The definitions and external hypotheses are in `Defs` under
 * `Paper/Crossover.lean` proves the two disk radii with the variational
   disk stiffness, the positive total energy at Kendall's load, the factor √2,
   exact equality `disk_projection_ceiling_eq_Kendall` (`projectionCeiling = F_Kendall`
-  on a disk), and the unified `thm_5a_complete` given `RieszHalfSpace` and
-  `CoulombDualEstimate`. `arbitrary_crossover` compares scaled strength and
+  on a disk), and the unified `thm_5a_complete`. The latter uses
+  `RieszHalfSpace`, `CoulombDualEstimate`, `PatchInput`, smooth density,
+  weak balance and the tensile strength bound on integrable pressure.
+  The fracture estimate takes an integrable potential bounded below by
+  minus the work of adhesion and nonpositive total energy.
+  `arbitrary_crossover` compares scaled strength and
   projection ceilings on arbitrary geometrically similar punches.
 * `Paper/Sphere.lean` integrates the original two-point Gagliardo kernel
   on a disk by the chord method in `Proofs/PlaneChords.lean`,
   `ChordMoments.lean` and `SphericalKernel.lean`. This calculation needs
   no hypothesis beyond the parameters. The ratio to the almost-everywhere
   minimum uses `RieszHalfSpace`. `Paper/OpenTrace.lean` proves
-  `continuous_halfQuasiContinuous`, `thm_4a_full_continuous`, and
-  `thm_4a_coincides_2a` (agreement of the trace infima on open patches for
-  data continuous on the closure given `QuasiRepresentativeInput`). Its
-  full-contact equality uses `ModuloConstantsInput`.
+  `continuous_halfQuasiContinuous` and `thm_4a_full_continuous`.
+  Its full-contact equality uses `ModuloConstantsInput`. On an open
+  patch with data continuous on the closure, `open_trace_energy` equates
+  the two infima given `QuasiRepresentativeInput`. For positive area,
+  `thm_4a_coincides_2a` also identifies the minimizing energy of Theorem
+  2(a) given the half-order trace hypotheses, `FractionalSobolevData`,
+  `CoulombDualEstimate`, `PatchInput` and `ExtensionInput`.
 * `Paper/Subcritical.lean` proves Theorem 3(a) and Corollary 1:
   `memLp_and_gagliardo_lt_top_of_homogeneous` derives `MemLp h 2` and
   `gagliardoEnergyENN Ω h < ⊤` automatically for every $\alpha > 0$ homogeneous
