@@ -38,8 +38,9 @@ theorems nor the two corollaries.
 
 For annuli, stiffness is differentiable at every hole ratio in (0,1).
 In the radial model the rim rates are normalized stiffness derivatives.
-The outer rim reaches the critical rate first. The onset force lies
-strictly between the equal-area bound and the positive-projection
+The outer rim reaches the critical rate first. The onset force exceeds
+the energy-balance force `sqrt(4 w K A)` computed with the ring's own
+stiffness K and area A. It is strictly below the positive-projection
 bound at the centre of the ring.
 For ellipses, a nonpositive dilation derivative gives the force ceiling.
 The proof derives that sign for local minimizers over scale and for
@@ -80,8 +81,9 @@ stiffness is strictly positive. The proof obtains both partial
 derivatives, defines the rim rates as their normalized values and shows
 that the outer one exceeds the strictly positive inner one. For each positive
 work of adhesion the proof constructs the onset displacement and
-derives the exact force, strictly between the equal-area bound and
-the positive-projection bound at the centre.
+derives the exact force. It lies strictly between the ring's own
+energy-balance force `sqrt(4 w K A)` and the positive-projection
+bound at the centre.
 
 As width t tends to zero at fixed a, the ratio to the energy-balance
 force grows like `sqrt(log(32a/t)/2)`. The force divided by `sqrt(t)`
@@ -175,8 +177,10 @@ The proofs beyond the two comparison targets are organized by the
 mathematical question they answer.
 
 * **Equilibrium.** The cohesive and unilateral contact results include
-  the radial identity and positivity of the unilateral load
-  (`Paper/Signorini.lean`). For a continuous homogeneous indenter of
+  the radial identity. In the unilateral problem the load is positive
+  at positive indentation for a continuous profile that vanishes at
+  the origin, given a contact state (`Paper/Signorini.lean`).
+  For a continuous homogeneous indenter of
   positive degree, continuously differentiable and strictly positive
   away from the origin, the proof constructs a contact measure at every
   positive indentation. It uses the critical Sobolev inequality, the
@@ -198,6 +202,8 @@ mathematical question they answer.
   on a bounded open patch of positive area for a nonnegative
   continuous homogeneous profile of positive degree, continuously
   differentiable off the origin, with positive roughness energy.
+  The ceiling requires a nonpositive derivative of the patch potential
+  under dilation at fixed displacement.
   It uses patch, extension, Sobolev and Coulomb inputs. The scale and
   modulus invariance result is for degree two. The cone energy in
   Corollary 1 follows from the nonadhesive cone solution and the
@@ -212,8 +218,11 @@ mathematical question they answer.
   Its result for `quasiRough` also requires an open patch, sample
   paths continuous on the closure and `QuasiRepresentativeInput`.
   `Proofs/BoundedCapacity.lean` and `Paper/CapacityRigidity.lean`
-  treat capacity bounds, equality for disks up to sets of zero capacity
-  and the energy change when the centers of disks move apart.
+  treat capacity bounds and the energy change when disk centers
+  move apart. In the lower capacity bound, equality holds exactly
+  when there is a disk of the same area such that the part of the patch
+  outside the closed disk has zero capacity and the part of the open
+  disk missing from the patch has zero area.
 * **Finite range.** The strength and fracture bounds, the two
   crossover radii and rigid pull-off are in `Paper/Crossover.lean`,
   `Paper/FiniteRange.lean` and `Paper/Rigid.lean`. The use of bounded

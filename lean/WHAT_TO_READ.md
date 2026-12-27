@@ -10,8 +10,9 @@ theorems nor the two corollaries.
 
 For annuli, stiffness is differentiable at every hole ratio in (0,1).
 In the radial model the rim rates are normalized stiffness derivatives.
-The outer rim reaches the critical rate first. The onset force lies
-strictly between the equal-area bound and the positive-projection
+The outer rim reaches the critical rate first. The onset force exceeds
+the energy-balance force `sqrt(4 w K A)` computed with the ring's own
+stiffness K and area A. It is strictly below the positive-projection
 bound at the centre of the ring.
 For ellipses, a nonpositive dilation derivative gives the force ceiling.
 The proof derives that sign for local minimizers over scale and for
