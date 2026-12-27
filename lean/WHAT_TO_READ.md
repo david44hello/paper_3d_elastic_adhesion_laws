@@ -175,6 +175,9 @@ The definitions and external hypotheses are in `Defs` under
   `thm_2b_strict_pinned_exterior`. The external symmetry input is
   [Soave and Valdinoci, Theorem 1.1](https://arxiv.org/pdf/1412.5074#page=2)
   for a bounded C² patch with finitely many separated components.
+  Its exterior may be disconnected. The common edge derivative is a
+  special case of the derivative prescribed on each component.
+  In the strict pinned theorem the shape need not be symmetric in advance.
   The boundary law gives half-Hölder regularity, a continuous half-order
   normal derivative, and release proportional to its square. The proof
   uses the weak exterior equation, decay, the upper bound one and the
@@ -292,6 +295,21 @@ The definitions and external hypotheses are in `Defs` under
 
 ## Anisotropy and finite thickness
 
+Theorem 6(a)(i) carries two steps of the paper as hypotheses in
+`thm_6a_pythagorean_and_flat_punch`. Part (1) assumes
+`F_pull = -B_el_aniso γ (FS.F u) (FS.F v_Ω)` and part (3) assumes
+`F_pull = K * (-d)`. The former connects the physical load to the unit
+test. The latter is the flat-punch load law. The conclusions follow given
+these identities. The weak cohesive result `thm_6a_cohesive_strength`
+derives the pairing in its own setting.
+
+Other inputs have separate proofs. In `Proofs/PressureVariation.lean`,
+`radial_ext_zero_eq_zero` identifies the continuous radial derivative
+even at the origin. In `Paper/Anisotropic.lean`, `aniso_flat_potential`
+gives the minimizing unit field and strictly positive finite stiffness
+from the two-sided compliance bounds and the Sobolev and extension
+inputs. This also applies to the reference disk in the splitting bound.
+
 Read `Paper/Anisotropic.lean` alongside `Proofs/AnisoGreenAndSlab.lean`.
 `FourierScaling2D` is an input. It supplies agreement with the integral
 transform on integrable fields, linearity almost everywhere, dilation,
@@ -377,7 +395,10 @@ Barnett–Lothe tensor from bulk elastic coefficients.
   measure using positive functional representation on continuous
   traces, zero boundary capacity, and continuous representatives
   of isolated potentials. `thm_6a_cross_talk_charge` derives the
-  exact interaction sum and its strict positivity. The separate
+  exact interaction sum and its strict positivity. The compact-closure
+  justification for `CompactTraceRepresentation` concerns bounded
+  arrays. The declaration asks for that representation explicitly
+  and does not derive it from finite area. The separate
   `thm_6a_cross_talk_deficit` assumes area-absolutely-continuous
   equilibrium measures and their weak equations. No density for the
   constructed measure is asserted.
@@ -502,9 +523,12 @@ inputs with extra hypotheses. The following limitations concern those earlier st
   and a stationary annulus, the strict positive deficit, denominator positivity and
   the scalar homogeneity, decomposition and traction pairings. The
   disk is a metric ball. Multi-ring exclusion is unresolved.
-- **1(d).** Compact embedding is proved. The attainment and derivative
-  conclusions use bounds on minimizing sequences and nearby minimizers.
-  The unconstrained derivative argument does not cover prescribed means.
+- **1(d).** The older `thm_1d_periodic_torus` uses bounds on minimizing
+  sequences and nearby minimizers. For the paper's two coercive-wall
+  cases, use `thm_1d_prescribed_mean_of_C1` and
+  `thm_1d_unconstrained_mean` in `Paper/Periodic.lean`. These give
+  attainment and differentiability at a unique minimizer. In the free
+  case a negative infimum supplies the required negative trial.
 - **2(c), 3(b).** The older auxiliary formulations use additional
   hypotheses on shape derivatives and pressure moments.
   Use the two compared statements above for the stronger results.

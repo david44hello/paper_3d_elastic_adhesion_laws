@@ -1,8 +1,31 @@
+<!-- LIVE-LINKS-START -->
+**Checked by Lean 4 and nanoda. Lake Comparator checked two selected statements.**
+
+**Partial formalization.** Of the 14 result groups below, 13 are proved under the stated mathematical conditions and named background inputs without assuming steps of this paper's own proof. In the remaining group, Theorem 6(a)(i) takes two load identities as hypotheses for anisotropic contact. The patch decomposition uses the negative reaction pairing as the tensile load. The flat-punch bound uses the stiffness times the negative displacement. The numerical studies are outside Lean.
+
+| Check | Scope | Result |
+| --- | --- | --- |
+| Lean 4 | Library proofs, with axiom reports for 70 declarations | Passed |
+| nanoda | Independent check of the exported library | Passed |
+| Comparator | The two selected results of Theorems 2(c) and 3(b) match their Lean statements in `RegistryChallenge.lean` | Passed |
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_3d_elastic_adhesion_laws/
+<!-- LIVE-LINKS-END -->
+
 # Elastic adhesion
+
+Theorem numbers as in version 2 of the paper.
+
+Lean 4 source: https://github.com/david44hello/paper_3d_elastic_adhesion_laws/tree/main/lean
+
+This is a partial formalization. Lean's kernel and nanoda 0.4.32 checked
+the proofs. The run of `lake comparator` matches the statements for
+Theorems 2(c) and 3(b) to their formal specifications. The other results
+are outside this comparison. There are no custom axioms.
 
 ## Results by theorem
 
-Theorem numbers as in version 2 of the paper. The table lists the
+The table lists the
 main deductions and summarizes their inputs. The [reading guide](WHAT_TO_READ.md)
 gives the background results, their scope and the named assumptions.
 [PrintAxioms.lean](PrintAxioms.lean) prints the full statements and their
@@ -32,7 +55,7 @@ is independent of this assumption.
 | 4(b) | Loss of adhesion on a fixed patch | Positive density core, a dyadic increment bound or its expectation version, and the stated measurability hypotheses. |
 | 4(c) and 2(d) | Capacity, splitting and cross-talk | Potential theory, rearrangement and its equality case, quasi-continuity and shape differentiation where used. |
 | 5(a,b) | Strength, crossover and finite-range balance | Smooth density, distributional equilibrium and the patch estimates. The energy branch requires a nonpositive total potential. |
-| 6(a,b) | Crystals and finite thickness | Fourier, Green and boundary inputs, isotropic impedance for the example and the kinematic strip transform for the isotropic layers. The bonded three-dimensional argument also treats general positive-definite tensors. |
+| 6(a,b) | Crystals and finite thickness | Theorem 6(a)(i) assumes the two load identities above. The cross-talk result uses compact trace representation for bounded arrays. The layer results use the stated Fourier, Green and boundary inputs, isotropic impedance for the example and the kinematic strip transform for isotropic layers. The bonded three-dimensional argument also treats general positive-definite tensors. |
 
 ## Two results selected for comparison
 
@@ -244,6 +267,7 @@ mathematical question they answer.
 
 `Paper/ExteriorRigidity.lean` derives the disk conclusion from the
 [exterior theorem of Soave and Valdinoci, Theorem 1.1](https://arxiv.org/pdf/1412.5074#page=2).
+It allows finitely many separated components and a disconnected exterior.
 The boundary input includes half-Hölder regularity, a continuous
 normal opening coefficient and its squared relation to the release rate.
 The proof derives the constant normal derivative and exterior equation
@@ -267,12 +291,15 @@ The real-space energy identity follows from angular inversion and a
 general directional Plancherel input. The full convexity equivalence
 is in `Paper/SymbolConvexity.lean`. Strict splitting uses general
 Abel convolution and smooth density, or analytic stiffness as a
-separate alternative. For two or more pairwise disjoint open islands
+separate alternative. For two or more bounded, pairwise disjoint open islands
 of positive area and finite total area, `Paper/AnisoCharge.lean`
 derives the cross-talk identity for a charge measure. It takes a
 nonnegative kernel, a compliance bounded above and away from zero,
 the strictness, extension and Sobolev inputs, a compact trace
 representation, polar boundary and continuous isolated potentials.
+The Lean implication takes the representation as a hypothesis. The compact
+closure argument applies to bounded arrays. Finite area alone does not
+ensure compact closure.
 Absolute continuity
 of this measure with respect to area is outside that result. The older
 density formulation assumes the equilibrium measures and weak equations.
