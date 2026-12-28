@@ -1,14 +1,14 @@
-# Six Exact 3D Laws Break the 50-Year Smooth-Shape Barrier in Elastic Adhesion
+# Six Exact 3D Laws Break the JKR (1971) Smooth-Shape Barrier in Elastic Adhesion
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v2` (2026-12-27)  
+**Version:** `v3` (2026-12-28)  
 **Permanent record:** https://mathpreprints.org/BVXGV.XDGGZ  
-**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25679119  
+**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25704030  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25641596
 
 ## Abstract
 
-Exact laws for how hard elastic solids stick together—and why microscopic roughness destroys macroscopic adhesion—have remained largely confined for over half a century to smooth axisymmetric geometries (Hertz 1882, Kendall 1971, JKR 1971, DMT 1975). Working directly from the three-dimensional linear-elastic Dirichlet-to-Neumann operator without axisymmetric, Gaussian-roughness, or independent-asperity approximations, we prove six exact laws spanning arbitrary shapes, multiply connected and multi-island contact topologies, finite-range smooth or singular-wall cohesive potentials, 21-constant anisotropic half-spaces, and rigidly backed finite-thickness elastic layers. First, dilatation invariance yields a derivative-free cohesive Pohozaev–Virial identity for Ḣ^(1/2)-local minimizers on localized C¹ topographies, unifying finite-range cohesive, Signorini/Hertz, sharp-crack JKR, and periodic-cell (𝕋_L²) equilibria, together with an exact rigid/DMT coarea ceiling (2π w R_e) and a signed finite-thickness layer deficit (H ∂_H U_el^(H)|_u ≤ 0). Second, an Ḣ^(1/2) Pythagorean decomposition establishes the universal pinned flat-punch ceiling inf_{x₀} √(4 w K A_+(Ω; x₀)), shows by fractional Serrin rigidity that uniform G_loc ≡ w holds only on a single circular disk, proves analytically that every pinned hollow annulus satisfies G_out > G_in and exceeds √(4 w K A) (with ratio ~ √((1/2) ln(32a/t)) while F_pull = O(√t) → 0), and quantifies the exact 3D elastic cross-talk deficit capping energy-balance contact splitting below independent N^(1/4) scaling. Third, a nonnegative-square deficit identity yields an exact patch-wise JKR bound for dilation-subcritical patches and a closed-form complete-elliptic-integral ceiling strictly below (3/2) π w √(R₁ R₂) for every R₁ > R₂, bounding both Johnson–Greenwood (2005) and Giudici–Vella–Griffiths (2025). Fourth, restricting the Gagliardo–Slobodeckij seminorm bounds partial-contact roughness energy deterministically below, proving that Hurst exponents H ≤ 1/2 destroy thermodynamic adhesion as λ_min → 0⁺ on any fixed positive-measure patch with positive Lebesgue-density core obeying a dyadic increment bound (and in expectation for stationary surfaces), alongside a three-moment full-contact energy sandwich. Direct 3D boundary-element and spectral simulations test all six laws and benchmark them against rough-contact and PDMS–nanodiamond datasets.
+While Hertz (1882) solved non-adhesive elliptical contact, exact closed-form laws for elastic adhesion have stayed almost wholly confined for over fifty years to smooth axisymmetric shapes (Kendall 1971, Johnson–Kendall–Roberts 1971, Derjaguin–Muller–Toporov 1975). Within small-strain three-dimensional linear elasticity and frictionless normal contact, we work directly from the surface Dirichlet-to-Neumann operator to prove six exact laws without axisymmetric, Gaussian-roughness, or independent-asperity approximations. Inner dilatations yield a cohesive Pohozaev–Virial identity requiring no derivatives of the displacement, producing related virial identities and inequalities for smooth finite-range cohesive, unilateral Signorini, bounded C² sharp-crack, periodic-cell, 21-constant anisotropic, and rigidly backed finite-thickness layer equilibria. An orthogonal energy decomposition establishes a universal ceiling for pinned C² rigid flat punches, proves on isotropic half-spaces that uniform edge fracture occurs only on a single circular disk and that every pinned concentric circular annulus detaches from its outer rim, and quantifies the exact cross-talk deficit capping the energy-balance splitting gain below N^(1/4). A nonnegative-square identity yields an aspect-ratio-dependent ceiling for dilation-subcritical elliptical patches strictly below the equivalent-sphere force for every ellipsoid with unequal principal curvatures, alongside an arbitrary-shape strength–fracture envelope. Finally, restricting the Gagliardo–Slobodeckij seminorm proves that, as the short-wavelength cutoff vanishes, roughness with Hurst exponent H ≤ 1/2 obeying a dyadic increment lower bound destroys zero-load thermodynamic adhesion on fixed patches of finite positive area. Direct boundary-element and spectral simulations test all six laws, with comparisons to published rough-contact and PDMS–nanodiamond datasets.
 
 ## Lean 4 Verification
 
@@ -16,10 +16,11 @@ Lean source link (when available): https://github.com/david44hello/paper_3d_elas
 
 ## Contents
 
-- `paper/3d_elastic_adhesion_laws_v2.pdf`: the paper (v2, 31 pages).
-- `paper/3d_elastic_adhesion_laws_v2.tex`: its LaTeX source.
-- `paper/figures/fig1_virial_tabor_layer.pdf, paper/figures/fig2_topology_splitting.pdf, paper/figures/fig3_elliptical_jkr.pdf, paper/figures/fig4_rough_gagliardo_dalvi.pdf`: the figures.
+- `paper/3d_elastic_adhesion_laws_v3.pdf`: the paper (v3, 36 pages).
+- `paper/3d_elastic_adhesion_laws_v3.tex`: its LaTeX source.
+- `paper/figures/fig1_elliptical_before_after.pdf, paper/figures/fig2_roughness_before_after.pdf, paper/figures/fig3_virial_tabor_layer.pdf, paper/figures/fig4_topology_splitting.pdf, paper/figures/fig5_elliptical_aspect_conv.pdf, paper/figures/fig6_rough_gagliardo_dalvi.pdf`: the figures.
 - `lean/`: the Lean 4 formalization.
+- `third_party/`: required license texts for earlier or third-party material.
 - `SHA256SUMS`: checksums of the files.
 
 Earlier versions remain available at their tags.
@@ -28,7 +29,7 @@ Earlier versions remain available at their tags.
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
 - New Lean files and documentation are copyright (C) Dave Goel 2026–now. All rights reserved.
-- Earlier material retains its Apache License, Version 2.0. See [NOTICE](NOTICE) for the affected files and [LICENSE](LICENSE) for scope.
+- Earlier material retains its Apache License, Version 2.0 (see [third_party/Apache-2.0.txt](third_party/Apache-2.0.txt)). See [NOTICE](NOTICE) for the affected files and [LICENSE](LICENSE) for scope.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs

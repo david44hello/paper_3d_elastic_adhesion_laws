@@ -1,0 +1,1292 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{xurl}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\dimen\footins=9.2in
+\skip\footins=6pt plus 4pt minus 2pt
+
+\hypersetup{
+  pdftitle={Six Exact 3D Laws Break the JKR (1971) Smooth-Shape Barrier in Elastic Adhesion},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}{Conjecture}[section]
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{openquestion}[conjecture]{Open Question}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\numberwithin{equation}{section}
+
+\title[Six Exact 3D Laws in Elastic Adhesion]{Six Exact 3D Laws Break the JKR (1971) Smooth-Shape Barrier in Elastic Adhesion}
+\author{Dave Goel}
+\email{david44hello@gmail.com}
+\subjclass[2020]{Primary 74M15; Secondary 74B05, 74R10, 35R11}
+\keywords{elastic contact, adhesive pull-off, JKR theory, Pohozaev--Virial identity, Gagliardo--Slobodeckij seminorm, rough-surface adhesion, anisotropic elasticity, finite-thickness elastic layer}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25641597}{December 25, 2026, 21:58 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/BVXGV.XDGGZ}{mathpreprints.org/BVXGV.XDGGZ}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+While Hertz (1882) solved non-adhesive elliptical contact, exact closed-form laws for elastic adhesion have stayed almost wholly confined for over fifty years to smooth axisymmetric shapes (Kendall 1971, Johnson--Kendall--Roberts 1971, Derjaguin--Muller--Toporov 1975). Within small-strain three-dimensional linear elasticity and frictionless normal contact, we work directly from the surface Dirichlet-to-Neumann operator to prove six exact laws without axisymmetric, Gaussian-roughness, or independent-asperity approximations. Inner dilatations yield a cohesive Pohozaev--Virial identity requiring no derivatives of the displacement, producing related virial identities and inequalities for smooth finite-range cohesive, unilateral Signorini, bounded $C^2$ sharp-crack, periodic-cell, 21-constant anisotropic, and rigidly backed finite-thickness layer equilibria. An orthogonal energy decomposition establishes a universal ceiling for pinned $C^2$ rigid flat punches, proves on isotropic half-spaces that uniform edge fracture occurs only on a single circular disk and that every pinned concentric circular annulus detaches from its outer rim, and quantifies the exact cross-talk deficit capping the energy-balance splitting gain below $N^{1/4}$. A nonnegative-square identity yields an aspect-ratio-dependent ceiling for dilation-subcritical elliptical patches strictly below the equivalent-sphere force for every ellipsoid with unequal principal curvatures, alongside an arbitrary-shape strength--fracture envelope. Finally, restricting the Gagliardo--Slobodeckij seminorm proves that, as the short-wavelength cutoff vanishes, roughness with Hurst exponent $H \le \tfrac{1}{2}$ obeying a dyadic increment lower bound destroys zero-load thermodynamic adhesion on fixed patches of finite positive area. Direct boundary-element and spectral simulations test all six laws, with comparisons to published rough-contact and PDMS--nanodiamond datasets.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/BVXGV.XDGGZ}{mathpreprints.org/BVXGV.XDGGZ} and \href{https://github.com/david44hello/paper_3d_elastic_adhesion_laws/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-25, 21:58 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25641597}{doi:10.5281/zenodo.25641597} (latest \href{https://doi.org/10.5281/zenodo.25641596}{25641596}) \textperiodcentered{} \href{https://github.com/david44hello/paper_3d_elastic_adhesion_laws/tree/v1}{GitHub v1}
+\item \textbf{2026-12-27, 07:55 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25679119}{doi:10.5281/zenodo.25679119} \textperiodcentered{} \href{https://github.com/david44hello/paper_3d_elastic_adhesion_laws/tree/v2}{GitHub v2}
+\item \textbf{2026-12-28, 04:00 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25704030}{doi:10.5281/zenodo.25704030} \textperiodcentered{} \href{https://github.com/david44hello/paper_3d_elastic_adhesion_laws/tree/v3}{GitHub v3}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily}{\fontsize{7.2}{8.6}\selectfont Lean source link (when available): \url{https://github.com/david44hello/paper_3d_elastic_adhesion_laws/tree/main/lean}}}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+\label{sec:intro}
+
+Press two smooth soft spheres together and a sharp tensile pull, $F_{\mathrm{pull}} = \frac{3}{2}\pi w R$, is needed to separate them \cite{JKR1971}. Press a flat glass slide against a desktop and the two bodies fall apart under their own weight, even though the intermolecular work of adhesion $w$ is comparable. This stark contrast, known as the adhesion paradox, sits at the heart of contact mechanics. It governs soft-robotic grippers, bio-inspired dry adhesives, micro-electromechanical stiction, tribology, and rubber friction \cite{Arzt2003,Dalvi2019,Johnson1985,Muser2017,PastewkaRobbins2014,Persson2002}.
+
+Hertz solved non-adhesive contact between smooth ellipsoids more than a century ago \cite{Hertz1882}, and Derjaguin obtained the rigid-body ellipsoidal adhesion limit $2\pi w R_e$ in 1934 \cite{Derjaguin1934}. Once elastic compliance and adhesion act together, however, exact closed-form laws stayed almost wholly inside axisymmetric geometry for over fifty years: Kendall's circular flat-punch pull-off $F_{\mathrm{Kendall}} = \sqrt{8\pi E^* w a^3}$ \cite{Kendall1971}, the compliant-sphere theory of Johnson, Kendall, and Roberts (JKR) \cite{JKR1971}, the rigid-sphere limit of Derjaguin, Muller, and Toporov (DMT) \cite{DMT1975}, conical JKR detachment \cite{MaugisBarquins1983}, and Maugis's axisymmetric Dugdale transition \cite{Maugis1992}. Outside axisymmetry, four basic questions remained open.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_elliptical_before_after.pdf}
+  \caption{Elliptical JKR adhesive pull-off normalized by the equivalent-sphere force $\frac{3}{2}\pi w \sqrt{R_1 R_2}$ across principal curvature ratios $R_1/R_2 \in [1, 100]$. (a) Previously, exact JKR theory determined only the spherical point $R_1/R_2 = 1$ \cite{JKR1971}, while non-spherical predictions relied on elliptical approximations \cite{Giudici2025,JohnsonGreenwood2005} with no rigorous upper bound. (b) Theorem~\ref{thm:jkr_ellipsoid}(b) establishes a closed-form complete-elliptic-integral ceiling $\max_g \mathcal{B}_2(g; R_1/R_2)/(\frac{3}{2}\pi w \sqrt{R_1 R_2}) < 1$ strictly below unity for every $R_1 > R_2$, excluding the upper red hatched region for all dilation-subcritical elliptical patches (leaving the green region below as what remains possible) and rigorously bounding \cite{JohnsonGreenwood2005}, \cite{Giudici2025}, and unconstrained 2D elliptical minimization. Sphere-normalized $384^2$ free-boundary 2D BEM points (black diamonds; governed by the general patch bound of Theorem~\ref{thm:jkr_ellipsoid}(a)) are shown for comparison.}
+  \label{fig:elliptical_overview}
+\end{figure}
+
+First, elastostatic dilatation $M$-integrals \cite{BudianskyRice1973,KnowlesSternberg1972} and fractional-Laplacian Pohozaev identities \cite{RosOtonSerra2014,RosOtonSerraValdinoci2017} are well developed for bulk elasticity and homogeneous Dirichlet problems. Yet no virial identity free of displacement derivatives unified the mixed free-boundary, finite-range cohesive, periodic-cell, and finite-thickness-layer equations of three-dimensional elastic contact.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig2_roughness_before_after.pdf}
+  \caption{Deterministic rough-surface adhesion phase map in the plane of Hurst exponent $H \in (0, 1)$ and fixed contact-area fraction $\phi = |\Omega|/L^2 \in (0, 1]$. (a) Previously, exact elastic-energy divergence for $H \le \tfrac{1}{2}$ was known only at full contact ($\phi = 1$), leaving partial contact ($0 < \phi < 1$) to Gaussian mean-field or independent-asperity models \cite{Ciavarella2018,FullerTabor1975,Persson2002}. (b) Theorem~\ref{thm:rough} establishes an intrinsic non-Gaussian Gagliardo floor on arbitrary partial patches, proving that as the short-wavelength cutoff $\lambda_{\min} \to 0^+$, roughness with $H \le \tfrac{1}{2}$ obeying a dyadic increment bound destroys zero-load thermodynamic adhesion on any fixed positive-measure patch (and in expectation for stationary surfaces), while adaptive vanishing-area patches ($\phi(\lambda_{\min}) \to 0^+$) stay open (Open Question~\ref{oq:adaptive}). Plotted markers show how the Gagliardo floor $U_{\mathrm{Gag}}/A$ on fixed 25\% partial patches grows over an eightfold cutoff sweep ($q_{\max}: 12 \to 96$).}
+  \label{fig:roughness_overview}
+\end{figure}
+
+Second, a non-spherical indenter generates a non-uniform Mode-I stress intensity factor around its boundary, so the true JKR contact patch deviates from an ellipse during unloading \cite{LiPopov2020}. The semi-axis approximation of Johnson and Greenwood \cite{JohnsonGreenwood2005} and the elliptical energy-balance model of Giudici, Vella, and Griffiths \cite{Giudici2025} both restrict to elliptical trial shapes, while anisotropic half-spaces introduce a directional energy release rate \cite{BarberCiavarella2014}. Neither a general patch-wise JKR bound nor a closed-form ceiling strictly below the equivalent-sphere pull-off was known (Figure~\ref{fig:elliptical_overview}).
+
+Third, flat punches with holes or multiple islands raise sharp topological questions. Barber proved that normal flat-punch stiffness equals electrostatic capacity, $K(\Omega) = E^*\operatorname{Cap}_{\mathrm{Newt}}(\Omega)$ \cite{Barber2003}, and Arzt, Gorb, and Spolenak framed biological contact splitting ($N^{1/2}$ scaling for spherical tips, with flat-punch shape effects analyzed in \cite{GaoYao2004,Spolenak2005}). Numerical studies observed that pinned hollow annuli always detach from the outer rim ($G_{\mathrm{out}} > G_{\mathrm{in}}$) \cite{WillertLiPopov2016} and examined elastic coupling across fibrillar arrays \cite{HeLiPopov2022}. An unconditional analytical proof of annular outer-rim detachment, a topology-free pinned pull-off ceiling, and an exact integral cross-talk deficit remained open.
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Classical limits and open gaps contrasted with the six exact three-dimensional laws proved in this paper (within small-strain 3D linear elasticity and frictionless normal contact).}
+\label{tab:overview}
+\begin{tabular}{@{}p{0.19\textwidth}p{0.34\textwidth}p{0.42\textwidth}@{}}
+\toprule
+Regime & Prior exact or approximate picture & Exact 3D law proved here \\
+\midrule
+Virial balance (Thm.~\ref{thm:virial}) & Ellipsoidal Hertz \cite{Hertz1882}; bulk $M$-integrals \cite{BudianskyRice1973,KnowlesSternberg1972}; Dirichlet fractional Pohozaev \cite{RosOtonSerra2014}. & Cohesive virial identity $U_{\mathrm{el}}-\int p(\mathbf{x}\cdot\nabla h)=2U_{\mathrm{adh}}$ without derivatives of $u$; unifies cohesive, Signorini, $C^2$ sharp JKR, and $\mathbb{T}_L^2$ periodic cells. \\
+\addlinespace[2pt]
+Flat-punch topology \& splitting (Thm.~\ref{thm:pythagoras}) & Circular disk $F_{\mathrm{Kendall}}$ \cite{Kendall1971}; numerical annulus detachment \cite{WillertLiPopov2016} and fibril coupling \cite{HeLiPopov2022}. & $\dot{H}^{1/2}$ orthogonality; pinned ceiling $\inf_{\mathbf{x}_0}\sqrt{4wKA_+}$; circular-disk Serrin rigidity; unconditional $G_{\mathrm{out}}>G_{\mathrm{in}}$ on every concentric annulus; cross-talk deficit capping $F_{\mathrm{EB}} < N^{1/4}F_{\mathrm{Kendall}}$. \\
+\addlinespace[2pt]
+Non-axisymmetric JKR (Thm.~\ref{thm:jkr_ellipsoid}, Cor.~\ref{cor:cone}) & Sphere $\frac{3}{2}\pi w R$ \cite{JKR1971}; cone \cite{MaugisBarquins1983}; elliptical approximations \cite{Giudici2025,JohnsonGreenwood2005}. & Nonnegative-square bound $\mathcal{B}_\alpha(\Omega;h)$ for $D_{\mathrm{dil}}\ge 0$; cone recovery; closed-form ceiling for dilation-subcritical elliptical patches strictly below $\frac{3}{2}\pi w\sqrt{R_1 R_2}$ for all $R_1>R_2$. \\
+\addlinespace[2pt]
+Rough-surface adhesion (Thm.~\ref{thm:rough}, Cor.~\ref{cor:moments}) & Independent-asperity \cite{FullerTabor1975} or Gaussian closures \cite{Persson2002}; full-contact divergence. & Deterministic non-Gaussian Gagliardo floor on partial patches; fixed-patch $H\le\tfrac{1}{2}$ destruction under dyadic increment bound; stiffness and three-moment sandwiches. \\
+\addlinespace[2pt]
+Finite-range Tabor envelope (Thm.~\ref{thm:tabor}) & Rigid Derjaguin/DMT ($2\pi w R_e$) \cite{Derjaguin1934,DMT1975}, Maugis \cite{Maugis1992}, disk flaw scale \cite{GaoYao2004}. & Arbitrary-$C^2$ strength ($\sigma_0 A$), bound ($\Pi \le 0$: $\sqrt{2wKA}$), and metastable fracture ceilings; ellipsoidal rigid ($\mu_T \to 0$) coarea proof and all-$\mu_T$ virial law. \\
+\addlinespace[2pt]
+Anisotropy \& finite layers (Thm.~\ref{thm:aniso_layer}) & Directional $G_{\mathrm{loc}}$ \cite{BarberCiavarella2014}; isotropic Fourier and numerical layer compliance. & 21-constant Barnett--Lothe extension ($f''+f\ge 0$ sufficient for Thms.~\ref{thm:pythagoras}(d), \ref{thm:jkr_ellipsoid}(a)); signed layer virial law $H\partial_H U_{\mathrm{el}}^{(H)}|_u \le 0$ (compressible and $\nu=\tfrac{1}{2}$). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Fourth, existing explanations of the adhesion paradox rely on independent-asperity statistics \cite{FullerTabor1975}, Gaussian mean-field closures \cite{Ciavarella2018,Persson2002,PerssonTosatti2001}, or numerical simulation fits \cite{Muser2017,PastewkaRobbins2014}. Full-contact elastic energy diverges for fractal surfaces with Hurst exponent $H \le \tfrac{1}{2}$, yet real contacts occupy only a fraction of the nominal area. A deterministic, non-Gaussian lower bound valid on arbitrary partial contact patches remained open (Figure~\ref{fig:roughness_overview}).
+
+\medskip
+\noindent\textbf{Overview of the six exact laws.}
+Working directly from the three-dimensional linear-elastic Dirichlet-to-Neumann operator $p = \frac{E^*}{2}(-\Delta)^{1/2} u$ on $\mathbb{R}^2$, we address all four open fronts through three elementary analytical moves that produce six exact laws (summarized in Table~\ref{tab:overview}).
+
+The first move is inner lateral dilation, $u_\lambda(\mathbf{x}) = u(\lambda\mathbf{x})$, which scales half-space elastic strain energy as $\lambda^{-1}$ while scaling interfacial area as $\lambda^{-2}$. Shifting $\lambda$ onto the rigid profile $h(\mathbf{x}/\lambda)$ eliminates derivatives of $u$ and yields our cohesive Pohozaev--Virial law (Theorem~\ref{thm:virial}). We unify smooth or singular-wall finite-range cohesive contact, unilateral Signorini/Hertz contact ($U_{\mathrm{el}} = \frac{\alpha}{2\alpha+1}Fd$, $F \propto d^{1+1/\alpha}$), bounded $C^2$ sharp-crack JKR equilibria, and periodic-cell equilibria on $\mathbb{T}_L^2$, where $\Pi^*(L)/L^2$ is concave in $1/L$. Using Barnett--Lothe homogeneity, we extend these virial, orthogonal, and roughness bounds to every homogeneous positive-definite 21-constant anisotropic half-space (Theorem~\ref{thm:aniso_layer}(a)). Here Markovian convexity ($f'' + f \ge 0$) is a sufficient condition guaranteeing nonnegative capacitary charge on arbitrary domains. For rigidly backed layers of thickness $H$, domain monotonicity and a divergence-preserving Piola pullback establish the signed virial law $U_{\mathrm{el}}^{(H)} - \int p(\mathbf{x}\cdot\nabla h) = 2U_{\mathrm{adh}} + H\partial_H U_{\mathrm{el}}^{(H)}|_u \le 2U_{\mathrm{adh}}$ across compressible 21-constant bonded layers and isotropic incompressible ($\nu = \tfrac{1}{2}$) elastomers (Theorem~\ref{thm:aniso_layer}(b)).
+
+The second move is an exact $\dot{H}^{1/2}$ Pythagorean decomposition that splits elastic energy into zero-load roughness conformation and load-bearing capacitance, $U_{\mathrm{el}} = U_{\mathrm{rough}}(\Omega) + F_{\mathrm{pull}}^2/(2K(\Omega))$ (Theorem~\ref{thm:pythagoras}). For bounded $C^2$ rigid flat punches, boundary dilatation gives the universal pinned ceiling $F_{\mathrm{pull}} \le \inf_{\mathbf{x}_0}\sqrt{4wKA_+(\Omega;\mathbf{x}_0)}$, while fractional Serrin rigidity \cite{FallJarohs2015,SoaveValdinoci2019} shows that on isotropic half-spaces uniform $G_{\mathrm{loc}} \equiv w$ holds only on a single circular disk. An area-preserving ring-kernel map proves analytically that every pinned concentric annulus satisfies $G_{\mathrm{out}} > G_{\mathrm{in}}$ and strictly beats $\sqrt{4wKA}$, with dimensionless ratio $\sim\sqrt{\frac{1}{2}\ln(32a/t)}$ as the ring thickness $t \to 0^+$ while $F_{\mathrm{pull}} = O(\sqrt{t}) \to 0$. For multi-fibril arrays, we derive the exact 3D elastic cross-talk deficit capping the global energy-balance scale $F_{\mathrm{EB}}$ below independent $N^{1/4}$ scaling. Completing the square in the JKR virial quadratic yields a scale- and modulus-independent patch bound $\mathcal{B}_2(\Omega;\mathbf{H})$ for dilation-subcritical patches (Theorem~\ref{thm:jkr_ellipsoid}). It recovers conical pull-off (Corollary~\ref{cor:cone}, \cite{MaugisBarquins1983}) and spherical pull-off $\frac{3}{2}\pi w R$, and yields a closed-form complete-elliptic-integral ceiling for dilation-subcritical elliptical patches strictly below $\frac{3}{2}\pi w\sqrt{R_1 R_2}$ for every $R_1 > R_2$, rigorously bounding both Johnson--Greenwood \cite{JohnsonGreenwood2005} and Giudici--Vella--Griffiths \cite{Giudici2025}.
+
+The third move is pointwise restriction of the nonnegative Gagliardo--Slobodeckij double integral from $\mathbb{R}^2 \times \mathbb{R}^2$ to $\Omega \times \Omega$ (Theorem~\ref{thm:rough}). This bounds partial-contact roughness energy deterministically from below, gives exact full-contact equality for $\dot{H}^{1/2}$-quasi-continuous profiles, and attains exact ratio $\tfrac{1}{2}$ on a sphere. Coupled with Lebesgue density on dyadic shells, it proves that Hurst exponents $H \le \tfrac{1}{2}$ destroy zero-load thermodynamic adhesion as $\lambda_{\min} \to 0^+$ on any fixed positive-measure patch with a positive Lebesgue-density core obeying a dyadic increment bound (and in expectation for stationary non-Gaussian surfaces), alongside a three-moment full-contact sandwich (Corollary~\ref{cor:moments}). Theorem~\ref{thm:tabor} then separates the cohesive strength ceiling $\sigma_0 A$, the thermodynamically bound ceiling $\sqrt{2wKA}$ ($\Pi \le 0$), and the metastable pinned fracture ceiling, recovering the Gao--Yao flaw-tolerance scale \cite{GaoYao2004} and the rigid ellipsoidal coarea ceiling $2\pi w R_e$ \cite{Derjaguin1934,DMT1975}.
+
+Section~\ref{sec:theory} states all six theorems and presents the short conceptual proofs alongside physical intuition; longer technical derivations are collected in Appendices~\ref{app:virial}--\ref{app:rough_aniso}. Section~\ref{sec:numerics} tests all six laws with direct 3D boundary-element and spectral simulations and benchmarks them against published rough-contact and PDMS--nanodiamond datasets, with discretization details and mesh-convergence tables in Appendix~\ref{app:numerics}. Section~\ref{sec:discussion} delineates physical scope boundaries and formulates two conjectures and two open questions.
+
+\section{Setup and Main Results}
+\label{sec:theory}
+
+\subsection{Setting, Function Space, and Conventions}
+\label{sec:setup}
+
+Consider a homogeneous isotropic linear elastic half-space $\mathbb{R}^3_+ = \{(\mathbf{x}, z) : \mathbf{x} = (x_1, x_2) \in \mathbb{R}^2,\; z > 0\}$ with Young's modulus $E > 0$, Poisson ratio $\nu \in (-1, \tfrac{1}{2}]$, and composite (plane-strain) modulus $E^* \equiv E/(1-\nu^2) > 0$. Here $+z$ points downward into the elastic half-space, so $u(\mathbf{x}) > 0$ denotes downward normal surface displacement into the solid, while $h(\mathbf{x})$ measures the initial rigid indenter separation profile upward from the reference plane $z = 0$. (For two contacting isotropic half-spaces $(E_1, \nu_1)$ and $(E_2, \nu_2)$, $E^* = [(1-\nu_1^2)/E_1 + (1-\nu_2^2)/E_2]^{-1}$; Theorem~\ref{thm:aniso_layer} extends the theory to arbitrary 21-constant anisotropic half-spaces and rigidly backed finite-thickness elastic layers.)
+
+Under frictionless normal interfacial traction $p(\mathbf{x})$ ($p > 0$ compressive, $p < 0$ tensile) and downward normal surface displacement $u(\mathbf{x})$, the classical Boussinesq relation \cite{Boussinesq1885,Johnson1985} takes the nonlocal Dirichlet-to-Neumann form
+\begin{equation}
+  \hat{p}(\mathbf{q}) = \frac{E^*}{2} |\mathbf{q}|\, \hat{u}(\mathbf{q})
+  \;\Longleftrightarrow\;
+  p(\mathbf{x}) = \frac{E^*}{2} (-\Delta)^{1/2} u(\mathbf{x}),
+  \qquad
+  u(\mathbf{x}) = \frac{1}{\pi E^*} \int_{\mathbb{R}^2} \frac{p(\mathbf{y})}{|\mathbf{x} - \mathbf{y}|}\,d^2\mathbf{y},
+  \label{eq:boussinesq}
+\end{equation}
+with Fourier transform $\hat{f}(\mathbf{q}) = \int_{\mathbb{R}^2} f(\mathbf{x}) e^{-i\mathbf{q}\cdot\mathbf{x}}\,d^2\mathbf{x}$. The natural energy space is the homogeneous fractional Sobolev space $\dot{H}^{1/2}(\mathbb{R}^2)$ (the completion of $C_c^\infty(\mathbb{R}^2)$ under the Hilbert inner product $\langle u, v \rangle_{\dot{H}^{1/2}} \equiv \int_{\mathbb{R}^2} \frac{d^2\mathbf{q}}{(2\pi)^2} |\mathbf{q}| \overline{\hat{u}(\mathbf{q})} \hat{v}(\mathbf{q})$), in which the stored 3D elastic strain energy is
+\begin{equation}
+  \begin{aligned}
+    U_{\mathrm{el}}[u]
+    &= \frac{1}{2} \int_{\mathbb{R}^2} p(\mathbf{x})\,u(\mathbf{x})\,d^2\mathbf{x}
+    = \frac{E^*}{4} \|u\|_{\dot{H}^{1/2}}^2 \\
+    &= \frac{1}{2\pi E^*} \iint_{\mathbb{R}^2 \times \mathbb{R}^2} \frac{p(\mathbf{x})\,p(\mathbf{y})}{|\mathbf{x} - \mathbf{y}|}\,d^2\mathbf{x}\,d^2\mathbf{y}.
+  \end{aligned}
+  \label{eq:uel}
+\end{equation}
+
+Let $h : \mathbb{R}^2 \to \mathbb{R}$ denote an arbitrary rigid indenter or rough surface topography (for example $h(\mathbf{x}) = |\mathbf{x}|^2/(2R)$ for a paraboloidal sphere) and $d \in \mathbb{R}$ the rigid-body approach ($d > 0$ indentation, $d < 0$ retraction). The local interfacial gap is
+\begin{equation}
+  g(\mathbf{x}) \equiv u(\mathbf{x}) + h(\mathbf{x}) - d.
+  \label{eq:gap}
+\end{equation}
+Net compressive load is $F \equiv \int_{\mathbb{R}^2} p(\mathbf{x})\,d^2\mathbf{x}$ and net tensile pull-off load is $F_{\mathrm{pull}} \equiv -F$. For finite-range adhesive contact, an interfacial cohesive potential $\phi \in C^1((g_{\mathrm{wall}}, \infty))$ with repulsive wall $g_{\mathrm{wall}} \in [-\infty, \infty)$ (covering both globally smooth potentials with $g_{\mathrm{wall}} = -\infty$ such as Morse and soft-exponential, and singular-wall potentials such as shifted Lennard-Jones 9--3) satisfies $\lim_{g \to +\infty} \phi(g) = 0$ and $\inf_{g > g_{\mathrm{wall}}} \phi(g) = -w < 0$, where $w > 0$ is the thermodynamic work of adhesion. At equilibrium (with gap strictly above $g_{\mathrm{wall}}$), $p(\mathbf{x}) = -\phi'(g(\mathbf{x}))$ (positive for short-range repulsion $\phi' < 0$, negative for tensile adhesion $\phi' > 0$), and the total interfacial binding energy is
+\begin{equation}
+  U_{\mathrm{adh}}[u] \equiv -\int_{\mathbb{R}^2} \phi\big(g(\mathbf{x})\big)\,d^2\mathbf{x}.
+  \label{eq:uadh}
+\end{equation}
+
+\subsection{Theorem 1: Exact 3D Cohesive Pohozaev--Virial Law}
+\label{sec:thm1}
+
+In three-dimensional half-space elasticity, a lateral dilation $u_\lambda(\mathbf{x}) = u(\lambda\mathbf{x})$ scales the stored elastic strain energy as $\lambda^{-1}$ (from $|\mathbf{q}|$ in two dimensions) while scaling interfacial area as $\lambda^{-2}$. Differentiating at $\lambda = 1$ therefore produces a factor of $1$ on $U_{\mathrm{el}}$ and a factor of $2$ on $U_{\mathrm{adh}}$, while shifting $\lambda$ onto the rigid profile $h(\mathbf{y}/\lambda)$ removes all derivatives of the unknown displacement $u$. For a smooth sphere without adhesion ($U_{\mathrm{adh}} = 0$, $\mathbf{x}\cdot\nabla h = 2h$), this single scaling balance immediately yields Hertz's ratio $U_{\mathrm{el}} = \frac{2}{5} F d$ and $F \propto d^{3/2}$. Theorem~\ref{thm:virial} establishes this virial balance across finite-range cohesive, unilateral Signorini, sharp-crack JKR, and periodic-cell equilibria.
+
+\begin{theorem}[Exact 3D Cohesive Pohozaev--Virial Law and Limiting Regimes]
+\label{thm:virial}
+\leavevmode
+\begin{enumerate}[label=(\alph*),nosep]
+  \item \emph{Smooth finite-range cohesive equilibrium on $\mathbb{R}^2$.}
+  Let $h \in C^1(\mathbb{R}^2)$ and $\phi \in C^1((g_{\mathrm{wall}}, \infty))$ ($g_{\mathrm{wall}} \in [-\infty, \infty)$) with $\lim_{g\to+\infty}\phi(g) = 0$. Let $u \in \dot{H}^{1/2}(\mathbb{R}^2)$ be any $\dot{H}^{1/2}(\mathbb{R}^2)$-local minimizer of the total potential energy
+  $\Pi[u; d] \equiv U_{\mathrm{el}}[u] + \int_{\mathbb{R}^2} \phi(u(\mathbf{x}) + h(\mathbf{x}) - d)\,d^2\mathbf{x}$
+  (or any equilibrium stationary under inner dilations $\lambda \mapsto u_\lambda$ and translations $\mathbf{a} \mapsto u_{\mathbf{a}}$, where $u_\lambda(\mathbf{x}) \equiv u(\lambda\mathbf{x})$ and $u_{\mathbf{a}}(\mathbf{x}) \equiv u(\mathbf{x}+\mathbf{a})$, respectively)
+  satisfying, for a.e.\ $\mathbf{y} \in \mathbb{R}^2$, $\inf_{\lambda \in [1-\varepsilon, 1+\varepsilon]}\big(u(\mathbf{y}) + h(\mathbf{y}/\lambda) - d\big) > g_{\mathrm{wall}}$, $\phi(g) \in L^1(\mathbb{R}^2)$, the Euler--Lagrange equation $p = \frac{E^*}{2}(-\Delta)^{1/2} u = -\phi'(g)$, and the local $L^1$ domination condition
+  $\sup_{\lambda \in [1-\varepsilon, 1+\varepsilon]} \big|\phi'\big(u(\mathbf{y}) + h(\mathbf{y}/\lambda) - d\big)\,(\mathbf{y}\cdot\nabla h(\mathbf{y}/\lambda))\big| \in L^1(\mathbb{R}^2)$
+  for some $\varepsilon \in (0, \tfrac{1}{2})$. Then, without requiring any differentiability of $u$ for local minimizers,
+  \begin{equation}
+    U_{\mathrm{el}}[u] - \int_{\mathbb{R}^2} p(\mathbf{x})\,\big(\mathbf{x}\cdot\nabla h(\mathbf{x})\big)\,d^2\mathbf{x} = 2\,U_{\mathrm{adh}}[u].
+    \label{eq:thm1a}
+  \end{equation}
+  Under the analogous translation condition (for a.e.\ $\mathbf{y} \in \mathbb{R}^2$, $\inf_{|\mathbf{a}|\le\varepsilon}\big(u(\mathbf{y}) + h(\mathbf{y}-\mathbf{a}) - d\big) > g_{\mathrm{wall}}$, and $\sup_{|\mathbf{a}|\le\varepsilon}|\phi'(u(\mathbf{y})+h(\mathbf{y}-\mathbf{a})-d)\nabla h(\mathbf{y}-\mathbf{a})| \in L^1(\mathbb{R}^2)$), horizontal force balance holds identically,
+  \begin{equation}
+    \int_{\mathbb{R}^2} p(\mathbf{x})\,\nabla h(\mathbf{x})\,d^2\mathbf{x} = \mathbf{0},
+    \label{eq:thm1_trans}
+  \end{equation}
+  so~\eqref{eq:thm1a} is invariant under arbitrary shifts of the origin $\mathbf{x} \mapsto \mathbf{x} - \mathbf{x}_0$.
+
+  \item \emph{Non-adhesive Signorini unilateral contact on $\mathbb{R}^2$.}
+  Let $h \in C^0(\mathbb{R}^2) \cap C^1(\mathbb{R}^2\setminus\{\mathbf{0}\})$ with $\mathbf{x}\cdot\nabla h \in C^0(\mathbb{R}^2)$ be coercive enough that the Signorini feasible set $\mathcal{K}(h, d) = \{v \in \dot{H}^{1/2}(\mathbb{R}^2) : v \ge d - h \text{ q.e.\ on } \mathbb{R}^2\}$ is nonempty and its unique minimizer $u = \arg\min_{v \in \mathcal{K}(h,d)} U_{\mathrm{el}}[v]$ has compactly supported equilibrium pressure Radon measure $p = \frac{E^*}{2}(-\Delta)^{1/2} u \ge 0$ on the contact set $\Omega = \{u = d - h\}$. Then
+  \begin{equation}
+    U_{\mathrm{el}}[u] = \int_{\Omega} \big(\mathbf{x}\cdot\nabla h(\mathbf{x})\big)\,dp(\mathbf{x}),
+    \qquad
+    \int_{\Omega} \big(2\,\mathbf{x}\cdot\nabla h(\mathbf{x}) + h(\mathbf{x})\big)\,dp(\mathbf{x}) = F\,d,
+    \label{eq:thm1b}
+  \end{equation}
+  and if $h \in C^1(\mathbb{R}^2)$ then $\int_{\Omega} \nabla h(\mathbf{x})\,dp(\mathbf{x}) = \mathbf{0}$. In particular, for any coercive positively $\alpha$-homogeneous indenter ($h(\lambda\mathbf{x}) = \lambda^\alpha h(\mathbf{x})$ with $\alpha > 0$ and $h(\mathbf{x}) > 0$ for $\mathbf{x} \ne \mathbf{0}$, arbitrary anisotropy) and any indentation $d > 0$,
+  \begin{equation}
+    U_{\mathrm{el}}[u] = \frac{\alpha}{2\alpha + 1}\,F\,d,
+    \qquad
+    F(d) \propto d^{1 + 1/\alpha}.
+    \label{eq:thm1b_hom}
+  \end{equation}
+
+  \item \emph{Sharp JKR contact on smooth bounded patches of arbitrary topology.}
+  Let $\Omega \subset \mathbb{R}^2$ be a bounded open set with $C^2$ boundary $\partial\Omega$ (possibly multiply connected or disconnected), and let $U \supset \overline{\Omega}$ be an open neighborhood on which $h \in H^{1/2}(U)$ with distributional radial derivative $\mathbf{x}\cdot\nabla h \in H^{1/2}(U)$ (these $H^{1/2}(U)$ regularity conditions hold automatically for every positively $\alpha$-homogeneous $h \in C^0(\mathbb{R}^2)\cap C^1(\mathbb{R}^2\setminus\{\mathbf{0}\})$ with $\alpha > 0$, since $|\nabla h| \propto r^{\alpha-1} \in L^2_{\mathrm{loc}}(\mathbb{R}^2) \implies h,\mathbf{x}\cdot\nabla h \in H^1_{\mathrm{loc}}(\mathbb{R}^2) \subset H^{1/2}(U)$), and assume additionally that $h \in C^2$ in a neighborhood of $\partial\Omega$ (requiring $\mathbf{0}\notin\partial\Omega$ whenever $h$ is non-$C^2$ at the origin, e.g.\ $\alpha \in (0, 2)$ or non-quadratic $\alpha = 2$). Let $u = \arg\min\{U_{\mathrm{el}}[v] : v \in \dot{H}^{1/2}(\mathbb{R}^2),\; v = d - h \text{ on } \Omega\}$ with equilibrium traction $p = \frac{E^*}{2}(-\Delta)^{1/2} u \in H^{-1/2}(\overline{\Omega}) \equiv \{q \in H^{-1/2}(\mathbb{R}^2) : \operatorname{supp}(q) \subset \overline{\Omega}\} \cong (H^{1/2}(\Omega))^*$, local Mode-I Irwin--Griffith energy release rate $G_{\mathrm{loc}}(s) = K_I(s)^2/(2 E^*) \ge 0$ along $\partial\Omega$, and outward unit normal $\hat{\mathbf{n}}(s)$. Then, for every $\mathbf{x}_0 \in \mathbb{R}^2$ (assuming $\nabla h \in H^{1/2}(U)^2$ when $\mathbf{x}_0 \ne \mathbf{0}$),
+  \begin{equation}
+    U_{\mathrm{el}}(\Omega; h, d) - \big\langle p,\, (\mathbf{x}-\mathbf{x}_0)\cdot\nabla h \big\rangle_{H^{-1/2}(\overline{\Omega}),\,H^{1/2}(\Omega)}
+    = \int_{\partial\Omega} G_{\mathrm{loc}}(s)\,\big((\mathbf{x}-\mathbf{x}_0)\cdot\hat{\mathbf{n}}(s)\big)\,ds.
+    \label{eq:thm1c_gen}
+  \end{equation}
+  In particular, at any JKR free-boundary equilibrium ($G_{\mathrm{loc}}(s) = w$ for all $s \in \partial\Omega$)---or more generally any dilation-stationary patch ($\int_{\partial\Omega} G_{\mathrm{loc}}(s)(\mathbf{x}\cdot\hat{\mathbf{n}}(s))\,ds = 2 w A(\Omega)$)---regardless of topology or star-shapedness,
+  \begin{equation}
+    U_{\mathrm{el}}(\Omega; h, d) - \big\langle p,\, \mathbf{x}\cdot\nabla h \big\rangle_{H^{-1/2}(\overline{\Omega}),\,H^{1/2}(\Omega)} = 2 w A(\Omega),
+    \qquad A(\Omega) \equiv |\Omega|.
+    \label{eq:thm1c_jkr}
+  \end{equation}
+
+  \item \emph{Periodic-cell virial law on $\mathbb{T}_L^2 = [0, L]^2$.}
+  Let $\tilde{h} \in C^1(\mathbb{T}_1^2)$ be a fixed $1$-periodic topography on the reference unit torus $\mathbb{T}_1^2 = [0, 1]^2$, mapped onto the cell $\mathbb{T}_L^2 = [0, L]^2$ as $h_L(\mathbf{x}) \equiv \tilde{h}(\mathbf{x}/L)$, and let $\phi \in C^1((g_{\mathrm{wall}}, \infty))$ be bounded below ($\inf\phi = -w$) with $\lim_{g\to+\infty}\phi(g) = 0$. Define $\Pi^*(L) \equiv \inf_u \Pi_L[u; d] = \inf_u \bigl[U_{\mathrm{el},L}[u] + \int_{\mathbb{T}_L^2}\phi(u(\mathbf{x}) + h_L(\mathbf{x}) - d)\,d^2\mathbf{x}\bigr]$ (extending $\phi(g) \equiv +\infty$ for $g \le g_{\mathrm{wall}}$, so finite-energy fields satisfy $u + h_L - d > g_{\mathrm{wall}}$ a.e.) over $u \in H^{1/2}(\mathbb{T}_L^2)$ with either (i)~prescribed mean displacement $\bar{u} \in \mathbb{R}$ or (ii)~unconstrained mean mode $\bar{u} \in \mathbb{R}$ (whose stationarity enforces zero net load $\int_{\mathbb{T}_L^2} p = 0$). Whenever $\Pi^*(L) < +\infty$, the rescaled energy $\Pi^*(L)/L^2$ is concave in $1/L$, so $\Pi^*(L)$ possesses finite one-sided derivatives $D^\pm\Pi^*(L)$ everywhere and is differentiable at all but at most countably many $L > 0$. At every $L > 0$ where a global minimizer $u_L$ is attained, $L\,D^+\Pi^*(L) \le U_{\mathrm{el},L}[u_L] - 2\,U_{\mathrm{adh},L}[u_L] \le L\,D^-\Pi^*(L)$; in particular, at every $L > 0$ where $\Pi^*(L)$ is differentiable and attains a global minimizer $u_L$,
+  \begin{equation}
+    U_{\mathrm{el},L}[u_L] - 2\,U_{\mathrm{adh},L}[u_L] = L\,\frac{d\Pi^*(L)}{dL}.
+    \label{eq:thm1d}
+  \end{equation}
+  Moreover, if $\phi$ has a coercive repulsive wall ($\lim_{g\to g_{\mathrm{wall}}^+}\phi(g) = +\infty$, with $g_{\mathrm{wall}} \in [-\infty, \infty)$) and either (i)~$\bar{u}$ is prescribed with $\bar{u} + \int_{\mathbb{T}_1^2}\tilde{h} - d > g_{\mathrm{wall}}$, or (ii)~$\bar{u}$ is unconstrained and $\Pi^*(L) < 0$ (strictly below the detached limit $\lim_{\bar{u}\to+\infty}\Pi_L = 0$), then the infimum is attained at $L$ and $\Pi^*(L)$ is differentiable whenever the global minimizer $u_L$ is unique.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:virial}(a)]
+\textbf{(1)} For $\lambda \in (1-\varepsilon, 1+\varepsilon)$, define $u_\lambda(\mathbf{x}) \equiv u(\lambda\mathbf{x})$. Its Fourier transform is $\widehat{u_\lambda}(\mathbf{q}) = \lambda^{-2}\hat{u}(\mathbf{q}/\lambda)$.
+\textbf{(2)} Substituting into~\eqref{eq:uel} and changing variables to $\mathbf{k} = \mathbf{q}/\lambda$ ($d^2\mathbf{q} = \lambda^2 d^2\mathbf{k}$, $|\mathbf{q}| = \lambda|\mathbf{k}|$) yields
+\[
+  U_{\mathrm{el}}[u_\lambda]
+  = \frac{E^*}{4}\int_{\mathbb{R}^2}\frac{d^2\mathbf{q}}{(2\pi)^2}\,|\mathbf{q}|\,\lambda^{-4}|\hat{u}(\mathbf{q}/\lambda)|^2
+  = \lambda^{-1} U_{\mathrm{el}}[u],
+\]
+so $u_\lambda \in \dot{H}^{1/2}(\mathbb{R}^2)$ and $\frac{d}{d\lambda}U_{\mathrm{el}}[u_\lambda]\big|_{\lambda=1} = -U_{\mathrm{el}}[u]$.
+\textbf{(3)} In the cohesive energy $\Phi[u_\lambda] \equiv \int_{\mathbb{R}^2}\phi(u(\lambda\mathbf{x}) + h(\mathbf{x}) - d)\,d^2\mathbf{x}$, changing variables to $\mathbf{y} = \lambda\mathbf{x}$ ($d^2\mathbf{x} = \lambda^{-2} d^2\mathbf{y}$) removes $\lambda$ from the unknown field $u$:
+\[
+  \Phi[u_\lambda] = \lambda^{-2}\int_{\mathbb{R}^2}\phi\big(u(\mathbf{y}) + h(\mathbf{y}/\lambda) - d\big)\,d^2\mathbf{y}.
+\]
+\textbf{(4)} By the stated $L^1$ domination condition and Lebesgue's Dominated Convergence Theorem, differentiating under the integral sign at $\lambda = 1$ using $\partial_\lambda h(\mathbf{y}/\lambda)\big|_{\lambda=1} = -\mathbf{y}\cdot\nabla h(\mathbf{y})$ gives
+\[
+  \left.\frac{d}{d\lambda}\Phi[u_\lambda]\right|_{\lambda=1}
+  = -2\int_{\mathbb{R}^2}\phi(g(\mathbf{y}))\,d^2\mathbf{y} - \int_{\mathbb{R}^2}\phi'(g(\mathbf{y}))\,(\mathbf{y}\cdot\nabla h(\mathbf{y}))\,d^2\mathbf{y}.
+\]
+\textbf{(5)} Since $\lambda \mapsto u_\lambda$ is strongly continuous in $\dot{H}^{1/2}(\mathbb{R}^2)$, if $u$ is a local minimizer of $\Pi[\cdot; d]$ then the scalar function $\lambda \mapsto \Pi[u_\lambda; d]$ attains a local minimum at $\lambda = 1$ and is differentiable there by Steps~2 and~4 (and likewise for any critical point stationary under inner dilations). By one-dimensional Fermat's theorem, $0 = \frac{d}{d\lambda}\Pi[u_\lambda; d]\big|_{\lambda=1} = -U_{\mathrm{el}}[u] + 2 U_{\mathrm{adh}}[u] + \int_{\mathbb{R}^2} p(\mathbf{y})(\mathbf{y}\cdot\nabla h(\mathbf{y}))\,d^2\mathbf{y}$, which rearranges to~\eqref{eq:thm1a}.
+\textbf{(6)} Applying the identical argument to translations $u_{\mathbf{a}}(\mathbf{x}) = u(\mathbf{x}+\mathbf{a})$ leaves $U_{\mathrm{el}}[u_{\mathbf{a}}] = U_{\mathrm{el}}[u]$ invariant and gives $\nabla_{\mathbf{a}}\Pi[u_{\mathbf{a}}; d]\big|_{\mathbf{a}=\mathbf{0}} = \int_{\mathbb{R}^2} p(\mathbf{y})\nabla h(\mathbf{y})\,d^2\mathbf{y} = \mathbf{0}$, proving~\eqref{eq:thm1_trans} and origin invariance of~\eqref{eq:thm1a}.
+\end{proof}
+
+The proofs of Parts~(b)--(d) follow the same scaling principle via Signorini complementary-energy duality, two-parameter Hadamard boundary differentiation, and $1/L$-concavity on the torus; full details are given in Appendix~\ref{app:virial}.
+
+\subsection{Theorem 2: \texorpdfstring{$\dot{H}^{1/2}$}{H1/2} Pythagorean Decomposition, Topological Flat-Punch Ceiling, and Contact Splitting}
+\label{sec:thm2}
+
+Whenever contact is confined to a prescribed patch $\Omega$, the elastic response splits orthogonally into a zero-load field $u_0$ that conforms to the surface profile $h$ and a uniform flat-punch capacitary field $v_\Omega$ that carries the entire net load. For a hollow flat annulus, expanding the ring outward at fixed area separates every pair of surface elements, lowering electrostatic self-energy and raising stiffness $K$; by Hadamard's shape derivative, this forces the outer rim to carry a strictly higher energy release rate than the shielded inner rim ($G_{\mathrm{out}} > G_{\mathrm{in}}$). Conversely, splitting a punch into $N$ nearby islands introduces positive elastic cross-talk across the shared half-space, lowering total stiffness and capping the energy-balance gain strictly below $N^{1/4}$.
+
+For any bounded $C^2$ open set $\Omega \subset \mathbb{R}^2$ (possibly multiply connected or a disconnected union $\Omega = \bigcup_{j=1}^N \Omega_j$ of disjoint islands) with area $A(\Omega) = |\Omega| > 0$, let $v_\Omega \in \dot{H}^{1/2}(\mathbb{R}^2)$ be the unique capacitary potential minimizing $U_{\mathrm{el}}[v]$ subject to $v = 1$ on $\Omega$, with equilibrium charge density $\sigma_\Omega \equiv \frac{E^*}{2}(-\Delta)^{1/2} v_\Omega \ge 0$ supported on $\overline{\Omega}$ and exact flat-punch stiffness \cite{Barber2003}
+\begin{equation}
+  K(\Omega) \equiv \int_{\Omega} \sigma_\Omega(\mathbf{x})\,d^2\mathbf{x} = 2 U_{\mathrm{el}}[v_\Omega] = E^* \operatorname{Cap}_{\mathrm{Newt}}(\Omega) > 0,
+  \label{eq:stiffness_cap}
+\end{equation}
+normalized so that a circular disk $D_a$ of radius $a$ has $\operatorname{Cap}_{\mathrm{Newt}}(D_a) = 2a$ and $K(D_a) = 2 E^* a$. Given $h \in C^0(\overline{\Omega}) \cap H^{1/2}(\Omega)$, define the \emph{capacitary mean height} and \emph{zero-load roughness conformation energy}:
+\begin{equation}
+  \begin{aligned}
+    d_0(\Omega) &\equiv \frac{1}{K(\Omega)} \int_{\Omega} h(\mathbf{x})\,\sigma_\Omega(\mathbf{x})\,d^2\mathbf{x}, \\
+    U_{\mathrm{rough}}(\Omega) &\equiv \min\left\{ U_{\mathrm{el}}[v] : v \in \dot{H}^{1/2}(\mathbb{R}^2),\; v = d_0(\Omega) - h \text{ on } \Omega \right\}.
+  \end{aligned}
+  \label{eq:d0_urough}
+\end{equation}
+
+\begin{theorem}[$\dot{H}^{1/2}$ Pythagorean Decomposition, Topological Flat-Punch Laws, and Contact-Splitting Cross-Talk]
+\label{thm:pythagoras}
+\leavevmode
+\begin{enumerate}[label=(\alph*),nosep]
+  \item \emph{Exact $\dot{H}^{1/2}$ Pythagorean decomposition.}
+  For any profile $h \in C^0(\overline{\Omega}) \cap H^{1/2}(\Omega)$ and any net tensile load $F_{\mathrm{pull}} = -F \in \mathbb{R}$, the unique elastic solution $u$ of $u = d - h$ on $\Omega$ satisfies $d = d_0(\Omega) - F_{\mathrm{pull}}/K(\Omega)$, splits orthogonally as $u = u_0 - \frac{F_{\mathrm{pull}}}{K(\Omega)} v_\Omega$ (where $u_0$ is the zero-load minimizer attaining $U_{\mathrm{rough}}(\Omega)$) with $\langle u_0, v_\Omega \rangle_{\dot{H}^{1/2}} = 0$, and obeys
+  \begin{equation}
+    U_{\mathrm{el}}(\Omega, F_{\mathrm{pull}}) = U_{\mathrm{rough}}(\Omega) + \frac{F_{\mathrm{pull}}^2}{2 K(\Omega)}.
+    \label{eq:thm2a}
+  \end{equation}
+
+  \item \emph{Exact topological flat-punch pull-off laws ($h \equiv 0$ on $\Omega$, tensile Mode-I load $F_{\mathrm{pull}} \ge 0$).}
+  For a rigid flat punch of arbitrary $C^2$ topology ($U_{\mathrm{rough}} = 0$):
+  \begin{enumerate}[label=(\roman*),nosep]
+    \item \emph{Hadamard--Kendall identity:}
+    \begin{equation}
+      \frac{F_{\mathrm{pull}}^2}{2 K(\Omega)} = \int_{\partial\Omega} G_{\mathrm{loc}}(s)\,\big((\mathbf{x}-\mathbf{x}_0)\cdot\hat{\mathbf{n}}(s)\big)\,ds
+      \qquad \forall\,\mathbf{x}_0 \in \mathbb{R}^2.
+      \label{eq:thm2b_id}
+    \end{equation}
+    \item \emph{Global energy-balance scale and circular-disk Serrin rigidity:} Define the global radial-dilation energy-balance scale $F_{\mathrm{EB}}(\Omega) \equiv \sqrt{4 w\,K(\Omega)\,A(\Omega)}$ (the tensile load at which $\int_{\partial\Omega} G_{\mathrm{loc}}(\mathbf{x}\cdot\hat{\mathbf{n}})\,ds = 2 w A(\Omega)$). Whenever $G_{\mathrm{loc}}(s) = w$ everywhere on $\partial\Omega$,
+    \begin{equation}
+      F_{\mathrm{pull}} = F_{\mathrm{EB}}(\Omega) = \sqrt{4 w\,K(\Omega)\,A(\Omega)}.
+      \label{eq:thm2b_free}
+    \end{equation}
+    By fractional Serrin rigidity for $(-\Delta)^{1/2}$ \cite{FallJarohs2015,SoaveValdinoci2019}, among bounded $C^2$ rigid flat punches ($h \equiv 0$, $F_{\mathrm{pull}} > 0$), uniform $G_{\mathrm{loc}} \equiv w$ holds \emph{if and only if $\Omega$ is a single circular disk $D_a$}, recovering Kendall's exact value $F_{\mathrm{Kendall}}(a) = \sqrt{8\pi E^* w a^3}$ \cite{Kendall1971}; every non-circular or multi-island rigid flat punch necessarily has non-uniform $G_{\mathrm{loc}}$ around $\partial\Omega$.
+    \item \emph{Pinned flat punch (arbitrary topology):} If $G_{\mathrm{loc}}(s) \le w$ on $\partial\Omega$, define the positive-projection area $A_+(\Omega; \mathbf{x}_0) \equiv \frac{1}{2}\int_{\partial\Omega} \big((\mathbf{x}-\mathbf{x}_0)\cdot\hat{\mathbf{n}}(s)\big)_+\,ds$, where $t_+ = \max(t, 0)$. Then
+    \begin{equation}
+      F_{\mathrm{pull}} \le \inf_{\mathbf{x}_0 \in \mathbb{R}^2} \sqrt{4 w\,K(\Omega)\,A_+(\Omega; \mathbf{x}_0)}.
+      \label{eq:thm2b_pin}
+    \end{equation}
+    In particular, for every star-shaped punch (including all convex shapes), choosing $\mathbf{x}_0$ in the star kernel gives $A_+(\Omega; \mathbf{x}_0) = A(\Omega)$ and hence $F_{\mathrm{pull}} \le F_{\mathrm{EB}}(\Omega) = \sqrt{4 w\,K(\Omega)\,A(\Omega)}$ (strictly for every non-circular \emph{strictly star-shaped} $C^2$ punch, i.e.\ admitting $\mathbf{x}_0$ with $(\mathbf{x}-\mathbf{x}_0)\cdot\hat{\mathbf{n}}(s) > 0$ on a dense subset of $\partial\Omega$, which covers all convex $C^2$ punches and all star-shaped $C^2$ domains whose star kernel has nonempty interior).
+  \end{enumerate}
+
+  \item \emph{Exact topological separation: every pinned hollow annulus strictly exceeds $F_{\mathrm{EB}} = \sqrt{4 w K A}$.}
+  For every pinned concentric flat annulus $\Omega_{b,a} = \{b < |\mathbf{x}| < a\}$ ($\rho = b/a \in (0, 1)$, area-normalized stiffness $\tilde{K}(\rho) \equiv K(\Omega_{\rho,1})/\sqrt{A(\Omega_{\rho,1})/\pi}$, and outer- and inner-rim energy release rates $G_{\mathrm{out}}$ and $G_{\mathrm{in}}$), the exact equivalence holds:
+  \begin{equation}
+    F_{\mathrm{pull}}(\Omega_{b,a}) > \sqrt{4 w\,K(\Omega_{b,a})\,A(\Omega_{b,a})}
+    \;\Longleftrightarrow\;
+    G_{\mathrm{out}} > G_{\mathrm{in}}
+    \;\Longleftrightarrow\;
+    \tilde{K}'(\rho) > 0,
+    \label{eq:thm2c_equiv}
+  \end{equation}
+  and all three strict inequalities hold unconditionally for \emph{every} $\rho \in (0, 1)$ (giving an analytical proof of the outer-rim detachment observed numerically in \cite{WillertLiPopov2016}), with $F_{\mathrm{pull}}(\Omega_{b,a}) = \sqrt{4 w K(\Omega_{b,a})(\pi a^2 - \pi b^2 G_{\mathrm{in}}/G_{\mathrm{out}})}$ at outer-rim detachment ($G_{\mathrm{out}} = w > G_{\mathrm{in}}$). As the ring thickness $t = a - b \to 0^+$, $\tilde{K}(\rho)$ diverges and
+  \begin{equation}
+    \frac{F_{\mathrm{pull}}(\Omega_{b,a})}{\sqrt{4 w\,K(\Omega_{b,a})\,A(\Omega_{b,a})}} \sim \sqrt{\frac{1}{2}\ln\!\left(\frac{32 a}{t}\right)} \to +\infty,
+    \label{eq:thm2c_asymp}
+  \end{equation}
+  (note that $F_{\mathrm{pull}}(\Omega_{b,a}) = O(\sqrt{t}) \to 0$ itself vanishes as $t \to 0^+$; it is the dimensionless ratio $F_{\mathrm{pull}}/F_{\mathrm{EB}}$ that diverges), while~\eqref{eq:thm2b_pin} remains strictly respected with $A_+(\Omega_{b,a}; \mathbf{0}) = \pi a^2$.
+
+  \item \emph{Exact elastic cross-talk deficit and energy-balance contact-splitting ceiling.}
+  For any disjoint union $\Omega = \bigcup_{j=1}^N \Omega_j$ ($N \ge 2$) of bounded $C^2$ open fibrils with pairwise disjoint closures, isolated stiffnesses $K_j = K(\Omega_j)$, and total area $A = \sum_{j=1}^N A_j$, strict capacity subadditivity holds with exact elastic cross-talk deficit
+  \begin{equation}
+    \sum_{k=1}^N K_k - K(\Omega) = \sum_{k=1}^N \sum_{j \ne k} \int_{\Omega_j} \sigma_\Omega(\mathbf{x})\,v_{\Omega_k}(\mathbf{x})\,d^2\mathbf{x} > 0.
+    \label{eq:thm2d_subadd}
+  \end{equation}
+  For $N \ge 2$ congruent circular fibrils of radius $a_1 = a_0 N^{-1/2}$ ($a_0 = \sqrt{A/\pi}$, fixed total area $A$), uniform $G_{\mathrm{loc}} \equiv w$ is impossible, and the global energy-balance scale $F_{\mathrm{EB}}(\Omega) = \sqrt{4 w\,K(\Omega)\,A}$ satisfies
+  \begin{equation}
+    F_{\mathrm{EB}}(\Omega) = \sqrt{4 w\,K(\Omega)\,A} < N^{1/4}\,F_{\mathrm{Kendall}}(a_0),
+    \label{eq:thm2d_split}
+  \end{equation}
+  strictly capping the stiffness-driven energy-balance boost below independent flat-punch scaling $N \cdot F_{\mathrm{Kendall}}(a_0 N^{-1/2}) = N^{1/4} F_{\mathrm{Kendall}}(a_0)$ (contrast spherical-tip $N^{1/2}$ contact splitting \cite{Arzt2003,Spolenak2005}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pythagoras}(a) and (d)]
+\emph{Part (a).}
+\textbf{(1)} By linearity of the Dirichlet problem on $\Omega$, write $u = u_0 + (d - d_0(\Omega))v_\Omega$, where $u_0|_{\Omega} = d_0(\Omega) - h$ and $v_\Omega|_{\Omega} = 1$.
+\textbf{(2)} By symmetry of the $\dot{H}^{1/2}$ inner product,
+\[
+  \langle p_0, 1\rangle_{H^{-1/2}(\overline{\Omega}), H^{1/2}(\Omega)}
+  = \langle p_0, v_\Omega\rangle_{H^{-1/2}(\overline{\Omega}), H^{1/2}(\Omega)}
+  = \frac{E^*}{2}\langle u_0, v_\Omega\rangle_{\dot{H}^{1/2}}
+  = \int_{\Omega} (d_0(\Omega) - h)\,\sigma_\Omega(\mathbf{x})\,d^2\mathbf{x} = 0,
+\]
+which simultaneously proves $\langle u_0, v_\Omega\rangle_{\dot{H}^{1/2}} = 0$ and $\langle p_0, 1\rangle_{H^{-1/2}(\overline{\Omega}), H^{1/2}(\Omega)} = 0$.
+\textbf{(3)} Hence $F_{\mathrm{pull}} = -\langle p_0 + (d - d_0)\sigma_\Omega, 1\rangle = -(d - d_0)K(\Omega)$, so $d - d_0(\Omega) = -F_{\mathrm{pull}}/K(\Omega)$, and expanding $U_{\mathrm{el}}[u_0 - (F_{\mathrm{pull}}/K)v_\Omega]$ using orthogonality and $U_{\mathrm{el}}[v_\Omega] = \frac{1}{2}K(\Omega)$ yields~\eqref{eq:thm2a}.
+
+\emph{Part (d).}
+For each $k \in \{1,\dots,N\}$, symmetry of $\langle\cdot,\cdot\rangle_{\dot{H}^{1/2}}$ with $v_\Omega = 1$ on $\Omega_k$ and $v_{\Omega_k} = 1$ on $\Omega_k$ yields
+$K_k = \int_{\Omega_k} v_\Omega \sigma_{\Omega_k} = \int_{\Omega} \sigma_\Omega v_{\Omega_k} = \int_{\Omega_k}\sigma_\Omega + \sum_{j\ne k}\int_{\Omega_j}\sigma_\Omega v_{\Omega_k}$.
+Since $v_{\Omega_k}(\mathbf{x}) = \frac{1}{\pi E^*}\int_{\Omega_k}\frac{\sigma_{\Omega_k}(\mathbf{y})}{|\mathbf{x}-\mathbf{y}|}\,d^2\mathbf{y} > 0$ strictly everywhere on $\mathbb{R}^2$ and $\sigma_\Omega$ is nonnegative and non-zero on each positive-capacity island, summing over $k$ proves~\eqref{eq:thm2d_subadd}. Substituting $K(\Omega) < \sum_{k=1}^N 2 E^* a_0 N^{-1/2} = 2 E^* a_0 N^{1/2}$ into $F_{\mathrm{EB}} = \sqrt{4 w K A}$ gives~\eqref{eq:thm2d_split}. To see directly why $G_{\mathrm{loc}} \equiv w$ is impossible for $N \ge 2$ disjoint congruent circular disks (independently of \cite{SoaveValdinoci2019}), shift the disk centers radially via $\mathbf{c}_k(t) = (1+t)\mathbf{c}_k$ ($t > 0$): every inter-disk pairwise distance increases strictly ($(\mathbf{c}_k - \mathbf{c}_j)\cdot(\mathbf{x} - \mathbf{y}) > 0$ a.e.), so carrying the equilibrium charge along lowers the electrostatic energy and forces $K'(0) > 0$, whereas Hadamard's formula gives $K'(0) = 2\sum_k \mathbf{c}_k\cdot\oint_{\partial\Omega_k} G_{\mathrm{loc}}\hat{\mathbf{n}}\,ds = 0$ if $G_{\mathrm{loc}}$ is constant---a contradiction.
+\end{proof}
+
+\begin{remark}[Pinned local-fracture onset $F_{\mathrm{pin}}$ vs.\ energy-balance scale $F_{\mathrm{EB}}$]
+Because $N \ge 2$ disjoint circular fibrils necessarily have non-uniform $G_{\mathrm{loc}}$ around each fibril perimeter (Theorem~\ref{thm:pythagoras}(d)), the global energy-balance scale $F_{\mathrm{EB}}(\Omega) = \sqrt{4 w K(\Omega) A}$ is distinct from local-fracture pinned detachment onset $F_{\mathrm{pin}}(\Omega) \equiv K(\Omega)\sqrt{w/\max_{\partial\Omega} G_{\mathrm{loc}}}$ (where $G_{\mathrm{loc}}$ is evaluated at unit displacement). As shown numerically in Section~\ref{sec:suite_b}, $F_{\mathrm{pin}}$ exceeds $F_{\mathrm{EB}}$ at low fill fraction via interior-edge shielding and drops below both $F_{\mathrm{EB}}$ and $F_{\mathrm{Kendall}}(a_0)$ at high fill fraction via outer-corner stress concentration (cf.\ fibrillar coupling in \cite{HeLiPopov2022}), crossing $F_{\mathrm{pin}} = F_{\mathrm{EB}}$ continuously at an intermediate fill fraction despite non-uniform $G_{\mathrm{loc}}$, while obeying the universal ceiling~\eqref{eq:thm2b_pin} everywhere.
+\end{remark}
+
+The proofs of Parts~(b) and~(c)---combining fractional Serrin rigidity, the area-preserving outward ring map $T_\lambda(r) = \sqrt{r^2+\lambda}$ with exact $(1-m)$ cancellation in the elliptic ring kernel, and thin-ring Chebyshev strip asymptotics---appear in Appendix~\ref{app:topology_ellipsoid}.
+
+\subsection{Theorem 3: Nonnegative-Square Law for Patch-Wise and Elliptical JKR Pull-Off}
+\label{sec:thm3}
+
+For a positively $\alpha$-homogeneous indenter, Euler's identity $\mathbf{x}\cdot\nabla h = \alpha h$ turns the sharp-crack virial balance of Theorem~\ref{thm:virial}(c) into an exact quadratic equation in the tensile pull-off force $F_{\mathrm{pull}}$. Completing the square separates a scale- and modulus-independent patch ceiling from a sum of two nonnegative deficits. On an elliptical patch, Galin's zero-mean pressure splits into an isotropic mode and a quadrupole mode coupled by a strictly positive off-diagonal elliptic-integral entry $M_1(m) > 0$; this coupling raises the elastic conformation cost relative to a circle and forces the elliptical JKR ceiling strictly below $\frac{3}{2}\pi w\sqrt{R_1 R_2}$ whenever $R_1 > R_2$.
+
+\begin{theorem}[Patch-Wise JKR Pull-Off Bound and Exact Ellipsoidal Law]
+\label{thm:jkr_ellipsoid}
+\leavevmode
+\begin{enumerate}[label=(\alph*),nosep]
+  \item \emph{Patch-wise JKR bound and two-term nonnegative deficit.}
+  Let $h \in C^0(\mathbb{R}^2) \cap C^1(\mathbb{R}^2\setminus\{\mathbf{0}\})$ be nonnegative and positively homogeneous of degree $\alpha > 0$ ($h(\lambda\mathbf{x}) = \lambda^\alpha h(\mathbf{x})$ for $\lambda > 0$). Let $\Omega \subset \mathbb{R}^2$ be any bounded $C^2$ contact patch ($h \in C^2$ near $\partial\Omega$, $U_{\mathrm{rough}}(\Omega) > 0$, arbitrary topology) supporting tensile load $F_{\mathrm{pull}} \ge 0$ that is \emph{dilation-subcritical}, meaning
+  \begin{equation}
+    D_{\mathrm{dil}}(\Omega) \equiv 2 w A(\Omega) - \int_{\partial\Omega} G_{\mathrm{loc}}(s)\,(\mathbf{x}\cdot\hat{\mathbf{n}}(s))\,ds
+    = -\left.\frac{\partial}{\partial\lambda}\Big(U_{\mathrm{el}}(\lambda\Omega; h, d) - w|\lambda\Omega|\Big)\right|_{\lambda=1} \ge 0.
+    \label{eq:thm3a_ddil}
+  \end{equation}
+  (This single scalar condition covers: (i)~every true free-boundary JKR equilibrium patch with $G_{\mathrm{loc}} \equiv w$, where $D_{\mathrm{dil}} = 0$; (ii)~every dilation-stationary variational trial patch such as Giudici--Vella--Griffiths \cite{Giudici2025}, where $D_{\mathrm{dil}} = 0$; and (iii)~every subcritical patch star-shaped with respect to the origin $\mathbf{0}$ (so $\mathbf{x}\cdot\hat{\mathbf{n}} \ge 0$ on $\partial\Omega$) with $G_{\mathrm{loc}} \le w$ on $\partial\Omega$, where $D_{\mathrm{dil}} \ge 0$.) Set $S_\alpha(\Omega) \equiv \sqrt{2(1+2\alpha)\,K(\Omega)\,U_{\mathrm{rough}}(\Omega)} > 0$. Then:
+  \begin{equation}
+    (1 + 2\alpha)\,U_{\mathrm{rough}}(\Omega) + \alpha F_{\mathrm{pull}}\,d_0(\Omega) + \frac{F_{\mathrm{pull}}^2}{2 K(\Omega)} + D_{\mathrm{dil}}(\Omega) = 2 w A(\Omega),
+    \label{eq:thm3a_quad}
+  \end{equation}
+  and the exact nonnegative-square deficit identity holds:
+  \begin{equation}
+    \frac{2 w K(\Omega) A(\Omega)}{\alpha K(\Omega) d_0(\Omega) + S_\alpha(\Omega)} - F_{\mathrm{pull}}
+    = \frac{\big(F_{\mathrm{pull}} - S_\alpha(\Omega)\big)^2 + 2 K(\Omega)\,D_{\mathrm{dil}}(\Omega)}{2\big(\alpha K(\Omega) d_0(\Omega) + S_\alpha(\Omega)\big)} \ge 0.
+    \label{eq:thm3a_deficit}
+  \end{equation}
+  Consequently,
+  \begin{equation}
+    F_{\mathrm{pull}} \le \mathcal{B}_\alpha(\Omega; h) \equiv \frac{2 w K(\Omega) A(\Omega)}{\alpha K(\Omega) d_0(\Omega) + \sqrt{2(1+2\alpha)\,K(\Omega)\,U_{\mathrm{rough}}(\Omega)}},
+    \label{eq:thm3a_bound}
+  \end{equation}
+  with equality if and only if $F_{\mathrm{pull}} = S_\alpha(\Omega)$ and $D_{\mathrm{dil}}(\Omega) = 0$. For every positive-definite quadratic indenter ($\alpha = 2$, $h(\mathbf{x}) = \frac{1}{2}\mathbf{x}^\top\mathbf{H}\mathbf{x}$), the patch-wise functional $\mathcal{B}_2(\Omega; \mathbf{H})$ is strictly invariant under uniform scaling $\Omega \mapsto \lambda\Omega$ and completely independent of $E^*$; on a sphere ($R_1 = R_2 = R$) with circular patch $D_a$, $2 K d_0 = S_2 = \frac{4 E^* a^3}{3R}$, yielding exact equality $F_{\mathrm{pull}} = \frac{3}{2}\pi w R$ \cite{JKR1971}.
+
+  \item \emph{Exact closed-form complete-elliptic-integral ceiling for elliptical patches on 3D ellipsoids.}
+  For an ellipsoid $h(x,y) = \frac{x^2}{2R_1} + \frac{y^2}{2R_2}$ ($R_1 \ge R_2 > 0$, effective radius $R_e = \sqrt{R_1 R_2}$) and any dilation-stationary or dilation-subcritical elliptical contact patch $\Omega_{a,b} = \{x^2/a^2 + y^2/b^2 \le 1\}$ with aspect ratio $g = b/a \in (0, 1]$ and $m = 1 - g^2$ (covering both the scaling-stationary elliptical variational model of Giudici, Vella, and Griffiths \cite{Giudici2025} with $D_{\mathrm{dil}} = 0$ and the equal-axis-SIF elliptical model of Johnson and Greenwood \cite{JohnsonGreenwood2005}, which satisfies $G_{\mathrm{loc}}(\theta) \le w$ everywhere on $\partial\Omega_{a,b}$ and hence $D_{\mathrm{dil}} > 0$ for $g < 1$),
+  \begin{equation}
+    K(\Omega_{a,b}) = \frac{\pi E^* a}{K(m)},
+    \qquad
+    A(\Omega_{a,b}) = \pi g a^2,
+    \qquad
+    d_0(\Omega_{a,b}) = \frac{a^2}{6}\!\left(\frac{1}{R_1} + \frac{g^2}{R_2}\right),
+    \label{eq:thm3b_basic}
+  \end{equation}
+  and the exact zero-load roughness energy is
+  \begin{equation}
+    U_{\mathrm{rough}}(\Omega_{a,b}) = \frac{8\pi E^* a^5}{45}\,\boldsymbol{\kappa}^\top \mathbf{M}(m)^{-1} \boldsymbol{\kappa},
+    \qquad
+    \boldsymbol{\kappa} = \frac{1}{2}\begin{pmatrix} R_1^{-1} + g^2 R_2^{-1} \\ R_1^{-1} - g^2 R_2^{-1} \end{pmatrix},
+    \label{eq:thm3b_urough}
+  \end{equation}
+  where $\mathbf{M}(m) = \bigl(\begin{smallmatrix} M_0 & M_1 \\ M_1 & M_2 \end{smallmatrix}\bigr)$ has complete-elliptic-integral entries ($K = K(m)$, $E = E(m)$)
+  \begin{equation}
+    \begin{aligned}
+      M_0 &= 4 K, \qquad M_1 = \frac{4}{m}\big((2-m)K - 2E\big), \\
+      M_2 &= \frac{4}{3m^2}\big((8-8m+3m^2)K - 4(2-m)E\big),
+    \end{aligned}
+    \label{eq:thm3b_M}
+  \end{equation}
+  with smooth limit $\mathbf{M}(0) = \operatorname{diag}(2\pi, \pi)$. Substituting~\eqref{eq:thm3b_basic}--\eqref{eq:thm3b_M} into~\eqref{eq:thm3a_bound} yields the exact closed-form elliptical ceiling $\mathcal{B}_2(g; R_1/R_2)$ (independent of $a$ and $E^*$), whose maximum over $g \in (0, 1]$ is strictly less than $\frac{3}{2}\pi w R_e$ for every $R_1 > R_2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Exact Conical JKR Pull-Off, $\alpha = 1$]
+\label{cor:cone}
+For a rigid cone $h(r) = r\tan\theta$ on a circular patch $D_a$ ($D_{\mathrm{dil}} = 0$), substituting $K = 2 E^* a$, $A = \pi a^2$, $d_0 = \frac{\pi}{4}a\tan\theta$, and $U_{\mathrm{rough}} = \frac{\pi^2}{48} E^* a^3 \tan^2\theta$ into the exact virial quadratic~\eqref{eq:thm3a_quad} yields $(F_{\mathrm{pull}} + \frac{\pi}{2}E^* a^2\tan\theta)^2 = 8\pi E^* w a^3$, whose global maximum over $a > 0$ recovers the exact conical pull-off force $F_{\mathrm{pull}}^{\mathrm{cone}} = \frac{54 w^2}{\pi E^*\tan^3\theta}$ \cite{MaugisBarquins1983} (attained at $a = \frac{18 w}{\pi E^*\tan^2\theta}$, where $F_{\mathrm{pull}} = \frac{1}{3}S_1$; note that this maximum comes from optimizing the quadratic~\eqref{eq:thm3a_quad} over $a$, whereas the fixed-patch bound~\eqref{eq:thm3a_bound} gives $\mathcal{B}_1(D_a) = 4 w a/\tan\theta$, which grows linearly in $a$).
+\end{corollary}
+
+\begin{proof}[Proof of Theorem~\ref{thm:jkr_ellipsoid}(a)]
+\textbf{(1)} By~\eqref{eq:thm1c_gen} ($\mathbf{x}_0 = \mathbf{0}$), the definition~\eqref{eq:thm3a_ddil} of $D_{\mathrm{dil}}(\Omega)$, and Euler's identity $\mathbf{x}\cdot\nabla h = \alpha h$ (valid in $H^{1/2}(\Omega)$ since $h \in H^1_{\mathrm{loc}}(\mathbb{R}^2)$), $U_{\mathrm{el}}(\Omega, F_{\mathrm{pull}}) - \alpha\langle p, h\rangle_{H^{-1/2},H^{1/2}} + D_{\mathrm{dil}}(\Omega) = 2 w A(\Omega)$.
+\textbf{(2)} Decomposing $p = p_0 - \frac{F_{\mathrm{pull}}}{K(\Omega)}\sigma_\Omega$ as in Theorem~\ref{thm:pythagoras}(a) (so $\langle p_0, 1\rangle = 0$ and $u_0 = d_0(\Omega) - h$ on $\Omega$), we evaluate:
+$U_{\mathrm{el}} = U_{\mathrm{rough}} + \frac{F_{\mathrm{pull}}^2}{2K}$,
+$-\alpha\langle p_0, h\rangle = \alpha\langle p_0, d_0 - h\rangle = 2\alpha U_{\mathrm{rough}}$, and
+$-\alpha\langle -\frac{F_{\mathrm{pull}}}{K}\sigma_\Omega, h\rangle = \alpha F_{\mathrm{pull}} d_0$.
+Summing gives~\eqref{eq:thm3a_quad}.
+\textbf{(3)} Multiplying~\eqref{eq:thm3a_quad} by $2 K(\Omega)$ gives $F_{\mathrm{pull}}^2 + 2 C_3 F_{\mathrm{pull}} + S_\alpha^2 + 2 K D_{\mathrm{dil}} = C_1$, where $C_1 = 4 w K A$ and $C_3 = \alpha K d_0 \ge 0$ (since $h \ge 0$ and $\sigma_\Omega \ge 0$). Rewriting the left-hand side as $2(C_3 + S_\alpha)F_{\mathrm{pull}} + (F_{\mathrm{pull}} - S_\alpha)^2 + 2 K D_{\mathrm{dil}} = C_1$ and dividing by $2(C_3 + S_\alpha) > 0$ proves~\eqref{eq:thm3a_deficit} and~\eqref{eq:thm3a_bound}.
+\textbf{(4)} Under $\Omega \mapsto \lambda\Omega$ at $\alpha = 2$, $K \propto \lambda E^*$, $A \propto \lambda^2$, $d_0 \propto \lambda^2$, and $U_{\mathrm{rough}} \propto \lambda^5 E^*$, so both $\lambda^3$ and $E^*$ cancel from~\eqref{eq:thm3a_bound}. On a sphere ($D_a$), $K = 2 E^* a$, $A = \pi a^2$, $d_0 = a^2/(3R)$, and $U_{\mathrm{rough}} = 4 E^* a^5/(45 R^2)$, giving $2 K d_0 = S_2 = 4 E^* a^3/(3R)$ and $\mathcal{B}_2 = \frac{3}{2}\pi w R$.
+\end{proof}
+
+The proof of Part~(b)---including the fourth-power Jensen verification of dilation-subcriticality for Johnson--Greenwood \cite{JohnsonGreenwood2005}, the exact spherical-Bessel evaluation of $\mathbf{M}(m)$, and the strict reduction proof via $M_1(m) > 0$---is given in Appendix~\ref{app:topology_ellipsoid}.
+
+\subsection{Theorem 4: Intrinsic Gagliardo--Slobodeckij Roughness Floor and Deterministic Adhesion Destruction}
+\label{sec:thm4}
+
+In real space, the $\dot{H}^{1/2}(\mathbb{R}^2)$ elastic strain energy is a double integral of $|u(\mathbf{x})-u(\mathbf{y})|^2 / |\mathbf{x}-\mathbf{y}|^3$. Because the integrand is pointwise nonnegative, restricting the integral from $\mathbb{R}^2 \times \mathbb{R}^2$ to $\Omega \times \Omega$ yields a deterministic, topography-only lower bound on partial-contact roughness energy with no Gaussian or independent-asperity assumptions. On a self-affine surface with squared height increments scaling as $r^{2H}$, the two-dimensional area element $r\,dr$ produces $\int r^{2H} r^{-3} r\,dr = \int r^{2H-2}\,dr$, which diverges as the short-wavelength cutoff vanishes precisely for $H \le \tfrac{1}{2}$.
+
+\begin{theorem}[Non-Gaussian Roughness Energy Floor, Deterministic $H \le \tfrac{1}{2}$ Destruction, and Stiffness Sandwich]
+\label{thm:rough}
+\leavevmode
+\begin{enumerate}[label=(\alph*),nosep]
+  \item \emph{Intrinsic Gagliardo--Slobodeckij lower bound.}
+  For any measurable contact set $\Omega \subset \mathbb{R}^2$ with $|\Omega| > 0$ and any measurable deterministic topography $h : \mathbb{R}^2 \to \mathbb{R}$, define the variational zero-load roughness conformation energy
+  $U_{\mathrm{rough}}(\Omega) \equiv \inf_{d \in \mathbb{R}}\inf\{U_{\mathrm{el}}[v] : v \in \dot{H}^{1/2}(\mathbb{R}^2),\; v = d - h \text{ q.e.\ on } \Omega\}$
+  (with $\inf\emptyset = +\infty$; this coincides with~\eqref{eq:d0_urough} whenever $\Omega$ is bounded $C^2$ and $h \in C^0(\overline{\Omega})\cap H^{1/2}(\Omega)$). Then, with zero Gaussian, stationarity, or mean-field assumptions,
+  \begin{equation}
+    U_{\mathrm{rough}}(\Omega) \ge U_{\mathrm{Gag}}(\Omega; h)
+    \equiv \frac{E^*}{16\pi} \iint_{\Omega \times \Omega} \frac{|h(\mathbf{x}) - h(\mathbf{y})|^2}{|\mathbf{x} - \mathbf{y}|^3}\,d^2\mathbf{x}\,d^2\mathbf{y}.
+    \label{eq:thm4a_gag}
+  \end{equation}
+  Consequently, whenever $0 < |\Omega| < \infty$, the zero-load effective work of adhesion $w_{\mathrm{eff}}(\Omega) \equiv w - U_{\mathrm{rough}}(\Omega)/|\Omega|$ satisfies
+  \begin{equation}
+    w_{\mathrm{eff}}(\Omega) \le w - \frac{E^*}{16\pi |\Omega|} \iint_{\Omega \times \Omega} \frac{|h(\mathbf{x}) - h(\mathbf{y})|^2}{|\mathbf{x} - \mathbf{y}|^3}\,d^2\mathbf{x}\,d^2\mathbf{y},
+    \label{eq:thm4a_weff}
+  \end{equation}
+  with exact equality $U_{\mathrm{rough}}(\mathbb{R}^2) = U_{\mathrm{Gag}}(\mathbb{R}^2; h)$ at full contact $\Omega = \mathbb{R}^2$ whenever $h$ is $\dot{H}^{1/2}$-quasi-continuous (in particular, for every continuous topography $h \in C^0(\mathbb{R}^2)$), and exact constant ratio $U_{\mathrm{Gag}}(D_a)/U_{\mathrm{rough}}(D_a) = \frac{1}{2}$ on a sphere $h(r) = r^2/(2R)$ over a circular disk $D_a$.
+
+  \item \emph{Fixed-patch adhesion destruction for Hurst exponent $H \le \tfrac{1}{2}$.}
+  \begin{enumerate}[label=(\roman*),nosep]
+    \item No finite-measure contact patch $\Omega$ ($0 < |\Omega| < \infty$, even chosen adaptively to track the peaks and valleys of $h$) can be thermodynamically adhered ($\Pi(\Omega; F=0) \le 0$) unless $h|_{\Omega} \in H^{1/2}(\Omega)$ with $[h]_{H^{1/2}(\Omega)}^2 \le \frac{16\pi w}{E^*}|\Omega|$.
+    \item Fix a measurable patch $\Omega$ with $0 < |\Omega| < \infty$, and choose $\delta > 0$ small enough that its Lebesgue-density core $E_\delta = \{\mathbf{x} \in \Omega : |B_r(\mathbf{x})\cap\Omega| \ge \frac{1}{2}\pi r^2\;\forall r \le \delta\}$ has strictly positive measure $|E_\delta| > 0$ (guaranteed by the Lebesgue Density Theorem, since $|E_\delta| \to |\Omega| > 0$ as $\delta \to 0^+$). Suppose that for $0 < 2\lambda_{\min} \le \delta$, on every dyadic annulus $A_k(\mathbf{x}) = \{r_{k+1} \le |\mathbf{y}-\mathbf{x}| \le r_k\}$ ($r_k = 2^{-k}\delta \in [2\lambda_{\min}, \delta]$, $K_{\max} = \lfloor\log_2(\delta/(2\lambda_{\min}))\rfloor \ge 0$) and every $\mathbf{x} \in E_\delta$, the shell-averaged squared height increment satisfies
+    $|A_k(\mathbf{x})\cap\Omega|^{-1}\int_{A_k(\mathbf{x})\cap\Omega} |h(\mathbf{x}) - h(\mathbf{y})|^2\,d^2\mathbf{y} \ge c_0 r_k^{2H}$ with $H \in (0, \tfrac{1}{2}]$ and fixed $c_0 > 0$. Then
+    \begin{equation}
+      \begin{aligned}
+        \frac{U_{\mathrm{rough}}(\Omega)}{|\Omega|}
+        &\ge \frac{E^* c_0}{64}\frac{|E_\delta|}{|\Omega|} \sum_{k=0}^{K_{\max}} r_k^{2H-1} \\
+        &= \begin{cases}
+            \dfrac{E^* c_0}{64}\dfrac{|E_\delta|}{|\Omega|}(K_{\max} + 1), & H = \tfrac{1}{2}, \\[10pt]
+            \dfrac{E^* c_0}{64}\dfrac{|E_\delta|}{|\Omega|}\,\delta^{2H-1}\,\dfrac{2^{(1-2H)(K_{\max}+1)} - 1}{2^{1-2H} - 1}, & 0 < H < \tfrac{1}{2},
+          \end{cases}
+      \end{aligned}
+      \label{eq:thm4b_dyadic}
+    \end{equation}
+    which diverges as $\lambda_{\min} \to 0^+$ (logarithmically for $H = \tfrac{1}{2}$, algebraically as $\lambda_{\min}^{-(1-2H)}$ for $H < \tfrac{1}{2}$), destroying thermodynamic adhesion on the fixed patch $\Omega$.
+    \item For any jointly measurable stationary (not necessarily Gaussian) random surface $h(\omega, \mathbf{x})$ with two-point structure function $S_2(\mathbf{r}) = \mathbb{E}[|h(\mathbf{x}) - h(\mathbf{x}+\mathbf{r})|^2] \ge c_0 |\mathbf{r}|^{2H}$ on $[\lambda_{\min}, \delta]$ (for any sufficiently small $\delta > 0$ with $|E_\delta| > 0$ and $0 < 2\lambda_{\min} \le \delta$) and any fixed deterministic (non-adaptive) measurable patch $\Omega$ with $0 < |\Omega| < \infty$, Tonelli's theorem gives the same lower bound~\eqref{eq:thm4b_dyadic} on $\mathbb{E}[U_{\mathrm{Gag}}(\Omega;h)]/|\Omega| \le \mathbb{E}[U_{\mathrm{rough}}(\Omega)]/|\Omega|$ (understood as lower expectation if $U_{\mathrm{rough}}$ is not separately assumed measurable) (with $c_0$ replaced by $2^{-2H} c_0$ from $r_{k+1} = r_k/2$).
+  \end{enumerate}
+
+  \item \emph{Exact two-sided multi-asperity stiffness sandwich.}
+  For any bounded measurable contact set $\Omega = \bigcup_{j=1}^N \Omega_j$ (disjoint islands, total area $A = |\Omega| > 0$), defining the variational stiffness of any bounded measurable set $S \subset \mathbb{R}^2$ by $K(S) \equiv 2\inf\{U_{\mathrm{el}}[v] : v \in \dot{H}^{1/2}(\mathbb{R}^2),\;\tilde{v} \ge 1 \text{ q.e.\ on } S\}$ (nonempty since $S$ is bounded, coinciding with $\tilde{v} = 1$ q.e.\ on $S$ by Markov truncation $v \mapsto \min(\max(v,0),1)$, and agreeing with~\eqref{eq:stiffness_cap} on bounded $C^2$ open sets),
+  \begin{equation}
+    2 E^* \sqrt{\frac{A}{\pi}} \le K(\Omega) \le \sum_{j=1}^N K(\Omega_j),
+    \label{eq:thm4c_sandwich}
+  \end{equation}
+  with equality on the left if and only if there exists an open disk $D \subset \mathbb{R}^2$ such that $\operatorname{Cap}_{\mathrm{Newt}}(\Omega\setminus\overline{D}) = 0$ and $|D\setminus\Omega| = 0$ (in particular, strict inequality on the left for every bounded $C^2$ open set $\Omega$ that is not a disk), and strict inequality on the right whenever at least two islands have positive capacity.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rough}(a) (lower bound) and (b)]
+\emph{Part (a).}
+\textbf{(1)} By the exact equivalence between the Fourier $\dot{H}^{1/2}(\mathbb{R}^2)$ norm and the Gagliardo--Slobodeckij seminorm \cite{DiNezza2012}, the normalization constant in dimension $n=2$ at $s=\tfrac{1}{2}$ is $C(2, \tfrac{1}{2}) = \frac{\frac{1}{2}\cdot 2 \cdot \Gamma(3/2)}{\pi\Gamma(1/2)} = \frac{1}{2\pi}$, so
+$U_{\mathrm{el}}[u] = \frac{E^*}{4}\|u\|_{\dot{H}^{1/2}}^2 = \frac{E^*}{16\pi}\iint_{\mathbb{R}^2\times\mathbb{R}^2}\frac{|u(\mathbf{x}) - u(\mathbf{y})|^2}{|\mathbf{x} - \mathbf{y}|^3}\,d^2\mathbf{x}\,d^2\mathbf{y}$.
+\textbf{(2)} If the feasible set in the definition of $U_{\mathrm{rough}}(\Omega)$ is empty, $U_{\mathrm{rough}}(\Omega) = +\infty$ and~\eqref{eq:thm4a_gag} holds trivially; otherwise, for every $d \in \mathbb{R}$ and every admissible $v \in \dot{H}^{1/2}(\mathbb{R}^2)$ with $v = d - h$ q.e.\ on $\Omega$, pointwise nonnegativity of the integrand implies that restricting $\mathbb{R}^2\times\mathbb{R}^2$ to $\Omega\times\Omega$ lowers the integral, while $v(\mathbf{x}) - v(\mathbf{y}) = -(h(\mathbf{x}) - h(\mathbf{y}))$ q.e.\ on $\Omega\times\Omega$ cancels $d$ identically. Taking the infimum over $(d, v)$ proves~\eqref{eq:thm4a_gag} and~\eqref{eq:thm4a_weff}. The proofs of exact full-contact equality at $\Omega = \mathbb{R}^2$ and the exact sphere ratio $\tfrac{1}{2}$ on $D_a$ are given in Appendix~\ref{app:rough_aniso}.
+
+\emph{Part (b).}
+\textbf{(1)} Item~(i) follows directly from $\Pi(\Omega; F=0) = U_{\mathrm{rough}}(\Omega) - w|\Omega| \ge U_{\mathrm{Gag}}(\Omega; h) - w|\Omega|$: finiteness $U_{\mathrm{rough}}(\Omega) \le w|\Omega| < \infty$ guarantees an admissible $(d, v) \in \mathbb{R}\times\dot{H}^{1/2}(\mathbb{R}^2)\hookrightarrow\mathbb{R}\times L^4(\mathbb{R}^2)$ with $h = d - v$ a.e.\ on $\Omega$, whence $h|_\Omega \in L^2(\Omega)$ by H\"older's inequality (since $|\Omega| < \infty$) and therefore $h|_\Omega \in H^{1/2}(\Omega)$.
+\textbf{(2)} For Item~(ii), the Lebesgue Density Theorem guarantees $|E_\delta| \to |\Omega|$ as $\delta \to 0^+$. For every $\mathbf{x} \in E_\delta$ and $r_k = 2^{-k}\delta$,
+$|A_k(\mathbf{x})\cap\Omega| = |B_{r_k}(\mathbf{x})\cap\Omega| - |B_{r_{k+1}}(\mathbf{x})\cap\Omega| \ge \frac{1}{2}\pi r_k^2 - \frac{1}{4}\pi r_k^2 = \frac{1}{4}\pi r_k^2$.
+\textbf{(3)} Since the annuli $\{A_k(\mathbf{x})\}_{k=0}^{K_{\max}}$ are pairwise disjoint and $|\mathbf{x}-\mathbf{y}| \le r_k$ on $A_k(\mathbf{x})$, restricting~\eqref{eq:thm4a_gag} to $\mathbf{x}\in E_\delta$ and $\mathbf{y} \in \bigcup_{k=0}^{K_{\max}}(A_k(\mathbf{x})\cap\Omega)$ gives
+$U_{\mathrm{Gag}}(\Omega; h) \ge \frac{E^*}{16\pi}|E_\delta|\sum_{k=0}^{K_{\max}} r_k^{-3}\cdot c_0 r_k^{2H}\cdot \frac{\pi}{4}r_k^2 = \frac{E^* c_0}{64}|E_\delta|\sum_{k=0}^{K_{\max}} r_k^{2H-1}$,
+proving~\eqref{eq:thm4b_dyadic}. Item~(iii) follows identically after commuting $\mathbb{E}$ and $\iint_{\Omega\times\Omega}$ by Tonelli's theorem.
+\end{proof}
+
+The proofs of full-contact equality, the exact sphere ratio $\tfrac{1}{2}$, and the two-sided measurable-set stiffness sandwich (Part~(c)) via fractional rearrangement rigidity are given in Appendix~\ref{app:rough_aniso}.
+
+\begin{corollary}[Exact Spectral-Moment Sandwich for Full-Contact Roughness Energy]
+\label{cor:moments}
+For any statistically stationary or periodic zero-mean topography $h \not\equiv 0$ (not necessarily rotationally isotropic) with finite spectral moments $m_k \equiv \int |\mathbf{q}|^k S(\mathbf{q})\,\frac{d^2\mathbf{q}}{(2\pi)^2}$ (for power spectral density $S(\mathbf{q}) \ge 0$), namely $h_{\mathrm{rms}}^2 = m_0$, $(h'_{\mathrm{rms}})^2 = m_2 = \langle|\nabla h|^2\rangle$, and $\kappa_\Delta^2 = m_4 = \langle(\nabla^2 h)^2\rangle = 4(h''_{\mathrm{rms,JJP}})^2 > 0$ (where $h''_{\mathrm{rms,JJP}} = \frac{1}{2}\kappa_\Delta$ is the 2D RMS mean curvature convention of Jacobs, Junge, and Pastewka \cite{JacobsJungePastewka2017} used in \cite{Dalvi2019}), the full-contact linear-elastic energy density $U_{\mathrm{el}}^{\mathrm{full}}/A = \frac{E^*}{4} m_1$ satisfies
+\begin{equation}
+  \frac{E^*}{4}\,\frac{(h'_{\mathrm{rms}})^3}{\kappa_\Delta}
+  = \frac{E^*}{8}\,\frac{(h'_{\mathrm{rms}})^3}{h''_{\mathrm{rms,JJP}}}
+  \;\le\; \frac{U_{\mathrm{el}}^{\mathrm{full}}}{A}
+  \;\le\; \frac{E^*}{4}\,h_{\mathrm{rms}}\,h'_{\mathrm{rms}}.
+  \label{eq:cor_moments}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+With $m_k \equiv \int |\mathbf{q}|^k S(\mathbf{q})\,\frac{d^2\mathbf{q}}{(2\pi)^2}$ ($S \ge 0$), Cauchy--Schwarz gives $m_1^2 = (\int q^0 \cdot q^1 S)^2 \le m_0 m_2 = h_{\mathrm{rms}}^2 (h'_{\mathrm{rms}})^2$, proving the upper bound. H\"older's inequality with exponents $(\frac{3}{2}, 3)$ gives $m_2 = \int (q^{2/3} S^{2/3})(q^{4/3} S^{1/3}) \le m_1^{2/3} m_4^{1/3}$, whence $m_1 \ge m_2^{3/2}/m_4^{1/2} = (h'_{\mathrm{rms}})^3/\kappa_\Delta$, proving the lower bound.
+\end{proof}
+
+\subsection{Theorem 5: Finite-Range Cohesive Envelope, Tabor Transition, and Flaw-Tolerance Scale}
+\label{sec:thm5}
+
+Finite-range interfacial potentials interpolate between two physical limits: at small scales or high stiffness, pull-off is limited by the peak cohesive stress $\sigma_0$; at large scales or high compliance, detachment is controlled by fracture energy $w$. Theorem~\ref{thm:tabor} separates the thermodynamically bound ($\Pi \le 0$) and metastable sharp-crack regimes for arbitrary $C^2$ punch topologies, recovers the Gao--Yao flaw-tolerance radius, and establishes the rigid-limit coarea ceiling for three-dimensional ellipsoids.
+
+\begin{theorem}[Finite-Range Cohesive Strength--Fracture Envelope and Rigid/DMT Limit]
+\label{thm:tabor}
+Let $\phi \in C^1((g_{\mathrm{wall}}, \infty))$ ($g_{\mathrm{wall}} \in [-\infty, \infty)$) be any finite-range cohesive interaction potential with $\lim_{g\to+\infty}\phi(g) = 0$, work of adhesion $w \equiv -\inf_{g > g_{\mathrm{wall}}} \phi(g) = -\phi(g_{\min}) > 0$ attained at some $g_{\min} > g_{\mathrm{wall}}$, and finite peak tensile cohesive stress $\sigma_0 \equiv \sup_{g > g_{\mathrm{wall}}} \phi'(g) \in (0, \infty)$.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item \emph{Strength--fracture flat-punch envelope and flaw-tolerance scale.}
+  For a cohesive flat punch whose interaction acts strictly over a bounded $C^2$ open punch face $\Omega \subset \mathbb{R}^2$ (area $A = |\Omega|$, $p \in L^1(\Omega)$ with $p = 0$ outside $\Omega$):
+  (i)~pointwise boundedness $-p(\mathbf{x}) = \phi'(g(\mathbf{x})) \le \sigma_0$ gives $F_{\mathrm{pull}} \le \sigma_0 A(\Omega)$ for every equilibrium state;
+  (ii)~for every thermodynamically bound finite-range state ($\Pi[u; d] \le 0$, so $U_{\mathrm{el}}[u] \le U_{\mathrm{adh}}[u] \le w A(\Omega)$), exact $\dot{H}^{1/2}$ Cauchy--Schwarz against the capacitary potential $v_\Omega$ gives the arbitrary-topology bound
+  \begin{equation}
+    F_{\mathrm{pull}} \le \min\!\Big(\sigma_0 A(\Omega),\;\sqrt{2 w\,K(\Omega)\,A(\Omega)}\Big),
+    \label{eq:thm5a_finite}
+  \end{equation}
+  whose two branches cross on a disk $D_a$ at the thermodynamic equilibrium radius $a_c^{\mathrm{eq}} = \frac{4 E^* w}{\pi\sigma_0^2}$; and
+  (iii)~under tensile unloading into the metastable sharp-crack regime ($\Pi > 0$, where Kendall's circular punch attains $F_{\mathrm{Kendall}} = \sqrt{4 w K A}$ at $\Pi = +w A > 0$, a factor $\sqrt{2}$ above~\eqref{eq:thm5a_finite}), comparing the cohesive strength ceiling $\sigma_0 A(\Omega)$ against the pinned fracture ceiling $\inf_{\mathbf{x}_0\in\mathbb{R}^2}\sqrt{4 w\,K(\Omega)\,A_+(\Omega;\mathbf{x}_0)}$ of Theorem~\ref{thm:pythagoras}(b) defines the arbitrary-shape flaw-tolerance crossover scale; on a circular disk $D_a$, equating $\sigma_0 \pi a^2 = \sqrt{8\pi E^* w a^3}$ yields the exact Gao--Yao transition radius \cite{GaoYao2004}
+  \begin{equation}
+    a_c = \frac{8 E^* w}{\pi \sigma_0^2}.
+    \label{eq:thm5a_ac}
+  \end{equation}
+
+  \item \emph{Exact rigid/DMT ceiling for ellipsoids and all-$\mu_T$ cohesive virial balance.}
+  For an ellipsoid $h(x,y) = \frac{x^2}{2R_1} + \frac{y^2}{2R_2}$ ($R_e = \sqrt{R_1 R_2}$):
+  \begin{enumerate}[label=(\roman*),nosep]
+    \item In the rigid limit $E^* \to \infty$ ($u \equiv 0$, Tabor parameter $\mu_T \to 0$), for every $-d > g_{\mathrm{wall}}$ with $\phi'(s-d) \in L^1(0, \infty)$ (equivalently $\phi'(h-d) \in L^1(\mathbb{R}^2)$),
+    \begin{equation}
+      F_{\mathrm{pull}}^{\mathrm{rigid}}(d) = \int_{\mathbb{R}^2} \phi'\big(h(\mathbf{x}) - d\big)\,d^2\mathbf{x} = 2\pi R_e\,\big(-\phi(-d)\big) \le 2\pi w R_e,
+      \label{eq:thm5b_dmt}
+    \end{equation}
+    attained with equality at $-d = g_{\min}$ where $\phi(g_{\min}) = -w$ \cite{Derjaguin1934,DMT1975}.
+    \item At every finite $E^* > 0$ (arbitrary Tabor parameter $\mu_T \in (0, \infty)$) and for any positively $\alpha$-homogeneous indenter $h \in C^0(\mathbb{R}^2)\cap C^1(\mathbb{R}^2\setminus\{\mathbf{0}\})$ ($\alpha > 0$), every cohesive $\dot{H}^{1/2}$-local minimizer (or dilation-stationary equilibrium) $u \in \dot{H}^{1/2}(\mathbb{R}^2)$ satisfying the remaining hypotheses of Theorem~\ref{thm:virial}(a)---namely, for a.e.\ $\mathbf{y}\in\mathbb{R}^2$, $\inf_{\lambda\in[1-\varepsilon,1+\varepsilon]}(u(\mathbf{y}) + \lambda^{-\alpha}h(\mathbf{y}) - d) > g_{\mathrm{wall}}$, $\phi(g)\in L^1(\mathbb{R}^2)$, $p = -\phi'(g)$, and local $L^1$ domination $\sup_{\lambda\in[1-\varepsilon,1+\varepsilon]}|\phi'(u(\mathbf{y})+\lambda^{-\alpha}h(\mathbf{y})-d)\,h(\mathbf{y})|\in L^1(\mathbb{R}^2)$ (with Euler's radial derivative $\mathbf{x}\cdot\nabla h = \alpha h$ replacing $h\in C^1(\mathbb{R}^2)$ when $\alpha\in(0,1]$)---obeys the exact virial balance
+    \begin{equation}
+      U_{\mathrm{el}}[u] - \alpha \int_{\mathbb{R}^2} p(\mathbf{x})\,h(\mathbf{x})\,d^2\mathbf{x} = 2\,U_{\mathrm{adh}}[u].
+      \label{eq:thm5b_vir}
+    \end{equation}
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Integrating $-p(\mathbf{x}) = \phi'(g(\mathbf{x})) \le \sigma_0$ over $\Omega$ gives $F_{\mathrm{pull}} \le \sigma_0 A(\Omega)$. For any thermodynamically bound state ($\Pi \le 0 \implies U_{\mathrm{el}}[u] \le U_{\mathrm{adh}}[u] \le w A(\Omega)$), since $v_\Omega = 1$ on $\Omega$ and $p = 0$ outside $\Omega$, Cauchy--Schwarz in $\dot{H}^{1/2}(\mathbb{R}^2)$ yields
+$F_{\mathrm{pull}} = -\int_\Omega p\,v_\Omega\,d^2\mathbf{x} = -\frac{E^*}{2}\langle u, v_\Omega\rangle_{\dot{H}^{1/2}} \le \frac{E^*}{2}\|u\|_{\dot{H}^{1/2}}\|v_\Omega\|_{\dot{H}^{1/2}} = \sqrt{2 K(\Omega)\,U_{\mathrm{el}}[u]} \le \sqrt{2 w\,K(\Omega)\,A(\Omega)}$,
+proving~\eqref{eq:thm5a_finite}. Comparing $\sigma_0\pi a^2$ against the metastable pinned fracture ceiling $F_{\mathrm{Kendall}}(a) = \sqrt{8\pi E^* w a^3}$ solves directly to~\eqref{eq:thm5a_ac}.
+
+\emph{Part (b).} For $h(x,y) = \frac{x^2}{2R_1} + \frac{y^2}{2R_2}$, the sublevel ellipse $\{h \le s\}$ ($s > 0$) has area $A_{\mathrm{sub}}(s) = 2\pi R_e s$, so $dA_{\mathrm{sub}}/ds = 2\pi R_e$. Since $\phi'(s-d) \in L^1(0,\infty)$, the coarea formula $d^2\mathbf{x} \mapsto 2\pi R_e\,ds$ yields
+$F_{\mathrm{pull}}^{\mathrm{rigid}}(d) = 2\pi R_e \int_0^\infty \phi'(s-d)\,ds = 2\pi R_e[\phi(\infty) - \phi(-d)] = 2\pi R_e(-\phi(-d)) \le 2\pi w R_e$,
+proving~\eqref{eq:thm5b_dmt}. Identity~\eqref{eq:thm5b_vir} follows from Theorem~\ref{thm:virial}(a) and Euler's theorem $\mathbf{x}\cdot\nabla h = \alpha h$ (noting that even for $\alpha \in (0, 1]$ where $h$ is non-$C^1$ at $\mathbf{0}$, $h(\mathbf{y}/\lambda) = \lambda^{-\alpha} h(\mathbf{y})$ is smooth in $\lambda > 0$ everywhere, so Proof of Theorem~\ref{thm:virial}(a) Step~4 applies verbatim).
+\end{proof}
+
+\subsection{Theorem 6: 21-Constant Anisotropic Crystals and Finite-Thickness Rigidly Backed Layers}
+\label{sec:thm6}
+
+Because the Barnett--Lothe surface Green's function of any 21-constant anisotropic half-space retains exact $|\mathbf{x}|^{-1}$ homogeneity, our dilation and orthogonality laws transfer directly. Physically, the Markovian-convexity condition $f'' + f \ge 0$ guarantees a nonnegative real-space energy kernel and a maximum principle for the capacitary potential, preventing tensile pressure undershoot under a flat punch. For an elastic layer of thickness $H$ bonded to a rigid base, making the layer thicker enlarges the set of admissible three-dimensional displacements (domain monotonicity), so the elastic energy at fixed surface profile can only decrease ($\partial_H U_{\mathrm{el}}^{(H)}|_u \le 0$), yielding a definite sign for the thickness virial term.
+
+\begin{theorem}[Anisotropic Half-Spaces and Signed Finite-Thickness Layer Virial Law]
+\label{thm:aniso_layer}
+\leavevmode
+\begin{enumerate}[label=(\alph*),nosep]
+  \item \emph{21-constant anisotropic elastic half-spaces (Barnett--Lothe homogeneity).}
+  Let $\mathbb{R}^3_+$ be a homogeneous linear elastic half-space with any symmetric positive-definite elasticity tensor $\mathbb{C}_{ijkl}$. Its 2D Fourier normal-to-normal surface Green's function is $\widehat{G}_{33}(\mathbf{q}) = \gamma(\hat{\mathbf{q}})/|\mathbf{q}|$, where $\gamma(\hat{\mathbf{q}}) = [\mathbf{L}(\hat{\mathbf{q}})^{-1}]_{33} = \gamma(-\hat{\mathbf{q}}) > 0$ is smooth on $S^1$ from positive-definiteness of the Barnett--Lothe surface impedance tensor $\mathbf{L}(\hat{\mathbf{q}})$ \cite{BarnettLothe1975} (parameterized here by the sagittal-plane wavevector direction $\hat{\mathbf{q}}$ orthogonal to the line-force axis, with isotropic limit $\mathbf{L}_{33} = E^*/2$, $\gamma = 2/E^*$). Taking the 2D inverse Fourier transform yields the real-space surface Green's function
+  \begin{equation}
+    G_{33}(\mathbf{x}) = \frac{g(\hat{\mathbf{x}})}{|\mathbf{x}|},
+    \qquad
+    g(\hat{\mathbf{x}}) = \frac{1}{2\pi}\,\gamma(\hat{\mathbf{t}}) = \frac{1}{2\pi}\,\big[\mathbf{L}(\hat{\mathbf{t}})^{-1}\big]_{33} > 0,
+    \qquad
+    \hat{\mathbf{t}} \equiv \hat{\mathbf{e}}_3 \times \hat{\mathbf{x}} \perp \hat{\mathbf{x}},
+    \label{eq:thm6a_green}
+  \end{equation}
+  and the anisotropic strain energy $U_{\mathrm{el}}^{\mathrm{aniso}}[u] = \frac{1}{2}\int_{\mathbb{R}^2}\frac{d^2\mathbf{q}}{(2\pi)^2}\frac{|\mathbf{q}|}{\gamma(\hat{\mathbf{q}})}|\hat{u}(\mathbf{q})|^2$ satisfies $U_{\mathrm{el}}^{\mathrm{aniso}}[u_\lambda] = \lambda^{-1} U_{\mathrm{el}}^{\mathrm{aniso}}[u]$ identically for all $\lambda > 0$. Consequently, for \emph{every} positive-definite 21-constant crystal (replacing $U_{\mathrm{el}}$ by $U_{\mathrm{el}}^{\mathrm{aniso}}$ and $K(\Omega)$ by $K_{\mathrm{aniso}}(\Omega) = 2 U_{\mathrm{el}}^{\mathrm{aniso}}[v_\Omega]$):
+  \begin{enumerate}[label=(\roman*),nosep]
+    \item Theorems~\ref{thm:virial}(a)--(d) (using the directional energy release rate $G_{\mathrm{loc}}(s) = \frac{1}{4}\gamma(\hat{\mathbf{n}}(s)) K_I(s)^2 = K_I(s)^2/(2 E^*_{\mathrm{loc}}(\hat{\mathbf{n}}(s)))$ along $\partial\Omega$ in sharp-crack JKR contact \cite{BarberCiavarella2014,BudianskyRice1973,KnowlesSternberg1972}), Theorem~\ref{thm:pythagoras}(a), the Hadamard--Kendall identity~\eqref{eq:thm2b_id} and \emph{non-strict} positive-projection pinned ceiling~\eqref{eq:thm2b_pin} of Theorem~\ref{thm:pythagoras}(b) ($F_{\mathrm{pull}} \le \inf_{\mathbf{x}_0}\sqrt{4 w K_{\mathrm{aniso}}(\Omega) A_+(\Omega;\mathbf{x}_0)}$, reducing to $F_{\mathrm{pull}} \le F_{\mathrm{EB}}^{\mathrm{aniso}}(\Omega) \equiv \sqrt{4 w K_{\mathrm{aniso}}(\Omega) A(\Omega)}$ for star-shaped punches), the cohesive flat-punch bounds $F_{\mathrm{pull}} \le \min(\sigma_0 A(\Omega), \sqrt{2 w K_{\mathrm{aniso}}(\Omega) A(\Omega)})$ of Theorem~\ref{thm:tabor}(a)(i)--(ii), and Theorem~\ref{thm:tabor}(b)(i)--(ii) all hold. (Isotropic circular-disk Serrin uniqueness and strictness on non-circular star-shaped punches do not transfer in general: pulling back an isotropic half-space under the in-plane affine stretch $\mathbf{A} = \operatorname{diag}(s, s^{-1}, 1)$ via $\tilde{\mathbb{C}}_{ijkl} = a_i a_j a_k a_l \mathbb{C}_{ijkl}$ and $\tilde{u}_k(\mathbf{x}) = a_k^{-1} u_k(\mathbf{A}^{-1}\mathbf{x})$ ($a_1=s, a_2=s^{-1}, a_3=1$) preserves minor symmetry, positive-definiteness, and normal traction $\tilde{\sigma}_{33}=\sigma_{33}$, yielding an orthotropic crystal on which an elliptical punch attains uniform $G_{\mathrm{loc}} \equiv w$ and $F_{\mathrm{pull}} = F_{\mathrm{EB}}^{\mathrm{aniso}}$.)
+    \item The \emph{inequalities} of Theorem~\ref{thm:rough}(a)--(b) (namely~\eqref{eq:thm4a_gag}, \eqref{eq:thm4a_weff}, and the fixed-patch $H \le \tfrac{1}{2}$ lower bounds~\eqref{eq:thm4b_dyadic}) and the lower stiffness bound $K_{\mathrm{aniso}}(\Omega) \ge 2 E^*_{\min}\sqrt{A/\pi}$ of Theorem~\ref{thm:rough}(c) hold with $E^*$ replaced by $E^*_{\min} \equiv 2/\max_{\hat{\mathbf{q}}\in S^1}\gamma(\hat{\mathbf{q}}) > 0$ (exact full-contact equality and the exact $\tfrac{1}{2}$ sphere ratio are isotropic properties and fail in general when $\gamma$ is non-constant).
+    \item Writing $f(\theta) \equiv 1/\gamma(\hat{\mathbf{q}}(\theta))$, whenever the surface energy symbol $|\mathbf{q}|/\gamma(\hat{\mathbf{q}})$ is convex on $\mathbb{R}^2$ (equivalently $f''(\theta) + f(\theta) \ge 0$ for all $\theta$, so the real-space kernel density $k(\hat{\mathbf{z}}) = \frac{1}{2\pi}(f''(\theta_{\mathbf{z}}-\frac{\pi}{2}) + f(\theta_{\mathbf{z}}-\frac{\pi}{2})) \ge 0$ is Markovian), the capacitary charge density is nonnegative ($\sigma_\Omega \ge 0$) on every bounded domain $\Omega$. In this Markovian-convex regime, the patch-wise JKR identities and bound~\eqref{eq:thm3a_quad}--\eqref{eq:thm3a_bound} of Theorem~\ref{thm:jkr_ellipsoid}(a) (omitting the isotropic sphere value $\frac{3}{2}\pi w R$) and the capacity cross-talk deficit~\eqref{eq:thm2d_subadd} and energy-balance splitting bound $F_{\mathrm{EB}}^{\mathrm{aniso}}(\Omega) < N^{1/4} F_{\mathrm{EB}}^{\mathrm{aniso}}(D_{a_0})$ of Theorem~\ref{thm:pythagoras}(d) (with $F_{\mathrm{EB}}^{\mathrm{aniso}}(D_{a_0}) \equiv \sqrt{4 w K_{\mathrm{aniso}}(D_{a_0})\pi a_0^2}$ replacing $F_{\mathrm{Kendall}}(a_0)$, and noting that neither isotropic impossibility of $G_{\mathrm{loc}} \equiv w$ on $N \ge 2$ disks nor equality $F_{\mathrm{pin}}^{\mathrm{aniso}}(D_{a_0}) = F_{\mathrm{EB}}^{\mathrm{aniso}}(D_{a_0})$ holds in general when $\gamma$ is non-constant, since a circular disk then has uniform $K_I$ but non-uniform $G_{\mathrm{loc}}(\theta) = \frac{1}{4}\gamma(\hat{\mathbf{n}}(\theta))K_I^2$) also hold. (Even when $f'' + f$ changes sign, as in strongly anisotropic cubic crystals such as $\mathrm{Cu}(001)$,~\eqref{eq:thm3a_bound} still holds on every patch with $\sigma_\Omega \ge 0$---in particular on every single elliptical patch $\Omega_{a,b}$ for any 21-constant crystal by Galin--Willis potential theory \cite{Willis1966}---or whenever $\alpha K_{\mathrm{aniso}} d_0 + S_\alpha > 0$.)
+  \end{enumerate}
+
+  \item \emph{Rigidly backed finite-thickness elastic layers of thickness $H > 0$.}
+  Let $\Omega_H = \mathbb{R}^2 \times (0, H)$ be a linear elastic layer of thickness $H > 0$ resting on a rigid base at $z = H$ under either:
+  (i)~bonded rigid backing ($\mathbf{w}(\mathbf{x}, H) = \mathbf{0}$, arbitrary positive-definite 21-constant anisotropic tensor $\mathbb{C}$, plus isotropic incompressible $\nu = \tfrac{1}{2}$), or
+  (ii)~frictionless rigid backing ($w_z(\mathbf{x}, H) = 0$, $\sigma_{xz} = \sigma_{yz} = 0$, isotropic layer with modulus $E^*$, including $\nu = \tfrac{1}{2}$).
+  Define the finite-energy layer space $\mathcal{V}_H \equiv \{u \in \dot{H}^{1/2}(\mathbb{R}^2) : U_{\mathrm{el}}^{(H)}[u] < \infty\}$, which equals $H^{1/2}(\mathbb{R}^2) = L^2(\mathbb{R}^2)\cap\dot{H}^{1/2}(\mathbb{R}^2)$ for every compressible bonded layer and for every isotropic frictionless layer (including $\nu = \tfrac{1}{2}$, where $\Phi_{\mathrm{fric}}(\xi) \sim 2/\xi$ is independent of $\nu$), whereas for an isotropic bonded incompressible layer ($\nu = \tfrac{1}{2}$, where $\Phi_{\mathrm{bond}}(\xi) \sim \frac{3}{2}\xi^{-3}$ as $\xi \to 0^+$) $\mathcal{V}_H = \dot{H}^{-1}(\mathbb{R}^2)\cap\dot{H}^{1/2}(\mathbb{R}^2)$ (forcing volume conservation $\int_{\mathbb{R}^2} u\,d^2\mathbf{x} = \hat{u}(\mathbf{0}) = 0$ whenever $u \in L^1(\mathbb{R}^2)$). Then $H \mapsto U_{\mathrm{el}}^{(H)}[u]$ is continuously differentiable and non-increasing ($\partial_H U_{\mathrm{el}}^{(H)}[u]\big|_u \le 0$) for every $u \in \mathcal{V}_H$, and every $\mathcal{V}_H$-local minimizer $u \in \mathcal{V}_H$ on $\mathbb{R}^2$ satisfying the Euler--Lagrange equation $p = -\phi'(g)$ together with the gap-clearance, integrability, and local $L^1$-domination hypotheses of Theorem~\ref{thm:virial}(a) (in the isotropic bonded $\nu = \tfrac{1}{2}$ case, first-order stationarity under $\int_{\mathbb{R}^2} u = 0$ gives $p + \phi'(g) = c$, and far-field decay $p(\mathbf{x}), \phi'(g(\mathbf{x})) \to 0$ as $|\mathbf{x}|\to\infty$ forces the hydrostatic offset $c = 0$) obeys the exact signed finite-thickness virial law
+  \begin{equation}
+    U_{\mathrm{el}}^{(H)}[u] - \int_{\mathbb{R}^2} p(\mathbf{x})\,\big(\mathbf{x}\cdot\nabla h(\mathbf{x})\big)\,d^2\mathbf{x}
+    = 2\,U_{\mathrm{adh}}[u] + H\left.\frac{\partial U_{\mathrm{el}}^{(H)}[u]}{\partial H}\right|_u
+    \le 2\,U_{\mathrm{adh}}[u].
+    \label{eq:thm6b_vir}
+  \end{equation}
+  In the isotropic case, $U_{\mathrm{el}}^{(H)}[u] = \frac{E^*}{4}\int_{\mathbb{R}^2}\frac{d^2\mathbf{q}}{(2\pi)^2}|\mathbf{q}|\,\Phi(|\mathbf{q}|H)\,|\hat{u}(\mathbf{q})|^2$ with exact Fourier stiffness multipliers ($\xi = |\mathbf{q}|H$, $\kappa = 3 - 4\nu \in [1, 7)$)
+  \begin{equation}
+    \Phi_{\mathrm{fric}}(\xi) = \frac{\sinh(2\xi) + 2\xi}{2\sinh^2\xi},
+    \qquad
+    \Phi_{\mathrm{bond}}(\xi) = \frac{\kappa\cosh(2\xi) + 2\xi^2 + \frac{1}{2}(\kappa^2 + 1)}{\kappa\sinh(2\xi) - 2\xi},
+    \label{eq:thm6b_phi}
+  \end{equation}
+  both satisfying $\Phi(\xi) > 1$ and strictly negative derivatives for all $\xi > 0$ and $\kappa \in [1, 7)$:
+  \begin{equation}
+    \Phi'_{\mathrm{fric}}(\xi) = -\frac{2\xi\cosh\xi}{\sinh^3\xi} < 0,
+    \qquad
+    \Phi'_{\mathrm{bond}}(\xi) = -\frac{\big(\kappa\cosh(2\xi) + 1\big)\big(\kappa^2 - 1 + 4\xi^2\big)}{\big(\kappa\sinh(2\xi) - 2\xi\big)^2} < 0.
+    \label{eq:thm6b_dphi}
+  \end{equation}
+  In the incompressible elastomer limit $\nu = \tfrac{1}{2}$ ($\kappa = 1$) at fixed $H > 0$, $\Phi_{\mathrm{bond}}(\xi) = (\cosh^2\xi + \xi^2)/(\sinh\xi\cosh\xi - \xi)$ remains smooth for all $\xi > 0$ and~\eqref{eq:thm6b_dphi} reduces directly to $\Phi'_{\mathrm{bond}}(\xi) = -2\xi^2\cosh^2\xi/(\sinh\xi\cosh\xi - \xi)^2 < 0$.
+\end{enumerate}
+\end{theorem}
+
+The complete proof of Theorem~\ref{thm:aniso_layer}---covering the orthogonal-direction Barnett--Lothe inverse Fourier transform, the Markovian-convexity criterion $f'' + f \ge 0$, the divergence-preserving Piola pullback for incompressible ($\nu = \tfrac{1}{2}$) bonded layers, and the closed-form negative derivatives $\Phi'_{\mathrm{fric}}(\xi) < 0$ and $\Phi'_{\mathrm{bond}}(\xi) < 0$---is presented in Appendix~\ref{app:rough_aniso}.
+
+\section{Numerical Verification and Experimental Comparisons}
+\label{sec:numerics}
+
+To test Theorems~\ref{thm:virial}--\ref{thm:aniso_layer} and Corollaries~\ref{cor:cone}--\ref{cor:moments} beyond analytically solvable geometries and compare them against published benchmark and experimental datasets, we carried out deterministic double-precision boundary-element and spectral computations. All elastic operators use the plane-strain modulus $E^* = E/(1-\nu^2)$, and all 2D free-space convolutions use zero-padded $2N \times 2N$ fast Fourier transforms with the exact square-cell diagonal element $G_{00} = \frac{4\operatorname{arsinh}(1)}{\pi E^*}\Delta x$ to eliminate periodic $1/r$ aliasing. Full discretizations, quadrature orders, solver tolerances, residual ranges, and five-grid convergence tables are collected in Appendix~\ref{app:numerics}.
+
+\subsection{Cohesive Tabor Transition, Finite-Thickness Layers, Periodic Cells, and Crystals}
+\label{sec:suite_a}
+
+\noindent\textbf{Tabor transition and 3D cohesive virial balance (Theorems~\ref{thm:virial}(a) and~\ref{thm:tabor}(b)).}
+We solved the nonlinear axisymmetric cohesive contact equations for a rigid sphere ($R = 1$, $E^* = 1$, $z_0 = 0.04$) across three cohesive potentials with work of adhesion $w$ and peak tensile stress $\sigma_0$:
+(i)~Morse, $\phi(g) = w(e^{-2g/z_0} - 2 e^{-g/z_0})$ ($\sigma_0 = \frac{w}{2 z_0}$);
+(ii)~shifted Lennard-Jones 9--3 (LJ~9--3, named for its integrated half-space traction exponents $-\phi'(g) \propto (g+z_0)^{-9} - (g+z_0)^{-3}$), $\phi(g) = \frac{w}{3}[(z_0/(g+z_0))^8 - 4(z_0/(g+z_0))^2]$ on $(-z_0, \infty)$ ($\sigma_0 = \frac{16 w}{9\sqrt{3}\,z_0}$); and
+(iii)~soft-exponential, $\phi(g) = w[\frac{1}{3}e^{-3g/z_0} - \frac{4}{3}e^{-3g/(4 z_0)}]$ ($\sigma_0 = (4^{-1/3} - 4^{-4/3})\frac{w}{z_0}$).
+Across the Tabor parameter $\mu_T = (R w^2 / (E^{*2} z_{0,\mathrm{eff}}^3))^{1/3}$ ($z_{0,\mathrm{eff}} \equiv w/\sigma_0$ \cite{Tabor1977}), Newton--Raphson continuation converged smoothly across $\mu_T \in [0.05, 1.80]$ for Morse, $[0.05, 1.20]$ for soft-exponential, and $[0.05, 2.50]$ for LJ~9--3 (21 of 27 grid points, with higher-$\mu_T$ points encountering jump-into-contact/snap-off instability). Figure~\ref{fig:suite_a}(a) shows that all three potentials trace a tight monotone transition between the rigid DMT ceiling $F_{\mathrm{pull}}/(2\pi w R) = 1$ ($0.9945$ for Morse at $\mu_T = 0.05$) and the compliant JKR limit $0.75$ ($0.7831$ for LJ~9--3 at $\mu_T = 2.50$, with LJ~9--3 sitting $1.5\text{--}2\%$ above Morse and soft-exponential for $\mu_T \in [0.8, 1.8]$). Every converged equilibrium stays inside $[0.75, 1.00]$ and satisfies Theorem~\ref{thm:virial}(a) to relative residual $\le 6.70 \times 10^{-5}$ (Morse), $\le 3.45 \times 10^{-5}$ (soft-exponential), and $\le 4.05 \times 10^{-4}$ (singular-wall LJ~9--3). On a fully three-dimensional corrugated ellipsoid $h(x, y) = \frac{x^2}{7} + \frac{y^2}{4} + 0.08[1 - \cos(1.3x + 0.7y)\cos(0.9y - 0.4x)]$ ($L = 16$, $d = -0.10$), the relative virial residual decays linearly with grid spacing $\Delta x$: $2.29 \times 10^{-4}$ ($128^2$), $1.16 \times 10^{-4}$ ($256^2$), and $5.82 \times 10^{-5}$ ($512^2$).
+
+\medskip
+\noindent\textbf{Finite-thickness layers (Theorem~\ref{thm:aniso_layer}(b)).}
+We computed axisymmetric Morse cohesive equilibria ($R = 1$, $E^* = 1$, $w = 0.02$, $z_0 = 0.12$, $d = -0.02$) on rigidly backed layers across $H/R \in \{0.25, 0.5, 1.0, 2.0, 5.0\}$ for frictionless ($\Phi_{\mathrm{fric}}$), bonded compressible ($\nu = 0.3$), and bonded incompressible ($\nu = 0.5$) backings. As shown in Figure~\ref{fig:suite_a}(b), the signed inequality $U_{\mathrm{el}}^{(H)} - \int p(\mathbf{x}\cdot\nabla h)\,d^2\mathbf{x} < 2 U_{\mathrm{adh}}$ holds across all fifteen thickness-and-backing combinations, with the exact layer virial identity~\eqref{eq:thm6b_vir} satisfied to $10^{-14}$ at $H/R \le 0.5$ and $\le 3.91 \times 10^{-4}$ at $H/R = 5.0$ (set by the finite radial domain $R_{\max} = 12$; details in Appendix~\ref{app:numerics}).
+
+\medskip
+\noindent\textbf{Signorini contact, periodic coexistence, cohesive flat punches, and 21-constant crystals.}
+Four targeted checks test the remaining virial and anisotropic laws (details in Appendix~\ref{app:numerics}):
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \emph{Signorini unilateral contact (Theorem~\ref{thm:virial}(b)):} For $h(r) = \frac{1}{2}r^\alpha$ ($\alpha \in \{1, 2, 3\}$), projected axisymmetric BEM confirms $U_{\mathrm{el}}/(Fd) = \frac{\alpha}{2\alpha+1}$ to within $1.6 \times 10^{-5}$ ($0.333329$ vs.\ $\frac{1}{3}$, $0.400006$ vs.\ $\frac{2}{5}$, and $0.428565$ vs.\ $\frac{3}{7}$).
+  \item \emph{Periodic cell and coexistence kink (Theorem~\ref{thm:virial}(d)):} For the corrugated Morse profile $\tilde{h}(\xi_1) = \cos(2\pi\xi_1)$ on $\mathbb{T}_L^2$ at zero net load, smooth branches at $L \in \{0.8, 1.0, 1.5, 2.0\}$ obey $U_{\mathrm{el},L} - 2 U_{\mathrm{adh},L} = L\,d\Pi^*(L)/dL$ to $\le 4.65 \times 10^{-8}$. Exactly as predicted by concavity of $\Pi^*(L)/L^2$ in $1/L$, a first-order transition occurs at $L^* = 1.226058$ ($\Pi^* = -0.56856031$), where $U_{\mathrm{el},L} - 2 U_{\mathrm{adh},L}$ jumps by $0.6951$ (from $-2.0414$ to $-1.3463$) inside the one-sided bracket $[L D^+\Pi^*(L^*), L D^-\Pi^*(L^*)]$.
+  \item \emph{Cohesive flat-punch envelope (Theorem~\ref{thm:tabor}(a)):} Across $a/a_c \in \{0.1, 0.5, 1, 2, 5, 10\}$, axisymmetric Morse flat punches obey $F_{\mathrm{peak}} \le \sigma_0 A$ (reaching $0.9901\,\sigma_0 A$ at $a/a_c = 0.1$) and $F_{\mathrm{bound}} \le \sqrt{2 w K A}$ across all thermodynamically bound ($\Pi \le 0$) states (reaching $0.9883\sqrt{2 w K A}$ at $a/a_c = 10$), while tensile unloading enters the metastable regime ($\Pi/(wA)$ rising from $+0.043$ to $+0.851$, where $F_{\mathrm{peak}}/F_{\mathrm{Kendall}} = 0.9347$).
+  \item \emph{21-constant anisotropic crystals (Theorem~\ref{thm:aniso_layer}(a)):} Computing the Barnett--Lothe impedance tensor $\mathbf{L}(\hat{\mathbf{q}})$ confirms exact isotropic recovery for $(C_{11}, C_{12}, C_{44}) = (100, 50, 25)\text{ GPa}$, shows that cubic $\mathrm{Al}(001)$ ($A_Z = 1.22$) is Markovian-convex everywhere ($\min(f + f'')/\bar{f} = +0.8959 > 0$) whereas cubic $\mathrm{Cu}(001)$ ($A_Z = 3.19$) violates convexity ($\min(f + f'')/\bar{f} = -0.6383 < 0$), and verifies the 2D anisotropic cohesive virial law~\eqref{eq:thm1a} to $1.06\text{--}1.43 \times 10^{-4}$ across all three half-spaces.
+\end{enumerate}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_virial_tabor_layer.pdf}
+  \caption{(a) Normalized pull-off force $F_{\mathrm{pull}}/(2\pi w R)$ across the Tabor transition for Morse, shifted Lennard-Jones 9--3, and soft-exponential cohesive potentials, tracing a tight monotone transition between the rigid DMT ceiling ($1.00$, Theorem~\ref{thm:tabor}(b)) and the compliant JKR limit ($0.75$, Theorem~\ref{thm:jkr_ellipsoid}(a)) with peak virial residuals $\le 4.1 \times 10^{-4}$. (b) Signed finite-thickness layer virial deficit (Theorem~\ref{thm:aniso_layer}(b)) across frictionless, bonded compressible ($\nu = 0.3$), and bonded incompressible ($\nu = 0.5$) layers for $H/R \in [0.25, 5.0]$ (layer virial residual $9.3 \times 10^{-15}\text{--}3.91 \times 10^{-4}$).}
+  \label{fig:suite_a}
+\end{figure}
+
+\subsection{Annular Detachment and Three-Dimensional Contact Splitting}
+\label{sec:suite_b}
+
+\noindent\textbf{Pinned hollow annuli (Theorem~\ref{thm:pythagoras}(b)--(c)).}
+We solved the axisymmetric flat-punch integral equation on concentric pinned annuli $\Omega_{b,a}$ across 14 positive hole ratios $b/a \in [10^{-4}, 0.99]$ (plus the analytic disk baseline $b/a = 0$) using a Chebyshev--log spectral expansion that resolves the square-root edge singularities at $r = b^+$ and $r = a^-$ directly (Figure~\ref{fig:suite_b}(a) and Table~\ref{tab:topology}, top). The Hadamard--Kendall virial identity~\eqref{eq:thm2b_id} holds to $5.26 \times 10^{-13}\text{--}2.64 \times 10^{-9}$ on $b/a \in [0.10, 0.99]$ (and $1.8 \times 10^{-6}$ at $b/a = 10^{-4}$, where the solver yields $0.999999$). Because the inner rim is elastically shielded ($G_{\mathrm{in}}/G_{\mathrm{out}}$ rising from $0.041$ at $b/a = 0.1$ to $0.941$ at $b/a = 0.99$, strictly below $1$ throughout), outer-rim detachment strictly exceeds $F_{\mathrm{EB}} = \sqrt{4 w K A}$ for every resolved $b/a > 0$. The ratio climbs from $1.005\times$ ($b/a = 0.1$) and $1.120\times$ ($0.5$) to $1.699\times$ ($0.95$) and $1.978\times$ ($0.99$), closely tracking the thin-ring asymptote $\sqrt{\frac{1}{2}\ln(32 a/t)}$ ($2.009$ at $b/a = 0.99$), while remaining strictly inside the universal ceiling $\sqrt{A_+/A} = (1 - \rho^2)^{-1/2}$ ($F_{\mathrm{pin}}/\sqrt{4 w K A_+}$ decreases monotonically from $1.000$ to $0.279$).
+
+\medskip
+\noindent\textbf{Elastic cross-talk and pinned vs.\ energy-balance crossover in fibrillar arrays (Theorems~\ref{thm:pythagoras}(d) and~\ref{thm:rough}(c)).}
+We evaluated both the stiffness $K(\Omega)$ across 28 square arrays of $N \in \{1, 4, 9, 16, 25, 36, 64\}$ congruent circular fibrils at fixed total area $A$ and fill fractions $\phi_f \in \{0.10, 0.25, 0.50, 0.70\}$ (confirming the P\'olya--Szeg\H{o} and subadditivity sandwich~\eqref{eq:thm4c_sandwich} across all arrays within $0.05\%$ pixelation tolerance on single disks) and the oblate-spheroidal spectral BEM solution on twelve configurations ($N \in \{4, 9, 64\}$ across all four $\phi_f$, Hadamard residual $9.1 \times 10^{-10}\text{--}1.08 \times 10^{-3}$, and $2.9 \times 10^{-9}\text{--}5.53 \times 10^{-4}$ at $N = 64$; Figure~\ref{fig:suite_b}(b) and Table~\ref{tab:topology}, bottom). At $N = 64$, independent flat-punch scaling at fixed area predicts $N^{1/4} = 2.828\times$, whereas 3D substrate elastic cross-talk cuts $K(\Omega)/\sum_j K_j$ to $0.310\text{--}0.148$, capping $F_{\mathrm{EB}}/F_{\mathrm{Kendall}}(a_0)$ between $1.575\times$ ($\phi_f = 0.10$) and $1.088\times$ ($\phi_f = 0.70$). Because perimeter energy release is strongly non-uniform ($G_{\min}/G_{\max}$ drops from $0.161$ at $\phi_f = 0.10$ to $0.005$ at $\phi_f = 0.70$), local-fracture pinned onset $F_{\mathrm{pin}} = K\sqrt{w/\max G_{\mathrm{loc}}}$ crosses $F_{\mathrm{EB}}$ as packing increases. At sparse packing ($\phi_f = 0.10$), interior-edge shielding lifts $F_{\mathrm{pin}}/F_{\mathrm{Kendall}}$ to $1.657\times$ ($+5.2\%$ above $F_{\mathrm{EB}}$, and $+6.7\%$ at $N = 4$: $1.319$ vs.\ $1.236$). At dense packing ($\phi_f = 0.50, 0.70$), outer-corner stress concentration drives $F_{\mathrm{pin}}/F_{\mathrm{Kendall}}$ below an unsplit single disk ($0.962\times$ and $0.822\times$; raising spectral order from $7$ to $9$ shifts $F_{\mathrm{pin}}/F_{\mathrm{Kendall}}$ by $\le 0.0014$), while staying strictly below the positive-projection ceiling $F_{A_+}/F_{\mathrm{Kendall}}$ at the array center ($3.839\text{--}1.749$).
+
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\caption{Spectral BEM results for Theorem~\ref{thm:pythagoras}(b)--(d): top, Chebyshev--log BEM for pinned flat annuli $\Omega_{b,a}$ (Hadamard residual $\le 2.64 \times 10^{-9}$ on $b/a \in [0.1, 0.99]$); bottom, oblate-spheroidal spectral BEM ($L_{\max} = 7$, Hadamard residual $2.9 \times 10^{-9}\text{--}5.53 \times 10^{-4}$) for $N = 64$ congruent circular fibrils at fixed total area $A$ (independent flat-punch scaling $N^{1/4} = 2.828$), contrasting the energy-balance scale $F_{\mathrm{EB}} = \sqrt{4wKA}$, true local-fracture pinned onset $F_{\mathrm{pin}}$, edge ratio $G_{\min}/G_{\max}$, and universal positive-projection ceiling $F_{A_+} = \sqrt{4wKA_+(\Omega;\mathbf{0})}$ evaluated at the array center $\mathbf{x}_0 = \mathbf{0}$.}
+\label{tab:topology}
+\begin{tabular}{lcccccc}
+\toprule
+\multicolumn{7}{l}{\emph{Pinned flat annulus $\Omega_{b,a}$ (Theorem~\ref{thm:pythagoras}(b)--(c))}} \\
+$b/a$ & $K/(2E^* a)$ & $G_{\mathrm{in}}/G_{\mathrm{out}}$ & $F_{\mathrm{pin}}/\sqrt{4wKA}$ & $\sqrt{\frac{1}{2}\ln(32a/t)}$ & $F_{\mathrm{pin}}/\sqrt{4wKA_+}$ & \\
+\midrule
+0.00 & 1.0000 & 0.000 & 1.000 & ---   & 1.000 & \\
+0.50 & 0.9810 & 0.238 & 1.120 & 1.442 & 0.970 & \\
+0.70 & 0.9395 & 0.394 & 1.258 & 1.528 & 0.898 & \\
+0.80 & 0.8976 & 0.509 & 1.369 & 1.593 & 0.821 & \\
+0.90 & 0.8210 & 0.674 & 1.545 & 1.698 & 0.674 & \\
+0.95 & 0.7478 & 0.796 & 1.699 & 1.797 & 0.531 & \\
+0.99 & 0.6088 & 0.941 & 1.978 & 2.009 & 0.279 & \\
+\midrule
+\multicolumn{7}{l}{\emph{Contact splitting at $N = 64$ congruent fibrils, fixed total area $A$ (Theorem~\ref{thm:pythagoras}(d))}} \\
+Fill $\phi_f$ & $K/\sum_j K_j$ & $K/K_{\mathrm{disk}}$ & $F_{\mathrm{EB}}/F_{\mathrm{Kendall}}$ & $F_{\mathrm{pin}}/F_{\mathrm{Kendall}}$ & $G_{\min}/G_{\max}$ & $F_{A_+}/F_{\mathrm{Kendall}}$ \\
+\midrule
+0.10 & 0.310 & 2.481 & 1.575 & 1.657 & 0.161 & 3.839 \\
+0.25 & 0.223 & 1.785 & 1.336 & 1.266 & 0.065 & 2.656 \\
+0.50 & 0.170 & 1.360 & 1.166 & 0.962 & 0.020 & 2.005 \\
+0.70 & 0.148 & 1.184 & 1.088 & 0.822 & 0.005 & 1.749 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_topology_splitting.pdf}
+  \caption{(a) Chebyshev--log spectral BEM results for pinned flat annuli (Theorem~\ref{thm:pythagoras}(b)--(c), Hadamard residual $\le 2.64 \times 10^{-9}$ on $b/a \in [0.1, 0.99]$): $F_{\mathrm{pin}}/(4wKA)^{1/2}$ exceeds $1$ for every resolved $b/a > 0$ and reaches $1.978$ at $b/a = 0.99$ (tracking $\sqrt{\frac{1}{2}\ln(32a/t)} = 2.009$), remaining trapped strictly inside the two-sided corridor $1 < F_{\mathrm{pin}}/(4wKA)^{1/2} \le (1-\rho^2)^{-1/2}$. (b) 3D elastic cross-talk in $N = 1\text{--}64$ circular fibril arrays (Theorem~\ref{thm:pythagoras}(d)), contrasting the energy-balance scale $F_{\mathrm{EB}}$ (solid) with local-fracture pinned detachment onset $F_{\mathrm{pin}}$ (dashed/hollow, spectral BEM).}
+  \label{fig:suite_b}
+\end{figure}
+
+\subsection{Elliptical Pull-Off and Free-Boundary 2D BEM Detachment}
+\label{sec:suite_c}
+
+Table~\ref{tab:ellipsoid} and Figure~\ref{fig:elliptical_overview} compare our closed-form complete-elliptic-integral ceiling $\max_{g\in(0,1]}\mathcal{B}_2(g; R_1/R_2)$ normalized by $\frac{3}{2}\pi w R_e$ (Theorem~\ref{thm:jkr_ellipsoid}(b)) across eleven curvature ratios $R_1/R_2 \in [1, 100]$ against three dilation-subcritical elliptical models:
+(i)~the semi-axis stress-intensity model of Johnson and Greenwood \cite{JohnsonGreenwood2005} ($D_{\mathrm{dil}} > 0$ by Theorem~\ref{thm:jkr_ellipsoid}(b) Step~1);
+(ii)~the elliptical energy-balance model of Giudici, Vella, and Griffiths \cite{Giudici2025} (which minimizes total energy at fixed load---equivalently at fixed displacement $d$---over scale at the aspect ratio fixed by $K_I(0) = K_I(\pi/2)$, giving $D_{\mathrm{dil}} = 0$);\footnote{When reproducing \cite{Giudici2025}, note that Eqs.~(10)--(11) of the preprint version carry an extra $\sqrt{g}$ factor relative to their Eq.~(5); evaluating directly from their Eq.~(5) matches their Eq.~(17) and the GVG~(2025) column of Table~\ref{tab:ellipsoid} to machine precision.} and
+(iii)~unconstrained 2D elliptical total-energy minimization ($\partial_a\Pi_{\mathrm{JKR}} = \partial_b\Pi_{\mathrm{JKR}} = 0$, $D_{\mathrm{dil}} = 0$).
+Across all eleven ratios, $\max_g\mathcal{B}_2(g; R_1/R_2)$ bounds all three elliptical models, strictly below unity for every $R_1 > R_2$ (exact $1.0000$ at $R_1/R_2 = 1$; $\le 0.9977$ at $R_1/R_2 = 2$, $\le 0.9776$ at $10$, and $\le 0.9359$ at $100$). Figure~\ref{fig:suite_c}(a) shows the corresponding adhesive rounding of the patch aspect ratio $g = b/a$ relative to non-adhesive Hertz scaling $(R_2/R_1)^{2/3}$.
+
+To test non-elliptical free-boundary detachment, we performed a five-grid 2D FFT-BEM mesh-convergence study ($N \in \{128, 192, 256, 384, 512\}$) using the exact square-element Pohrt--Popov discrete local-fracture criterion \cite{LiPopov2020,PohrtPopov2015},
+\begin{equation}
+  p_c = \sqrt{\frac{E^* w}{c_{\mathrm{sq}}\,\Delta x}},
+  \qquad
+  c_{\mathrm{sq}} = \frac{2}{3\pi}\big(1 - \sqrt{2} + 3\operatorname{arsinh}(1)\big) \approx 0.473201,
+  \qquad
+  c_{\mathrm{sq}}^{-1} \approx 2.11327,
+  \label{eq:pohrt_popov}
+\end{equation}
+derived from the elastic self-energy of a uniformly loaded square element of side $\Delta x$ (full five-grid results in Table~\ref{tab:bem_conv}, Appendix~\ref{app:numerics}, and Figure~\ref{fig:suite_c}(b)). On the sphere ($R_1/R_2 = 1$), raw pull-off converges monotonically from above toward exact JKR unity ($1.0870 \to 1.0277$; Richardson extrapolation from $N = 384, 512$ gives $1.0017$, within $0.17\%$ of unity), while the discrete patch functional $\mathcal{B}_2(\Omega^*)$ converges monotonically to unity ($1.0107 \to 1.0019$). At $R_1/R_2 = 10$, raw pull-off converges downward from $1.0582$ to $0.9928$ against $\mathcal{B}_2(\Omega^*) = 0.9875 \to 0.9725$, with the discrete peeling overshoot $F_{\mathrm{BEM}}^{\mathrm{raw}} - \mathcal{B}_2(\Omega^*)$ shrinking monotonically from $+0.0707$ to $+0.0203$. Normalizing by the same-grid sphere value cancels the leading finite-grid peeling bias: sphere-normalized pull-off $F_{\mathrm{BEM}}^{\mathrm{norm}} \equiv F_{\mathrm{BEM}}(R_1/R_2, N)/F_{\mathrm{BEM}}(1, N)$ satisfies $F_{\mathrm{BEM}}^{\mathrm{norm}} \le \mathcal{B}_2(\Omega^*)$ across every grid and aspect ratio tested ($N = 128\text{--}512$ at $R_1/R_2 = 1, 10$, plus full sweeps $R_1/R_2 \in \{1, 2, 4, 10\}$ at $N = 256, 384$). At $N = 512$ and $R_1/R_2 = 10$, $F_{\mathrm{BEM}}^{\mathrm{norm}} = 0.9660 \le \mathcal{B}_2(\Omega^*) = 0.9725$, sitting $0.15\%$ above unconstrained 2D elliptical minimization ($0.9645$) from mild non-elliptical patch squaring ($A/(\pi a_{\mathrm{out}} b_{\mathrm{out}}) = 1.0358$).
+
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\caption{Normalized ellipsoidal JKR pull-off $F_{\mathrm{pull}}/(\frac{3}{2}\pi w R_e)$ across curvature ratios $R_1/R_2$. Johnson--Greenwood (JG) \cite{JohnsonGreenwood2005}, Giudici--Vella--Griffiths (GVG) \cite{Giudici2025}, and unconstrained 2D elliptical minimization (Ellip.\ 2D Min) obey Theorem~\ref{thm:jkr_ellipsoid}(b) directly ($\max_g\mathcal{B}_2$ column). For free-boundary 2D BEM ($c_{\mathrm{sq}} = 0.473201$), the $N = 384$ sweep reports sphere-normalized $F_{\mathrm{BEM}}^{\mathrm{norm}}$, raw $F_{\mathrm{BEM}}^{\mathrm{raw}}$, and the patch-wise bound $\mathcal{B}_2(\Omega^*)$ of Theorem~\ref{thm:jkr_ellipsoid}(a) in parentheses; five-grid convergence ($N = 128\text{--}512$) appears in Table~\ref{tab:bem_conv} (Appendix~\ref{app:numerics}) and footnote~$^\dagger$.}
+\label{tab:ellipsoid}
+\begin{tabular}{ccccccc}
+\toprule
+$R_1/R_2$ & JG (2005) & GVG (2025) & Ellip.\ 2D Min & 2D BEM norm / raw ($\mathcal{B}_2(\Omega^*)$) & Thm.~\ref{thm:jkr_ellipsoid}(b) $\mathcal{B}_2$ & Opt.\ $g$ \\
+\midrule
+1   & 1.0000 & 1.0000 & 1.0000 & 1.0000 / 1.0364 (1.0028)$^\dagger$ & $\le 1.0000$ & 1.000 \\
+2   & 0.9853 & 0.9963 & 0.9963 & 0.9963 / 1.0326 (0.9997) & $\le 0.9977$ & 0.678 \\
+4   & 0.9439 & 0.9851 & 0.9859 & 0.9806 / 1.0163 (0.9911) & $\le 0.9910$ & 0.461 \\
+10  & 0.8609 & 0.9591 & 0.9645 & 0.9670 / 1.0022 (0.9717)$^\dagger$ & $\le 0.9776$ & 0.277 \\
+25  & 0.7620 & 0.9208 & 0.9387 & ---             & $\le 0.9613$ & 0.168 \\
+100 & 0.6107 & 0.8415 & 0.8987 & ---             & $\le 0.9359$ & 0.079 \\
+\bottomrule
+\multicolumn{7}{p{0.96\textwidth}}{\scriptsize $^\dagger$At $N = 512$: sphere raw $1.0277$ ($\mathcal{B}_2(\Omega^*) = 1.0019$, area-equivalent radius $a_{\mathrm{area}} = \sqrt{A/\pi} = 0.5206$, outer pixel radius $a_{\mathrm{out}} = 0.5234$, semi-minor pixel count $b_{\mathrm{px}} = 67$); $R_1/R_2 = 10$ norm $0.9660$ / raw $0.9928$ ($\mathcal{B}_2(\Omega^*) = 0.9725$, $b_{\mathrm{px}} = 35$, non-elliptical squaring ratio $A/(\pi a_{\mathrm{out}} b_{\mathrm{out}}) = 1.0358$, where $a_{\mathrm{out}}, b_{\mathrm{out}}$ are outer semi-axes). At $R_1/R_2 = 4$ ($N = 384$), discrete $\mathcal{B}_2(\Omega^*) = 0.9911$ sits $0.0001$ above the continuum elliptical ceiling $\le 0.9910$ due to the $+0.0028$ finite-grid discretization bias of the discrete $\mathcal{B}_2$ operator (cf.\ $1.0028$ on the sphere at $N = 384$).}
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_elliptical_aspect_conv.pdf}
+  \caption{(a) Contact patch aspect ratio $g = b/a$ at pull-off across $R_1/R_2 \in [1, 100]$, illustrating adhesive rounding relative to the non-adhesive Hertz scaling $(R_2/R_1)^{2/3}$. (b) Five-grid free-boundary 2D BEM mesh convergence ($N = 128\text{--}512$, exact Pohrt--Popov constant $c_{\mathrm{sq}} = 0.473201$) for $R_1/R_2 = 1$ and $10$, showing raw pull-off converging monotonically toward the patch-wise bound $\mathcal{B}_2(\Omega^*)$ while sphere-normalized $F_{\mathrm{BEM}}^{\mathrm{norm}}$ stays strictly below $\mathcal{B}_2(\Omega^*)$ on every grid.}
+  \label{fig:suite_c}
+\end{figure}
+
+\subsection{Self-Affine Roughness Floor and Published Benchmarks}
+\label{sec:suite_d}
+
+We tested Theorem~\ref{thm:rough} across 24 self-affine rough contact realizations on a unit square $L = 1$ for Hurst exponents $H \in \{0.3, 0.5, 0.8\}$ and short-wavelength cutoffs $q_{\max} \in \{12, 24, 48, 96\}$ (Appendix~\ref{app:numerics} details the spectral filtering, $N = 512$ zero-padding, Ewald--Madelung self-cell gradient correction $C_{\mathrm{self}} = -2\zeta(\frac{1}{2})\beta(\frac{1}{2}) = 1.95013246$, and $N = 1024$ BEM calibration). To test the fixed-patch theorem directly without moving-patch drift, we define a fixed disconnected 25\% multi-asperity partial patch once from the base $q_{\max} = 12$ lower-quartile excursion set, and evaluate both this fixed partial patch and a fixed conformal circular disk across all cutoffs (Figure~\ref{fig:suite_d}(a)). Every realization satisfies $U_{\mathrm{rough}}(\Omega) \ge U_{\mathrm{Gag}}(\Omega; h)$ and the P\'olya--Szeg\H{o} stiffness floor (within $0.004\%$ square-pixel tolerance on full disks). The topography-only Gagliardo integral captures $48.9\text{--}67.1\%$ of $U_{\mathrm{rough}}$ on the fixed 25\% multi-asperity partial patches and $74.9\text{--}87.6\%$ on full disks. Raising $q_{\max}$ eightfold from $12$ to $96$ on the fixed 25\% patches amplifies $U_{\mathrm{Gag}}/A$ by $13.05\times$ for $H = 0.3$ ($U_{\mathrm{rough}}/A$: $9.74\times$) and $7.13\times$ for $H = 0.5$ ($5.51\times$), whereas for $H = 0.8$ growth slows sharply toward saturation ($3.62\times$; $1.82\times$ on full disks), directly illustrating the fixed-patch $H = \tfrac{1}{2}$ divergence boundary of Theorem~\ref{thm:rough}(b).
+
+Table~\ref{tab:experiments} summarizes our quantitative comparisons against published computational and experimental benchmarks, distinguishing direct analytical bounds under the theorems' hypotheses from finite-grid, finite-slope, viscoelastic, or scaling estimates.
+
+In the Contact Mechanics Challenge \cite{Muser2017}, the periodic self-affine surface has $E^* = 25\text{ MPa}$, $w = 50\text{ mJ/m}^2$, $H = 0.8$, $h'_{\mathrm{rms}} = 1.0$, domain $L = 100\,\mu\text{m}$, a flat rolloff plateau on $[2\pi/L, 2\pi/\lambda_r]$ ($\lambda_r = 20\,\mu\text{m}$), and a power-law tail $q^{-2-2H}$ down to $\lambda_s = 0.1\,\mu\text{m}$. Continuum radial spectral integration yields $h_{\mathrm{rms}} = 0.777\,\mu\text{m}$ (within $1.9\%$ of the single-realization value $0.762\,\mu\text{m}$, and within $0.8\%$ of a discrete lattice sum giving $0.783\,\mu\text{m}$ and $41.45\,w$) and full-contact elastic energy density $U_{\mathrm{el}}^{\mathrm{full}}/A = \frac{E^*}{4}m_1 = 2.066\text{ J/m}^2 = 41.32\,w$ (without the rolloff plateau, $h_{\mathrm{rms}} = 0.588\,\mu\text{m}$ and $34.70\,w$). By Corollary~\ref{cor:moments} and Theorem~\ref{thm:rough}(a), conformal contact is energetically impossible by more than an order of magnitude.
+
+In the PDMS--nanodiamond adhesion experiments of Dalvi et al.\ \cite{Dalvi2019}, sixteen elastomer--substrate pairs combine four nanodiamond substrates (PUNCD, UNCD, NCD, MCD) with four cross-linked PDMS moduli ($E \in \{0.69, 1.03, 1.91, 10.03\}\text{ MPa}$, incompressible $\nu = 0.5 \implies E^* = \frac{4}{3}E$, intrinsic work of adhesion $W_0 = 37.0 \pm 3.7\text{ mJ/m}^2$). Using the Jacobs--Junge--Pastewka curvature convention $h''_{\mathrm{rms,JJP}} = \frac{1}{2}\kappa_\Delta$ \cite{JacobsJungePastewka2017}, Corollary~\ref{cor:moments} yields a two-sided full-contact energy sandwich. The H\"older lower bound $\frac{E^*}{8}(h'_{\mathrm{rms}})^3/h''_{\mathrm{rms,JJP}}$ spans $0.006\text{--}0.088\text{ mJ/m}^2$ on PUNCD, $0.106\text{--}1.544\text{ mJ/m}^2$ on UNCD, $0.055\text{--}0.797\text{ mJ/m}^2$ on NCD, and $0.050\text{--}0.724\text{ mJ/m}^2$ on MCD. Because large sub-nanometer curvature keeps this three-moment lower bound below $W_0$ on all sixteen pairs, those three moments alone do not force nonconformal contact; proving nonconformality from topography requires the full spectral integral $m_1$, as in \cite{Muser2017}. By contrast, the Cauchy--Schwarz upper scale $\frac{E^*}{4} h_{\mathrm{rms}} h'_{\mathrm{rms}}$ rises from $0.41\text{--}6.00\text{ mJ/m}^2$ on PUNCD (well below $W_0$, where observed approach work reaches $41.4\text{--}59.6\text{ mJ/m}^2$) and $7.86\text{--}114.2\text{ mJ/m}^2$ on UNCD ($W_{\mathrm{app}} = 23.2\text{--}42.2\text{ mJ/m}^2$) up to $32.2\text{--}467.9\text{ mJ/m}^2$ on NCD ($8.4\text{--}21.7\text{ mJ/m}^2$) and $31.2\text{--}452.9\text{ mJ/m}^2$ on MCD ($4.1\text{--}25.0\text{ mJ/m}^2$), tracking the experimental drop in adhesion cleanly (Figure~\ref{fig:suite_d}(b)). Because large slopes ($h'_{\mathrm{rms}} \in [0.39, 1.46]$), true surface-area enlargement ($A_{\mathrm{true}}/A_{\mathrm{app}} \in [1.07, 1.69]$, giving at most $1.07 W_0 \approx 39.6\text{ mJ/m}^2$ on PUNCD), and PDMS viscoelastic dissipation all contribute to $W_{\mathrm{app}}$, this comparison serves as a physical estimate rather than a strict linear-elastic bound. Finally, biological fibrillar arrays \cite{Arzt2003,HeLiPopov2022,Spolenak2005} relate to Theorem~\ref{thm:pythagoras}(d) at the scaling level because real spatulae act as compliant angled tapes rather than rigid flat punches on an undivided half-space.
+
+\begin{table}[htp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\caption{Summary of published computational and experimental benchmarks and their covering theorems. Classical analytical limits \cite{Derjaguin1934,DMT1975,JKR1971,Kendall1971,MaugisBarquins1983} are saturated algebraically in Section~\ref{sec:theory}. For Dalvi et al.\ \cite{Dalvi2019}, $E^* = \frac{4}{3}E$ ($\nu = 0.5$) and $W_0 = 37.0\text{ mJ/m}^2$; both Corollary~\ref{cor:moments} bounds (H\"older lower / Cauchy--Schwarz upper, in $\text{mJ/m}^2$) are shown.}
+\label{tab:experiments}
+\begin{tabular}{@{}llcll@{}}
+\toprule
+System / Benchmark & Ref. & Thm. & Comparison & Quantitative Outcome \\
+\midrule
+Elliptical JKR models ($R_1/R_2 \le 100$) & \cite{Giudici2025,JohnsonGreenwood2005} & 3(b) & Exact bound & $\max_g\mathcal{B}_2$ bounds JG, GVG, \& 2D Min across all ratios \\
+Non-elliptical 2D BEM ($N = 128\text{--}512$) & \cite{LiPopov2020,PohrtPopov2015} & 3(a) & Estimate & Sphere raw $1.087 \to 1.028$; $F_{\mathrm{BEM}}^{\mathrm{norm}} \le \mathcal{B}_2(\Omega^*)$ on all grids \\
+Contact Mech.\ Challenge & \cite{Muser2017} & Cor.~2 & Exact bound & $U_{\mathrm{el}}^{\mathrm{full}}/A = 2.066\text{ J/m}^2 = 41.32\,w$ ($h_{\mathrm{rms}} = 0.777\,\mu\text{m}$) \\
+PDMS on PUNCD ($0.7\text{--}10\text{ MPa}$) & \cite{Dalvi2019} & Cor.~2 & Estimate & Sandwich $0.006\text{--}0.088$ / $0.41\text{--}6.00$; $W_{\mathrm{app}} = 41.4\text{--}59.6$ \\
+PDMS on UNCD ($0.7\text{--}10\text{ MPa}$) & \cite{Dalvi2019} & Cor.~2 & Estimate & Sandwich $0.106\text{--}1.544$ / $7.86\text{--}114.2$; $W_{\mathrm{app}} = 23.2\text{--}42.2$ \\
+PDMS on NCD/MCD ($0.7\text{--}10\text{ MPa}$) & \cite{Dalvi2019} & Cor.~2 & Estimate & Sandwich $0.050\text{--}0.797$ / $31.2\text{--}467.9$; $W_{\mathrm{app}} = 4.1\text{--}25.0$ \\
+Fibrillar arrays ($N = 64$, rigid) & \cite{Arzt2003,HeLiPopov2022} & 2(d) & Scaling & $F_{\mathrm{EB}}/F_K = 1.09\text{--}1.58$; pinned $F_{\mathrm{pin}}/F_K = 0.82\text{--}1.66$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig6_rough_gagliardo_dalvi.pdf}
+  \caption{(a) Deterministic Gagliardo roughness floor $U_{\mathrm{Gag}}/A$ ($N = 512$, Ewald--Madelung self-cell corrected) vs.\ discrete BEM zero-load roughness energy $U_{\mathrm{rough}}/A$ on fixed 25\% disconnected multi-asperity partial patches across $H \in \{0.3, 0.5, 0.8\}$ and $q_{\max} \in [12, 96]$ (24 self-affine realizations). (b) Sixteen PDMS--nanodiamond systems of Dalvi et al.\ \cite{Dalvi2019}, plotting observed apparent work of adhesion $W_{\mathrm{app}}$ against the Corollary~\ref{cor:moments} Cauchy--Schwarz upper scale $\frac{E^*}{4}h_{\mathrm{rms}}h'_{\mathrm{rms}}$ (the H\"older lower bound stays at $0.006\text{--}1.544\text{ mJ/m}^2$ across all sixteen pairs).}
+  \label{fig:suite_d}
+\end{figure}
+
+\FloatBarrier
+\section{Discussion}
+\label{sec:discussion}
+
+The six laws proved here lift exact three-dimensional adhesion theory beyond smooth axisymmetry while keeping each physical assumption explicit. We work throughout in small-strain linear elasticity (isotropic half-spaces, 21-constant crystals, or rigidly backed elastic layers) under frictionless normal tractions and moderate surface slopes ($|\nabla h| \ll 1$). Tangential shear, interfacial friction, finite-strain neo-Hookean stiffening, and viscoelastic dissipation lie outside these exact identities. When RMS slopes approach unity, as on the nanodiamond substrates of \cite{Dalvi2019} ($h'_{\mathrm{rms}} \in [0.39, 1.46]$), true surface-area enlargement $A_{\mathrm{true}}/A_{\mathrm{app}} > 1$ also modifies the interfacial energy and must be tracked alongside linear elastic conformation.
+
+Domain geometry and contact topology mark sharp boundaries of the theory. The free-space virial laws of Theorem~\ref{thm:virial}(a)--(c) hold with zero boundary term on $\mathbb{R}^2$, whereas on periodic simulation cells $\mathbb{T}_L^2$ the exact scaling derivative $L\,d\Pi^*(L)/dL$ enters (with one-sided bounds at coexistence kinks). For rigid flat punches on isotropic half-spaces, fractional Serrin rigidity \cite{FallJarohs2015,SoaveValdinoci2019} shows that uniform $G_{\mathrm{loc}} \equiv w$ holds only on a single circular disk. Non-star-shaped pinned punches such as hollow annuli and sparse fibrillar arrays can therefore surpass $F_{\mathrm{EB}} = \sqrt{4wKA}$, while obeying the universal positive-projection ceiling $\inf_{\mathbf{x}_0}\sqrt{4wKA_+(\Omega;\mathbf{x}_0)}$. In elliptical JKR contact, Theorem~\ref{thm:jkr_ellipsoid}(b) rigorously bounds all dilation-stationary and dilation-subcritical elliptical trial patches \cite{Giudici2025,JohnsonGreenwood2005}, whereas true non-elliptical free boundaries $\Omega^*$ \cite{LiPopov2020} obey the general patch functional $\mathcal{B}_2(\Omega^*; \mathbf{H})$ of Theorem~\ref{thm:jkr_ellipsoid}(a).
+
+Two further boundaries govern rough surfaces and strongly anisotropic crystals. In Theorem~\ref{thm:rough}(b), adhesion destruction at $H \le \tfrac{1}{2}$ is proved as $\lambda_{\min} \to 0^+$ on any fixed finite positive-measure patch with positive Lebesgue-density core satisfying a dyadic increment bound (and in expectation for stationary surfaces on fixed patches). Micro-patches $\Omega_{\lambda_{\min}}$ whose area shrinks adaptively with $\lambda_{\min}$, or contacts confined to smooth flat facets, lie outside that theorem. In Theorem~\ref{thm:aniso_layer}(a), the capacity cross-talk and patch-wise JKR inequalities require nonnegative capacitary charge ($\sigma_\Omega \ge 0$), guaranteed on every domain when $f'' + f \ge 0$ (such as $\mathrm{Al}(001)$) and on single ellipses for every 21-constant crystal \cite{Willis1966}, but not on arbitrary domains in strongly anisotropic crystals like $\mathrm{Cu}(001)$. Finally, while Theorem~\ref{thm:tabor}(b) proves $F_{\mathrm{pull}}^{\mathrm{rigid}} \le 2\pi w R_e$ as $\mu_T \to 0$ and Theorem~\ref{thm:virial}(a) holds at every $\mu_T \in (0, \infty)$, an analytical upper bound across intermediate $\mu_T$ for general potentials remains open.
+
+Our proofs and numerical evidence point sharply toward two concrete conjectures and two broader open questions.
+
+\begin{conjecture}[Global circular-disk optimality of $\mathcal{B}_2$]
+\label{conj:disk_opt}
+For a spherical indenter $\mathbf{H} = R^{-1}\mathbf{I}$ centered at the origin, the centered circular disk $D_a$ uniquely maximizes the scale-invariant patch functional $\mathcal{B}_2(\Omega; R^{-1}\mathbf{I})$ of Theorem~\ref{thm:jkr_ellipsoid}(a) up to uniform dilation about the origin over all bounded $C^2$ planar sets $\Omega \subset \mathbb{R}^2$, yielding $\mathcal{B}_2(\Omega; R^{-1}\mathbf{I}) \le \frac{3}{2}\pi w R$ globally. For non-spherical ellipsoids ($R_1 > R_2$), the global maximizer of $\mathcal{B}_2(\Omega; \mathbf{H})$ over all bounded $C^2$ domains is strictly non-elliptical yet still strictly below $\frac{3}{2}\pi w\sqrt{R_1 R_2}$.
+\end{conjecture}
+\noindent\emph{Motivation.} Theorem~\ref{thm:jkr_ellipsoid}(b) rules out every ellipse with $g < 1$ on a sphere, and exploratory BEM checks across squares, concentric annuli, two-lobed domains, off-center disks, and disjoint disk pairs all remained strictly below $\frac{3}{2}\pi w R$. For $R_1 > R_2$, the optimal ellipse has non-uniform perimeter energy release rate, and our $512^2$ free-boundary BEM confirms mild non-elliptical squaring ($A/(\pi a_{\mathrm{out}} b_{\mathrm{out}}) = 1.0358$) while staying well below $\frac{3}{2}\pi w R_e$.
+
+\begin{conjecture}[Universal Tabor-transition ceiling for monotone cohesive laws]
+\label{conj:tabor_cap}
+For a rigid sphere of radius $R$ interacting with an isotropic elastic half-space via any cohesive potential $\phi \in C^1((g_{\mathrm{wall}}, \infty))$ satisfying $\lim_{g \to +\infty}\phi(g) = 0$, finite work of adhesion $w = -\inf_{g > g_{\mathrm{wall}}} \phi(g) \in (0, \infty)$, and a single maximum $\sigma_0 \in (0, \infty)$ of its tensile traction $\phi'(g)$, the maximum equilibrium pull-off force over approach $d$ (along $\dot{H}^{1/2}$-local-minimizer equilibria) satisfies $F_{\mathrm{pull}}(\mu_T) \le 2\pi w R$ unconditionally for every Tabor parameter $\mu_T \in (0, \infty)$.
+\end{conjecture}
+\noindent\emph{Motivation.} Theorem~\ref{thm:tabor}(b) proves exact attainment of $2\pi w R$ in the rigid limit $\mu_T \to 0$, and Theorem~\ref{thm:jkr_ellipsoid}(a) gives $\frac{3}{2}\pi w R$ in the compliant limit $\mu_T \to \infty$. Across all 21 converged runs in Section~\ref{sec:suite_a} spanning Morse, singular-wall Lennard-Jones 9--3, and soft-exponential potentials, $F_{\mathrm{pull}}(\mu_T)/(2\pi w R)$ decreases monotonically from $1$ toward $0.75$ without ever exceeding $1$.
+
+\begin{openquestion}[Adaptive vanishing-area patches at $H \le \tfrac{1}{2}$ and sharp $H > \tfrac{1}{2}$ floors]
+\label{oq:adaptive}
+For stationary self-affine rough surfaces with $H \le \tfrac{1}{2}$, can thermodynamic adhesion ($\Pi \le 0$) survive on adaptive vanishing-area micro-patches $\Omega_{\lambda_{\min}}$ that shrink with the short-wavelength cutoff $\lambda_{\min} \to 0^+$? For $H \in (\tfrac{1}{2}, 1)$, where $U_{\mathrm{Gag}}(\Omega; h)$ converges, what is the sharpest deterministic upper bound on macroscopic pull-off stress combining $U_{\mathrm{Gag}}(\Omega; h)$ with perimeter fracture energy along $\partial\Omega$?
+\end{openquestion}
+\noindent\emph{Motivation.} Theorem~\ref{thm:rough}(b) rules out fixed positive-measure patches as $\lambda_{\min} \to 0^+$, leaving open whether extreme-value smooth summits could sustain vanishing-measure contact islands. For $H > \tfrac{1}{2}$, where real engineering surfaces typically lie, coupling the interior Gagliardo floor with perimeter Griffith energy would yield a sharp non-Gaussian stickiness criterion.
+
+\begin{openquestion}[Non-convex anisotropic crystals and finite-strain or tangential coupling]
+\label{oq:aniso_nonlin}
+On strongly anisotropic 21-constant crystals where $f'' + f$ changes sign (such as $\mathrm{Cu}(001)$), can multi-island or non-convex flat punches produce negative local capacitary charge ($\sigma_\Omega < 0$) and violate strict capacity subadditivity or the patch-wise JKR bound~\eqref{eq:thm3a_bound}? How does the cohesive virial balance~\eqref{eq:thm1a} modify under tangential frictional coupling or neo-Hookean finite-strain elasticity?
+\end{openquestion}
+\noindent\emph{Motivation.} Theorem~\ref{thm:aniso_layer}(a) establishes Markovian convexity ($f'' + f \ge 0$) as a sufficient condition for $\sigma_\Omega \ge 0$ on arbitrary domains, while single ellipses remain positive on every crystal by Galin--Willis theory \cite{Willis1966}. Understanding whether sign changes in $f'' + f$ induce genuine tensile capacitary zones on multi-island punches, and extending the virial identity to tangential and finite-strain elastomers, would connect linear theory directly to soft-matter experiments such as \cite{Dalvi2019}.
+
+\appendix
+
+\section{Proofs of Unilateral, Sharp-Crack, and Periodic Virial Laws}
+\label{app:virial}
+
+Here we record the full proofs of Parts~(b), (c), and~(d) of Theorem~\ref{thm:virial}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:virial}(b)--(d)]
+\emph{Part (b).}
+\textbf{(1)} Set $h_\lambda(\mathbf{x}) \equiv h(\mathbf{x}/\lambda)$ and $E(\lambda) \equiv \min_{v \in \mathcal{K}(h_\lambda, d)} U_{\mathrm{el}}[v]$.
+\textbf{(2)} A field $v$ belongs to $\mathcal{K}(h_\lambda, d)$ iff $\tilde{v}(\mathbf{y}) \equiv v(\lambda\mathbf{y})$ belongs to $\mathcal{K}(h, d)$, and $U_{\mathrm{el}}[v] = \lambda U_{\mathrm{el}}[\tilde{v}]$ by Part~(a) Step~2. Hence $E(\lambda) = \lambda E(1) = \lambda U_{\mathrm{el}}[u]$ and $E'(1) = U_{\mathrm{el}}[u]$.
+\textbf{(3)} By convex complementary-energy duality for the Signorini obstacle problem, $E(\lambda) = \max_{q \in \mathcal{M}_+} \bigl[\int (d - h_\lambda)\,dq - U_{\mathrm{el}}^*[q]\bigr]$, where the feasible cone $\mathcal{M}_+$ of finite-energy nonnegative Radon measures on $\mathbb{R}^2$ is \emph{independent of $\lambda$} and the unique maximizer at $\lambda$ is the equilibrium pressure measure $p^{(\lambda)}$ ($p^{(1)} = p$). Testing $p$ at $\lambda$ and $p^{(\lambda)}$ at $1$ yields the two-sided sandwich for $\lambda > 1$ (and reversed for $\lambda < 1$):
+\[
+  \int_{\Omega} \frac{h(\mathbf{x}) - h(\mathbf{x}/\lambda)}{\lambda - 1}\,dp(\mathbf{x})
+  \;\le\; \frac{E(\lambda) - E(1)}{\lambda - 1}
+  \;\le\; \int \frac{h(\mathbf{x}) - h(\mathbf{x}/\lambda)}{\lambda - 1}\,dp^{(\lambda)}(\mathbf{x}).
+\]
+By scaling of the maximizer, $p^{(\lambda)} = \lambda\,(T_\lambda)_\# p$ is supported on $\lambda\Omega$ (so supports stay inside a fixed compact set as $\lambda \to 1$) and $p^{(\lambda)} \rightharpoonup p$ weakly-$*$. Moreover, for any unit vector $\hat{\mathbf{e}}$ and $r > 0$, the radial Mean Value Theorem gives $h(r\hat{\mathbf{e}}) - h(\frac{r}{2}\hat{\mathbf{e}}) = \frac{r}{2\xi}(\mathbf{x}\cdot\nabla h)(\xi\hat{\mathbf{e}})$ for some $\xi \in (\frac{r}{2}, r)$; taking $r \to 0^+$ using continuity of $h$ at $\mathbf{0}$ and $\frac{r}{2\xi} \in (\frac{1}{2}, 1)$ forces $(\mathbf{x}\cdot\nabla h)(\mathbf{0}) = 0$, whence $(h(\mathbf{x}) - h(\mathbf{x}/\lambda))/(\lambda - 1) \to \mathbf{x}\cdot\nabla h(\mathbf{x})$ uniformly on compact sets. Thus $E'(1) = \int_\Omega (\mathbf{x}\cdot\nabla h)\,dp$, proving the first identity in~\eqref{eq:thm1b}; repeating for translations when $h \in C^1(\mathbb{R}^2)$ gives $\int_\Omega \nabla h\,dp = \mathbf{0}$.
+\textbf{(4)} Since $u = d - h$ on $\Omega$, $U_{\mathrm{el}}[u] = \frac{1}{2}\int_\Omega (d-h)\,dp = \frac{1}{2}Fd - \frac{1}{2}\int_\Omega h\,dp$. Substituting $U_{\mathrm{el}} = \int_\Omega (\mathbf{x}\cdot\nabla h)\,dp$ and multiplying by $2$ gives the second identity in~\eqref{eq:thm1b}.
+\textbf{(5)} If $h(\lambda\mathbf{x}) = \lambda^\alpha h(\mathbf{x})$ with $h > 0$ on $\mathbb{R}^2\setminus\{\mathbf{0}\}$ and $d > 0$, then $F(d) > 0$, Euler's identity gives $\mathbf{x}\cdot\nabla h = \alpha h$ continuously on $\mathbb{R}^2$, so $\int_\Omega h\,dp = U_{\mathrm{el}}/\alpha$ and $(1 + \frac{1}{2\alpha})U_{\mathrm{el}} = \frac{1}{2}Fd$, yielding $U_{\mathrm{el}} = \frac{\alpha}{2\alpha+1}Fd$. Applying the dual-envelope relation $dU_{\mathrm{el}}/dd = F$ gives $\frac{\alpha}{2\alpha+1}(F + d\frac{dF}{dd}) = F$, hence $\frac{dF}{F} = (1 + \frac{1}{\alpha})\frac{dd}{d}$, which integrates to $F(d) \propto d^{1+1/\alpha}$.
+
+\emph{Part (c).}
+\textbf{(1)} For $(\lambda_1, \lambda_2)$ near $(1, 1)$ (so $\overline{\lambda_1\Omega} \subset U$ and $h_{\lambda_2}(\mathbf{x}) \equiv h(\mathbf{x}/\lambda_2) \in H^{1/2}(\lambda_1\Omega)$), set $\mathcal{E}(\lambda_1, \lambda_2) \equiv \min\{U_{\mathrm{el}}[v] : v \in \dot{H}^{1/2}(\mathbb{R}^2),\; v = d - h_{\lambda_2} \text{ on } \lambda_1\Omega\}$. Changing variables $\tilde{v}(\mathbf{y}) = v(\lambda\mathbf{y})$ along $\lambda_1 = \lambda_2 = \lambda$ gives $\mathcal{E}(\lambda,\lambda) = \lambda\,\mathcal{E}(1,1)$, hence $\frac{d}{d\lambda}\mathcal{E}(\lambda,\lambda)\big|_{\lambda=1} = U_{\mathrm{el}}(\Omega; h, d)$.
+\textbf{(2)} Setting $r(\mathbf{z}) \equiv \mathbf{z}\cdot\nabla h(\mathbf{z}) \in H^{1/2}(U)$, $h$ lies in the domain of the generator $-\mathbf{x}\cdot\nabla$ of the strongly continuous dilation group on $H^{1/2}_{\mathrm{loc}}$, so $\lambda_2 \mapsto h_{\lambda_2}|_{\lambda_1\Omega}$ is $C^1$ in $H^{1/2}(\lambda_1\Omega)$ with $\partial_{\lambda_2} h_{\lambda_2}(\mathbf{x}) = -\lambda_2^{-1} r(\mathbf{x}/\lambda_2)$. Writing $u^{(\lambda_1,\lambda_2)} = T_{\lambda_1}(d - h_{\lambda_2})$ via the bounded linear $\dot{H}^{1/2}$-harmonic extension operator $T_{\lambda_1} : H^{1/2}(\lambda_1\Omega) \to \dot{H}^{1/2}(\mathbb{R}^2)$ and differentiating the quadratic form $\mathcal{E}(\lambda_1,\lambda_2) = \frac{E^*}{4}\|T_{\lambda_1}(d - h_{\lambda_2})\|_{\dot{H}^{1/2}}^2$ directly in $\lambda_2$ gives
+\[
+  \partial_{\lambda_2}\mathcal{E}(\lambda_1,\lambda_2)
+  = \frac{1}{\lambda_2}\big\langle p^{(\lambda_1,\lambda_2)},\, r(\cdot/\lambda_2)\big\rangle_{H^{-1/2}(\overline{\lambda_1\Omega}),\,H^{1/2}(\lambda_1\Omega)}.
+\]
+Pulling back to the fixed domain $\Omega$ via $\tilde{u}(\mathbf{y}) = u^{(\lambda_1,\lambda_2)}(\lambda_1\mathbf{y}) = T_1(d - h_{\lambda_2/\lambda_1})$ yields $\partial_{\lambda_2}\mathcal{E}(\lambda_1,\lambda_2) = \frac{\lambda_1}{\lambda_2}\langle \tilde{p}^{(\lambda_2/\lambda_1)}, r(\frac{\lambda_1}{\lambda_2}\cdot)\rangle_{H^{-1/2}(\overline{\Omega}), H^{1/2}(\Omega)}$, which is jointly continuous in $(\lambda_1,\lambda_2)$ near $(1,1)$ by strong continuity of dilations in $H^{1/2}(\Omega)$ and boundedness of $T_1$.
+\textbf{(3)} At fixed $\lambda_2 = 1$, since $\partial\Omega$ is $C^2$ and $h \in C^2$ near $\partial\Omega$, the Hadamard/Irwin--Griffith boundary shape derivative exists at $\lambda_1 = 1$ with $K_I \in L^2(\partial\Omega)$ \cite{BudianskyRice1973,KnowlesSternberg1972}: $\partial_{\lambda_1}\mathcal{E}(1, 1) = \int_{\partial\Omega} G_{\mathrm{loc}}(s)(\mathbf{x}\cdot\hat{\mathbf{n}}(s))\,ds$. Splitting
+\[
+  \frac{\mathcal{E}(\lambda,\lambda) - \mathcal{E}(1,1)}{\lambda - 1}
+  = \partial_{\lambda_2}\mathcal{E}(\lambda, \xi_\lambda) + \frac{\mathcal{E}(\lambda,1) - \mathcal{E}(1,1)}{\lambda - 1}
+\]
+by the 1D Mean Value Theorem ($\xi_\lambda$ between $1$ and $\lambda$) and taking $\lambda \to 1$ using joint continuity of $\partial_{\lambda_2}\mathcal{E}$ at $(1,1)$ gives $\mathcal{E}(1,1) = \partial_{\lambda_1}\mathcal{E}(1,1) + \partial_{\lambda_2}\mathcal{E}(1,1)$, proving~\eqref{eq:thm1c_gen} for $\mathbf{x}_0 = \mathbf{0}$.
+\textbf{(4)} For any $\mathbf{x}_0 \in \mathbb{R}^2$, setting $\Omega_{\mathbf{x}_0} \equiv \Omega - \mathbf{x}_0$ and $h_{\mathbf{x}_0}(\mathbf{y}) \equiv h(\mathbf{y} + \mathbf{x}_0)$ preserves $U_{\mathrm{el}}$, $G_{\mathrm{loc}}$, and $\hat{\mathbf{n}}$ by translation invariance of $\dot{H}^{1/2}(\mathbb{R}^2)$; applying Step~3 to $(\Omega_{\mathbf{x}_0}, h_{\mathbf{x}_0})$ and changing variables $\mathbf{x} = \mathbf{y} + \mathbf{x}_0$ proves~\eqref{eq:thm1c_gen} for all $\mathbf{x}_0 \in \mathbb{R}^2$. Setting $G_{\mathrm{loc}} \equiv w$ (or $\int_{\partial\Omega} G_{\mathrm{loc}}(\mathbf{x}\cdot\hat{\mathbf{n}})\,ds = 2 w A$) and applying the 2D Divergence Theorem gives~\eqref{eq:thm1c_jkr}.
+
+\emph{Part (d).}
+Changing variables to $\boldsymbol{\xi} = \mathbf{x}/L \in \mathbb{T}_1^2$ with $\tilde{u}(\boldsymbol{\xi}) \equiv u(\mathbf{x})$ maps the discrete Fourier modes $\mathbf{q}_{\mathbf{m}} = (2\pi/L)\mathbf{m}$ ($\mathbf{m}\in\mathbb{Z}^2\setminus\{\mathbf{0}\}$) to $U_{\mathrm{el},L}[u] = L\,U_{\mathrm{el},1}[\tilde{u}]$ and $\Phi_L[u] = L^2\Phi_1[\tilde{u}] \equiv L^2\int_{\mathbb{T}_1^2}\phi(\tilde{u} + \tilde{h} - d)\,d^2\boldsymbol{\xi}$. Setting $s \equiv 1/L > 0$,
+\[
+  g(s) \equiv \frac{\Pi^*(1/s)}{(1/s)^2} = \inf_{\tilde{u}} \left[ s\,U_{\mathrm{el},1}[\tilde{u}] + \Phi_1[\tilde{u}] \right]
+\]
+is a pointwise infimum of affine functions of $s$ on an $s$-independent feasible set, hence concave on $(0, \infty)$ whenever finite. Therefore $g$ has finite one-sided derivatives $g'_+(s) \le g'_-(s)$ everywhere and is differentiable at all but at most countably many $s > 0$. If $\tilde{u}_L$ attains the infimum at $s = 1/L$, then for every $\delta$ with $s + \delta > 0$, $g(s + \delta) \le g(s) + \delta\,U_{\mathrm{el},1}[\tilde{u}_L]$; dividing by $\delta \gtrless 0$ and letting $\delta \to 0^\pm$ gives $g'_+(s) \le U_{\mathrm{el},1}[\tilde{u}_L] \le g'_-(s)$ directly (requiring no compactness). Converting back to $L = 1/s$ via $D^\pm[\Pi^*(L)/L^2] = (L D^\pm\Pi^*(L) - 2\Pi^*(L))/L^3 = -L^{-2} g'_\mp(1/L)$ and substituting $\Pi^*(L) = U_{\mathrm{el},L}[u_L] - U_{\mathrm{adh},L}[u_L]$ yields $L\,D^+\Pi^*(L) \le U_{\mathrm{el},L}[u_L] - 2 U_{\mathrm{adh},L}[u_L] \le L\,D^-\Pi^*(L)$, which collapses immediately to~\eqref{eq:thm1d} at every point where $D^+\Pi^*(L) = D^-\Pi^*(L) = d\Pi^*(L)/dL$. Finally, under the stated coercive-wall hypothesis, non-emptiness holds in case~(i) via the smooth constant-gap trial field $\tilde{u} = \bar{u} + \int_{\mathbb{T}_1^2}\tilde{h} - \tilde{h}$. For any sequence $s_n \to s = 1/L$ and nearly optimal states $\tilde{u}_n$, $s_n U_{\mathrm{el},1}[\tilde{u}_n] \le g(s_n) + w + o(1)$ uniformly bounds $\|\tilde{u}_n - \bar{u}_n\|_{\dot{H}^{1/2}(\mathbb{T}_1^2)}$; in case~(i) $\bar{u}_n = \bar{u}$ is fixed, while in case~(ii) $\Pi^*(L) < 0$ implies $g(s_n) \le -\eta < 0$ for large $n$, precluding both $\bar{u}_n \to +\infty$ (where $\liminf\Phi_1[\tilde{u}_n] \ge 0$ by Fatou's lemma on $\phi + w \ge 0$ and $\lim_{g\to+\infty}\phi = 0$) and $\bar{u}_n \to -\infty$ (where $\Phi_1[\tilde{u}_n] \to +\infty$ by the repulsive wall). Hence $\{\tilde{u}_n\}$ is bounded in $H^{1/2}(\mathbb{T}_1^2)$, compactly embedded in $L^2(\mathbb{T}_1^2)$, so weak lower semicontinuity of $U_{\mathrm{el},1}$ and Fatou's lemma on $\phi + w \ge 0$ yield attainment of a global minimizer $\tilde{u}^*$ at $s$. For any sequence $s_n \to s$ of differentiability points with minimizers $\tilde{u}_n \rightharpoonup \tilde{u}^*$, $s_n U_{\mathrm{el},1}[\tilde{u}_n] + \Phi_1[\tilde{u}_n] = g(s_n) \to g(s) = s U_{\mathrm{el},1}[\tilde{u}^*] + \Phi_1[\tilde{u}^*]$ combined with lower semicontinuity of both terms forces $g'(s_n) = U_{\mathrm{el},1}[\tilde{u}_n] \to U_{\mathrm{el},1}[\tilde{u}^*]$; thus uniqueness of $\tilde{u}^*$ forces $g'_+(s) = g'_-(s) = U_{\mathrm{el},1}[\tilde{u}^*]$, proving differentiability of $\Pi^*(L)$.
+\end{proof}
+
+\section{Proofs of Flat-Punch Rigidity, Annular Monotonicity, and the Elliptical Ceiling}
+\label{app:topology_ellipsoid}
+
+Here we record the full proofs of Parts~(b) and~(c) of Theorem~\ref{thm:pythagoras} and Part~(b) of Theorem~\ref{thm:jkr_ellipsoid}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:pythagoras}(b)--(c)]
+\emph{Part (b).}
+Setting $h \equiv 0$ in~\eqref{eq:thm1c_gen} (shifted to $\mathbf{x}_0$) and substituting~\eqref{eq:thm2a} yields~\eqref{eq:thm2b_id}. When $G_{\mathrm{loc}} \equiv w$, the 2D Divergence Theorem gives~\eqref{eq:thm2b_free}; moreover, because $v_\Omega \to 0$ at infinity and $(-\Delta)^{1/2}v_\Omega \ge 0$ globally on $\mathbb{R}^2$ (so $v_\Omega < 1$ strictly on all of $\mathbb{R}^2\setminus\overline{\Omega}$, without assuming connectedness or simple connectedness of $\Omega$), fractional moving-plane symmetry for exterior and annular overdetermined problems of $(-\Delta)^{1/2}$ \cite[Thms.~1.1, 1.4]{SoaveValdinoci2019} (see also \cite{FallJarohs2015} for interior domains) covers domains with holes and multiple components and forces $\Omega$ to be radially symmetric, and any concentric annulus or multi-ring union is excluded by the area-preserving outward map $T_\lambda(r) = \sqrt{r^2 + \lambda}$ of Part~(c) Step~4 (applied to all rings if $b_1 > 0$, or to all outer rings while fixing any central disk $D_{a_1}$, which strictly increases $K(\Omega(\lambda))$ so $\frac{dK}{d\lambda}|_0 > 0$, whereas Hadamard's formula gives $2\pi\sum(G(a_m) - G(b_m)) = 0$ if $G_{\mathrm{loc}} \equiv w$). When $0 \le G_{\mathrm{loc}} \le w$, writing $(\mathbf{x}-\mathbf{x}_0)\cdot\hat{\mathbf{n}} = ((\mathbf{x}-\mathbf{x}_0)\cdot\hat{\mathbf{n}})_+ - ((\mathbf{x}-\mathbf{x}_0)\cdot\hat{\mathbf{n}})_-$, dropping the nonpositive negative-flux term, and bounding $G_{\mathrm{loc}} \le w$ on the positive-flux part gives $\frac{F_{\mathrm{pull}}^2}{2K(\Omega)} \le 2 w A_+(\Omega; \mathbf{x}_0)$, proving~\eqref{eq:thm2b_pin}. On a star-shaped set with $\mathbf{x}_0$ in the star kernel, $(\mathbf{x}-\mathbf{x}_0)\cdot\hat{\mathbf{n}} \ge 0$ everywhere so $A_+(\Omega;\mathbf{x}_0) = A(\Omega)$ and $F_{\mathrm{pull}} \le F_{\mathrm{EB}}(\Omega)$. If equality $F_{\mathrm{pull}} = F_{\mathrm{EB}}(\Omega)$ holds, then~\eqref{eq:thm2b_id} and the 2D Divergence Theorem give $\int_{\partial\Omega}(w - G_{\mathrm{loc}}(s))((\mathbf{x}-\mathbf{x}_0)\cdot\hat{\mathbf{n}}(s))\,ds = 0$ with nonnegative integrand; when $(\mathbf{x}-\mathbf{x}_0)\cdot\hat{\mathbf{n}}(s) > 0$ on a dense subset of the $C^2$ boundary $\partial\Omega$, continuity of $G_{\mathrm{loc}}$ on $\partial\Omega$ forces $G_{\mathrm{loc}}(s) \equiv w$ everywhere on $\partial\Omega$, and Part~(b)(ii) (fractional Serrin rigidity) forces $\Omega$ to be a single circular disk $D_a$.
+
+\emph{Part (c).}
+\textbf{(1)} On $\Omega_{b,a}$ with $\mathbf{x}_0 = \mathbf{0}$, \eqref{eq:thm2b_id} gives $\frac{F_{\mathrm{pull}}^2}{2K} = 2\pi a^2 G_{\mathrm{out}} - 2\pi b^2 G_{\mathrm{in}}$. At detachment onset $\max(G_{\mathrm{out}}, G_{\mathrm{in}}) = w$, comparing $\pi a^2 \frac{G_{\mathrm{out}}}{\max} - \pi b^2 \frac{G_{\mathrm{in}}}{\max}$ against $A = \pi(a^2 - b^2)$ directly gives the first equivalence in~\eqref{eq:thm2c_equiv} and the outer-rim formula.
+\textbf{(2)} Writing $K(\Omega_{b,a}) = a\kappa(\rho)$ ($\rho = b/a$), Hadamard's shape derivative at unit displacement $u = 1$ gives $\partial_a K = 4\pi a G_{\mathrm{out}}$ and $\partial_b K = -4\pi b G_{\mathrm{in}}$, whence $G_{\mathrm{out}} = (\kappa - \rho\kappa')/(4\pi a)$ and $G_{\mathrm{in}} = -\kappa'/(4\pi a\rho)$.
+\textbf{(3)} Differentiating $\tilde{K}(\rho) = \kappa(\rho)(1-\rho^2)^{-1/2}$ yields $\tilde{K}'(\rho) = [(1-\rho^2)\kappa' + \rho\kappa]/(1-\rho^2)^{3/2} = 4\pi a\rho(G_{\mathrm{out}} - G_{\mathrm{in}})/(1-\rho^2)^{3/2}$, proving the second equivalence in~\eqref{eq:thm2c_equiv}.
+\textbf{(4)} \emph{Unconditional proof that $\tilde{K}'(\rho) > 0$ (and hence $G_{\mathrm{out}} > G_{\mathrm{in}}$) for every $\rho \in (0, 1)$:}
+The angle-averaged Boussinesq ring kernel between radii $0 < r_{\min} < r_{\max}$ is
+\[
+  G_{\mathrm{axi}}(r_1, r_2) = \frac{1}{2\pi^2}\int_0^{2\pi} (r_1^2 + r_2^2 - 2 r_1 r_2 \cos\phi)^{-1/2}\,d\phi = \frac{2}{\pi^2 r_{\max}} K(m),
+  \qquad m \equiv \frac{r_{\min}^2}{r_{\max}^2} \in (0, 1),
+\]
+so $K(\Omega_{b,a})^{-1} = \frac{1}{E^*}\iint G_{\mathrm{axi}}(r_1, r_2)\,d\mu(r_1)\,d\mu(r_2)$ for the unit-mass axisymmetric equilibrium charge measure $\mu$. Consider the area-preserving outward map $T_\lambda(r) = \sqrt{r^2 + \lambda}$ ($\lambda > 0$), which sends $\Omega_{b,a}$ to $\Omega(\lambda) \equiv \Omega_{\sqrt{b^2+\lambda}, \sqrt{a^2+\lambda}}$ of identical area $A = \pi(a^2 - b^2)$ and strictly increasing hole ratio $\rho(\lambda) = \sqrt{(b^2+\lambda)/(a^2+\lambda)}$. Differentiating $G_{\mathrm{axi}}(\sqrt{r_1^2+\lambda}, \sqrt{r_2^2+\lambda})$ using $\frac{dm}{d\lambda}|_0 = (1-m)/r_{\max}^2$ and $\frac{dK}{dm} = \frac{E(m)-(1-m)K(m)}{2m(1-m)}$ yields exact cancellation of $(1-m)$:
+\[
+  \left.\frac{d}{d\lambda} G_{\mathrm{axi}}\!\left(\sqrt{r_1^2+\lambda},\sqrt{r_2^2+\lambda}\right)\right|_{\lambda=0}
+  = \frac{E(m) - K(m)}{\pi^2\,r_{\max}\,r_{\min}^2} < 0
+  \qquad \forall\, 0 < r_{\min} < r_{\max},
+\]
+since $E(m) < K(m)$ strictly for all $m \in (0, 1)$. Pushing $\mu$ forward by $T_\lambda$ gives a valid unit-mass trial measure on $\Omega(\lambda)$, so by capacity energy minimization
+\[
+  K(\Omega(\lambda))^{-1} \le \frac{1}{E^*}\iint G_{\mathrm{axi}}\!\left(\sqrt{r_1^2+\lambda}, \sqrt{r_2^2+\lambda}\right) d\mu(r_1)\,d\mu(r_2),
+\]
+with equality at $\lambda = 0$. Because the difference quotient $\lambda^{-1}[G_{\mathrm{axi}}(\sqrt{r_1^2+\lambda},\sqrt{r_2^2+\lambda}) - G_{\mathrm{axi}}(r_1,r_2)]$ is strictly negative for all $\lambda > 0$ and $r_1 \ne r_2$, Fatou's lemma applied to its negation gives
+\[
+  \limsup_{\lambda \to 0^+} \frac{K(\Omega(\lambda))^{-1} - K(\Omega_{b,a})^{-1}}{\lambda}
+  \le \frac{1}{E^*}\iint \frac{E(m)-K(m)}{\pi^2 r_{\max} r_{\min}^2}\,d\mu(r_1)\,d\mu(r_2) < 0,
+\]
+hence $\frac{d}{d\lambda}K(\Omega(\lambda))\big|_{\lambda=0} > 0$. Since $A(\Omega(\lambda)) \equiv A$ and $\rho'(0) > 0$, this proves $\tilde{K}'(\rho) > 0$ and hence $G_{\mathrm{out}} > G_{\mathrm{in}}$ and $F_{\mathrm{pull}}(\Omega_{b,a}) > \sqrt{4 w K A}$ for every $\rho \in (0, 1)$.
+\textbf{(5)} In the thin-ring limit $\varepsilon = t/a = 1-\rho \to 0^+$, the flat strip across the ring width $r = a - \frac{t}{2} + s$ ($s \in (-t/2, t/2)$) obeys the local 2D strip integral equation $\frac{2}{\pi E^*}\int_{-t/2}^{t/2}\sigma(s')\ln\frac{8a}{|s-s'|}\,ds' = 1 + O(\frac{t}{a}\ln\frac{a}{t})$, whose exact Chebyshev solution (with uniform edge control of the $o(1)$ remainder up to $s = \pm t/2$ via Symm's inversion formula, since the kernel remainder has derivative $O((1/a)\ln(a/t))$) is $\sigma(s) = \frac{q}{\pi\sqrt{(t/2)^2 - s^2}}(1+o(1))$ with line load $q = K(\Omega_{b,a})/(2\pi a) \sim \frac{\pi E^*}{2\ln(32 a/t)}$ (matching the thin-ring capacitance $K(\Omega_{b,a}) \sim \pi^2 E^* a/\ln(32 a/t)$). Reading off the unit-displacement edge singularity at $\delta = \frac{t}{2} - s \to 0^+$ directly---without differentiating an asymptotic expansion---gives $K_I^{(1)} = \lim_{\delta\to 0^+}\sqrt{2\pi\delta}\,\sigma(\frac{t}{2}-\delta) = \sqrt{\frac{2}{\pi t}}\,q(1+o(1))$, hence $G_{\mathrm{out}}^{(1)} = \frac{(K_I^{(1)})^2}{2 E^*} = \frac{q^2}{\pi E^* t}(1+o(1)) = \frac{K^2}{4\pi^3 E^* a^2 t}(1+o(1))$ and $F_{\mathrm{pull}}^2/(4 w K A) = K/(4 A G_{\mathrm{out}}^{(1)}) \sim \frac{\pi^2 E^* a}{2 K} \sim \frac{1}{2}\ln(32 a/t)$, proving~\eqref{eq:thm2c_asymp}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:jkr_ellipsoid}(b)]
+\textbf{(1)} \emph{Dilation-subcriticality of Johnson--Greenwood \cite{JohnsonGreenwood2005}:} For an elliptical patch $\Omega_{a,b}$ parameterized by $(x,y) = (a\cos\theta, b\sin\theta)$ ($s \equiv \cos^2\theta \in [0, 1]$), Galin's quadratic-profile pressure gives edge Mode-I SIF $K_I(\theta) \propto (c_0 + c_2\cos 2\theta)\,[1 - (1-g^2)s]^{-1/4}$. Under the equal-axis-SIF pull-off condition $K_I(0) = K_I(\pi/2) = \sqrt{2 E^* w} > 0$, the affine numerator in $s$ is uniquely $(1-s) + s\sqrt{g}$, so $G_{\mathrm{loc}}(\theta)/w = ((1-s) + s\sqrt{g})^2 / \sqrt{1 - (1-g^2)s}$. By strict convexity of $u \mapsto u^4$ (Jensen's inequality), $((1-s)\cdot 1 + s\cdot\sqrt{g})^4 \le (1-s) + g^2 s = 1 - (1-g^2)s$ (strict for $s \in (0, 1)$ when $g < 1$), proving $G_{\mathrm{loc}}(\theta) \le w$ everywhere on $\partial\Omega_{a,b}$. Since $\Omega_{a,b}$ is star-shaped ($\mathbf{x}\cdot\hat{\mathbf{n}} > 0$), $D_{\mathrm{dil}}(\Omega_{a,b}) > 0$ strictly for all $g \in (0, 1)$. Likewise, both elliptical energy-balance models satisfy $D_{\mathrm{dil}}(\Omega_{a,b}) = 0$ identically: (i)~in Giudici, Vella, and Griffiths \cite{Giudici2025}, minimizing total energy at fixed load (equivalently at fixed displacement $d$ by Legendre duality) over scale $a$ at the fixed aspect ratio $g = b/a$ determined by $K_I(0) = K_I(\pi/2)$ gives $\partial_a\Pi_{\mathrm{JKR}}(a, g a)\big|_g = a^{-1}(a\partial_a\Pi_{\mathrm{JKR}} + b\partial_b\Pi_{\mathrm{JKR}}) = 0$, i.e.\ $D_{\mathrm{dil}}(\Omega_{a,b}) = 0$; (ii)~in unconstrained 2D elliptical total-energy minimization, $\partial_a\Pi_{\mathrm{JKR}} = \partial_b\Pi_{\mathrm{JKR}} = 0$ directly implies $a\partial_a\Pi_{\mathrm{JKR}} + b\partial_b\Pi_{\mathrm{JKR}} = 0$, again giving $D_{\mathrm{dil}}(\Omega_{a,b}) = 0$.
+\textbf{(2)} By classical elliptical potential theory \cite{Johnson1985}, $\sigma_{\Omega_{a,b}}(x,y) = \frac{E^*}{2 K(m) b}(1 - x^2/a^2 - y^2/b^2)^{-1/2}$, yielding $K = \pi E^* a / K(m)$ and $\langle X^2 \rangle_\sigma = \langle Y^2 \rangle_\sigma = \frac{1}{3}$ on $D_1 = \{X^2+Y^2\le 1\}$ ($(X,Y)=(x/a,y/b)$), hence~\eqref{eq:thm3b_basic}.
+\textbf{(3)} By Galin's polynomial theorem, the zero-mean pressure $p_0$ producing the quadratic displacement $u_0 = d_0 - \frac{x^2}{2R_1} - \frac{y^2}{2R_2}$ on $\Omega_{a,b}$ lies in the two-dimensional subspace $p_0(aX, bY) = \frac{1}{ab}(c_+\mu_+ + c_-\mu_-)$, where $\mu_+ = (X^2+Y^2-\frac{2}{3})(1-X^2-Y^2)^{-1/2}$ and $\mu_- = (X^2-Y^2)(1-X^2-Y^2)^{-1/2}$.
+\textbf{(4)} By Sonine's finite Bessel integrals, the 2D Fourier transforms in $\mathbf{Q} = (\rho\cos\theta, \rho\sin\theta)$ are $\widehat{\mu}_+(\mathbf{Q}) = -\frac{2\pi}{3} j_2(\rho)$ and $\widehat{\mu}_-(\mathbf{Q}) = -2\pi\cos(2\theta)\,j_2(\rho)$, where $j_2$ is the spherical Bessel function of order $2$.
+\textbf{(5)} Substituting $(Q_x, Q_y) = (ak_x, bk_y)$ into $U_{\mathrm{el}}[p_0] = \frac{1}{E^*}\int\frac{d^2\mathbf{k}}{(2\pi)^2}|\widehat{p_0}(\mathbf{k})|^2/|\mathbf{k}|$ and applying the Weber--Schafheitlin integral $\int_0^\infty j_2(\rho)^2\,d\rho = \frac{\pi}{10}$ with $\tilde{\mathbf{c}} = (\frac{1}{3}c_+, c_-)^\top$ gives $U_{\mathrm{el}}[p_0] = \frac{\pi}{10 E^* a}\tilde{\mathbf{c}}^\top \mathbf{M}(m)\tilde{\mathbf{c}}$, where $M_j(m) = \int_0^{2\pi} \cos^j(2\theta)(1-m\cos^2\theta)^{-1/2}\,d\theta$ evaluates to~\eqref{eq:thm3b_M}.
+\textbf{(6)} Since $\langle p_0, -h \rangle = -\frac{4\pi a^2}{15}\tilde{\mathbf{c}}^\top\boldsymbol{\kappa}$, complementary-energy maximization $U_{\mathrm{rough}}(\Omega_{a,b}) = \max_{\tilde{\mathbf{c}}\in\mathbb{R}^2}(\langle p_0, -h\rangle - U_{\mathrm{el}}[p_0])$ yields~\eqref{eq:thm3b_urough}.
+\textbf{(7)} \emph{Proof of strict reduction $\max_{g \in (0,1]} \mathcal{B}_2(g; R_1/R_2) < \frac{3}{2}\pi w R_e$ for every $R_1 > R_2$:}
+Normalize $R_e = \sqrt{R_1 R_2} = 1$, writing $R_1 = r > 1$, $R_2 = r^{-1} < 1$, and $e^\eta \equiv g r > 0$. Substituting~\eqref{eq:thm3b_basic}--\eqref{eq:thm3b_urough} into~\eqref{eq:thm3a_bound} gives
+\[
+  \frac{\frac{3}{2}\pi w R_e}{\mathcal{B}_2(g; r^2)}
+  = \frac{1}{2}\!\left[\cosh\eta + 2\sqrt{\frac{K(m)}{g^2}\,\boldsymbol{\kappa}^\top \mathbf{M}(m)^{-1}\boldsymbol{\kappa}}\right].
+\]
+Testing the positive-definite quadratic form $\boldsymbol{\kappa}^\top \mathbf{M}(m)^{-1}\boldsymbol{\kappa}$ against $\mathbf{v} = (1, 0)^\top$ by Cauchy--Schwarz yields
+\[
+  \boldsymbol{\kappa}^\top \mathbf{M}(m)^{-1}\boldsymbol{\kappa}
+  \ge \frac{\kappa_+^2}{M_0(m)}
+  = \frac{\frac{1}{4}(r^{-1} + g^2 r)^2}{4 K(m)}
+  = \frac{g^2 \cosh^2\eta}{4 K(m)},
+\]
+whence $\frac{\frac{3}{2}\pi w R_e}{\mathcal{B}_2(g; r^2)} \ge \cosh\eta \ge 1$. Equality requires simultaneously $\cosh\eta = 1$ (so $g = r^{-1} < 1$ and $m = 1 - r^{-2} \in (0, 1)$, making $\kappa_- = 0$) \emph{and} equality in Cauchy--Schwarz for $\boldsymbol{\kappa} = (\kappa_+, 0)^\top$, which holds iff $M_1(m) = 0$ (since $(\mathbf{M}^{-1})_{11} = M_0^{-1} + M_1^2/[M_0(M_0 M_2 - M_1^2)]$). However, for every $m \in (0, 1)$,
+\[
+  M_1(m) = 4\int_0^{\pi/4}\cos(2\theta)\!\left(\frac{1}{\sqrt{1 - m\cos^2\theta}} - \frac{1}{\sqrt{1 - m\sin^2\theta}}\right) d\theta > 0
+\]
+strictly (since $\cos 2\theta > 0$ and $\cos^2\theta > \sin^2\theta$ on $(0, \pi/4)$). Therefore $\mathcal{B}_2(g; R_1/R_2) < \frac{3}{2}\pi w R_e$ strictly for every $g \in (0, 1]$, and since $\mathcal{B}_2(g; r^2) \to 0$ as $g \to 0^+$ (as $\cosh\eta \to \infty$), the supremum is attained on $(0, 1]$ and is strictly less than $\frac{3}{2}\pi w R_e$.
+\end{proof}
+
+\section{Proofs of Full-Contact Roughness Rigidity, Capacity Bounds, Anisotropy, and Finite-Thickness Layers}
+\label{app:rough_aniso}
+
+Here we record the full-contact equality and sphere-ratio steps of Theorem~\ref{thm:rough}(a), the measurable-set stiffness sandwich of Theorem~\ref{thm:rough}(c), and the full proof of Theorem~\ref{thm:aniso_layer}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rough}(a) (full-contact equality and sphere ratio) and (c)]
+\emph{Part (a) (continued).}
+At full contact $\Omega = \mathbb{R}^2$ with $\dot{H}^{1/2}$-quasi-continuous $h$, equality holds trivially if $U_{\mathrm{Gag}}(\mathbb{R}^2; h) = +\infty$; when $U_{\mathrm{Gag}}(\mathbb{R}^2; h) < \infty$, since $s = \frac{1}{2} < 1 = \frac{n}{2}$ in dimension $n = 2$, the subcritical Deny--Lions / fractional Poincar\'e--Sobolev theorem yields a unique constant $d \in \mathbb{R}$ (the limit of ball averages $|B_R|^{-1}\int_{B_R} h$ as $R \to \infty$) such that $v \equiv d - h \in L^4(\mathbb{R}^2)$ belongs to the $C_c^\infty(\mathbb{R}^2)$-completion $\dot{H}^{1/2}(\mathbb{R}^2)$ with $U_{\mathrm{el}}[v] = U_{\mathrm{Gag}}(\mathbb{R}^2; h)$. Because both $d - h$ and the quasi-continuous representative $\tilde{v}$ are $\dot{H}^{1/2}$-quasi-continuous and agree Lebesgue-a.e.\ on $\mathbb{R}^2$, their difference $\psi \equiv \tilde{v} - (d - h)$ vanishes q.e.\ (for any $\eta > 0$ and open $G_k$ with $\operatorname{Cap}_{\mathrm{Newt}}(G_k) < 1/k$ outside which $\psi$ is continuous, $O_k \equiv G_k \cup \{|\psi| > \eta\}$ is open with $|O_k\setminus G_k| = 0$, so any $u\in\dot{H}^{1/2}(\mathbb{R}^2)$ with $\tilde{u} \ge 1$ q.e.\ on $G_k$ satisfies $u \ge 1$ a.e.\ on the open set $O_k$, whence mollification gives $\tilde{u} \ge 1$ q.e.\ on $O_k$ and $\operatorname{Cap}_{\mathrm{Newt}}(\{|\psi| > \eta\}) \le \operatorname{Cap}_{\mathrm{Newt}}(O_k) = \operatorname{Cap}_{\mathrm{Newt}}(G_k) < 1/k \to 0$). Hence $(d, v)$ is admissible and $U_{\mathrm{rough}}(\mathbb{R}^2) \le U_{\mathrm{el}}[v] = U_{\mathrm{Gag}}(\mathbb{R}^2; h)$, giving exact equality.
+\textbf{(3)} On a sphere $h(r) = r^2/(2R)$ over $D_a$, integrating over the relative angle using $\int_0^{2\pi}(r_1^2 + r_2^2 - 2 r_1 r_2\cos\phi)^{-3/2}\,d\phi = \frac{4 E(4r_1 r_2/(r_1+r_2)^2)}{(r_1+r_2)(r_1-r_2)^2}$ cancels $(r_1-r_2)^2$ against $(r_1^2-r_2^2)^2$ and reduces to $U_{\mathrm{Gag}}(D_a) = \frac{E^* a^5}{20 R^2}\int_0^1 t(1+t)E\bigl(\frac{4t}{(1+t)^2}\bigr)\,dt$. Applying Landen's transformation $(1+t)E\bigl(\frac{4t}{(1+t)^2}\bigr) = 2 E(t^2) - (1-t^2)K(t^2)$ with $u = t^2$ and $\int_0^1 E(u)\,du = \frac{4}{3}$, $\int_0^1 K(u)\,du = 2$, $\int_0^1 u K(u)\,du = \frac{10}{9}$ gives $\int_0^1 t(1+t)E(\cdots)\,dt = \frac{8}{9}$, hence $U_{\mathrm{Gag}}(D_a) = \frac{2 E^* a^5}{45 R^2} = \frac{1}{2} U_{\mathrm{rough}}(D_a)$.
+
+\emph{Part (c).}
+\textbf{(1) Left-hand bound and equality characterization.} Let $v_\Omega \in \dot{H}^{1/2}(\mathbb{R}^2)$ be the unique capacitary minimizer for $\Omega$ ($0 \le v_\Omega \le 1$, $\tilde{v}_\Omega = 1$ q.e.\ on $\Omega$, $K(\Omega) = 2 U_{\mathrm{el}}[v_\Omega]$), let $v_\Omega^*$ be its symmetric decreasing rearrangement, and let $D_a$ be the open disk of radius $a = \sqrt{A/\pi}$ ($|D_a| = A$). Since capacity-zero sets are Lebesgue-null, $|\{v_\Omega^* > t\}| = |\{v_\Omega > t\}| \ge |\{v_\Omega = 1\}| \ge |\Omega| = |D_a|$ for every $t \in (0, 1)$, so $v_\Omega^* = 1$ on $D_a$. Because the Gagliardo kernel $|\mathbf{x}-\mathbf{y}|^{-3}$ in~\eqref{eq:thm4a_gag} is strictly radially decreasing, the Almgren--Lieb fractional rearrangement inequality \cite[Thm.~9.2]{AlmgrenLieb1989} (yielding the P\'olya--Szeg\H{o} isoperimetric bound \cite{PolyaSzego1951,Szego1930}) gives $K(\Omega) = 2 U_{\mathrm{el}}[v_\Omega] \ge 2 U_{\mathrm{el}}[v_\Omega^*] \ge K(D_a) = 2 E^*\sqrt{A/\pi}$. Equality forces both $v_\Omega^* = v_{D_a}$ (by strict convexity of $U_{\mathrm{el}}$) and, by Frank--Seiringer equality rigidity \cite[Thm.~A.1]{FrankSeiringer2008} applied to the non-constant nonnegative function $v_\Omega \in \dot{H}^{1/2}(\mathbb{R}^2)\hookrightarrow L^4(\mathbb{R}^2)$, $v_\Omega(\mathbf{x}) = v_{D_a}(\mathbf{x}-\mathbf{x}_0)$ a.e.\ for some $\mathbf{x}_0\in\mathbb{R}^2$. Setting $D = \mathbf{x}_0 + D_a$, the quasi-continuous representatives satisfy $\tilde{v}_\Omega = \tilde{v}_D$ q.e.; since $\tilde{v}_\Omega = 1$ q.e.\ on $\Omega$ whereas $\tilde{v}_D(\mathbf{x}) = \frac{2}{\pi}\arcsin(a/|\mathbf{x}-\mathbf{x}_0|) < 1$ strictly on $\mathbb{R}^2\setminus\overline{D}$, this yields $\operatorname{Cap}_{\mathrm{Newt}}(\Omega\setminus\overline{D}) = 0$ (hence $|\Omega\setminus D| = 0$), and $|D| = A = |\Omega|$ then forces $|D\setminus\Omega| = 0$. Conversely, if $\operatorname{Cap}_{\mathrm{Newt}}(\Omega\setminus\overline{D}) = 0$ and $|D\setminus\Omega| = 0$, then $|\Omega| = |D|$ and $\tilde{v}_D \ge 1$ q.e.\ on $\Omega$, so $K(\Omega) \le K(D) = 2 E^*\sqrt{A/\pi}$ gives equality. If $\Omega$ is a bounded $C^2$ open set, $|\Omega\setminus D|=0$ forces $\Omega\subset D$, and any boundary point in $\partial\Omega\cap D$ would admit a half-ball in $D\setminus\overline{\Omega}$ of positive measure, contradicting $|D\setminus\Omega|=0$; thus $\Omega = D$.
+\textbf{(2) Right-hand strict subadditivity.} For any two bounded measurable sets $E_1, E_2 \subset \mathbb{R}^2$ of positive capacity with capacitary potentials $v_1, v_2 \in \dot{H}^{1/2}(\mathbb{R}^2)$, the elementary pointwise inequality $|\max(a_1,a_2) - \max(b_1,b_2)|^2 + |\min(a_1,a_2) - \min(b_1,b_2)|^2 \le |a_1-b_1|^2 + |a_2-b_2|^2$ integrated against $\frac{E^*}{16\pi}|\mathbf{x}-\mathbf{y}|^{-3}\,d^2\mathbf{x}\,d^2\mathbf{y}$ yields the Beurling--Deny lattice contraction $U_{\mathrm{el}}[\max(v_1,v_2)] + U_{\mathrm{el}}[\min(v_1,v_2)] \le U_{\mathrm{el}}[v_1] + U_{\mathrm{el}}[v_2]$. By minimality of $v_i$ against nonnegative variations $\varphi \in C_c^\infty(\mathbb{R}^2)$, $\sigma_i \equiv \frac{E^*}{2}(-\Delta)^{1/2} v_i$ is a nonzero nonnegative Radon measure supported on $\overline{E_i}$ with $v_i(\mathbf{x}) = \frac{1}{\pi E^*}\int_{\overline{E_i}}|\mathbf{x}-\mathbf{y}|^{-1}\,d\sigma_i(\mathbf{y}) > 0$ strictly everywhere on $\mathbb{R}^2$. Hence $\min(v_1,v_2) \in \dot{H}^{1/2}(\mathbb{R}^2)\hookrightarrow L^4(\mathbb{R}^2)$ is strictly positive everywhere and non-constant, so $U_{\mathrm{el}}[\min(v_1,v_2)] > 0$ strictly. Because $\max(\tilde{v}_1,\tilde{v}_2) \ge 1$ q.e.\ on $E_1\cup E_2$,
+$\frac{1}{2}K(E_1\cup E_2) \le U_{\mathrm{el}}[\max(v_1,v_2)] < U_{\mathrm{el}}[\max(v_1,v_2)] + U_{\mathrm{el}}[\min(v_1,v_2)] \le U_{\mathrm{el}}[v_1] + U_{\mathrm{el}}[v_2] = \frac{1}{2}K(E_1) + \frac{1}{2}K(E_2)$.
+Inducting on $N$ proves the right-hand inequality in~\eqref{eq:thm4c_sandwich}, strictly whenever at least two islands have positive capacity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:aniso_layer}]
+\emph{Part (a).}
+\textbf{(1)} Evaluating $G_{33}(\mathbf{x}) = \int_0^{2\pi}\frac{d\alpha}{(2\pi)^2}\gamma(\hat{\mathbf{q}})\int_0^\infty e^{i q|\mathbf{x}|\cos(\alpha-\theta_{\mathbf{x}})}\,dq$ with $\int_0^\infty e^{i q r\cos\psi}\,dq = \pi\delta(r\cos\psi) + i\,\mathrm{P.V.}(r\cos\psi)^{-1}$ and evenness $\gamma(-\hat{\mathbf{q}}) = \gamma(\hat{\mathbf{q}})$ selects the two orthogonal angles $\hat{\mathbf{q}} = \pm\hat{\mathbf{t}}$ ($\hat{\mathbf{t}} = \hat{\mathbf{e}}_3\times\hat{\mathbf{x}}$), giving $g(\hat{\mathbf{x}}) = \frac{1}{2\pi}\gamma(\hat{\mathbf{t}}) = \frac{1}{2\pi}[\mathbf{L}(\hat{\mathbf{t}})^{-1}]_{33} > 0$ (checking the isotropic limit $\frac{1}{2\pi}\cdot\frac{2}{E^*} = \frac{1}{\pi E^*}$).
+\textbf{(2)} Under $u_\lambda(\mathbf{x}) = u(\lambda\mathbf{x})$, $\widehat{u_\lambda}(\mathbf{q}) = \lambda^{-2}\hat{u}(\mathbf{q}/\lambda)$ and $\hat{\mathbf{q}}$ is invariant for $\lambda > 0$, so $U_{\mathrm{el}}^{\mathrm{aniso}}[u_\lambda] = \lambda^{-1} U_{\mathrm{el}}^{\mathrm{aniso}}[u]$. Hence Theorems~\ref{thm:virial}(a)--(d) (with directional $G_{\mathrm{loc}}(s) = \frac{1}{4}\gamma(\hat{\mathbf{n}}(s))K_I(s)^2$ \cite{BarberCiavarella2014}), Theorem~\ref{thm:pythagoras}(a), the identity~\eqref{eq:thm2b_id} and non-strict positive-projection ceiling~\eqref{eq:thm2b_pin} of Theorem~\ref{thm:pythagoras}(b), Theorem~\ref{thm:tabor}(a)(i)--(ii), and Theorem~\ref{thm:tabor}(b)(i)--(ii) carry over directly; and $\gamma(\hat{\mathbf{q}})^{-1} \ge E^*_{\min}/2$ gives $U_{\mathrm{el}}^{\mathrm{aniso}}[u] \ge U_{\mathrm{el}}^{\mathrm{iso}}(E^*_{\min})[u]$, proving the inequalities of Theorem~\ref{thm:rough}(a)--(b) and $K_{\mathrm{aniso}}(\Omega) \ge 2 E^*_{\min}\sqrt{A/\pi}$ in Theorem~\ref{thm:rough}(c).
+\textbf{(3)} Expressing $U_{\mathrm{el}}^{\mathrm{aniso}}[u] = \frac{1}{4}\iint_{\mathbb{R}^2\times\mathbb{R}^2}|u(\mathbf{x})-u(\mathbf{y})|^2\frac{k(\hat{\mathbf{z}})}{|\mathbf{z}|^3}\,d^2\mathbf{x}\,d^2\mathbf{y}$ ($\mathbf{z} = \mathbf{x} - \mathbf{y}$) with $k(\hat{\mathbf{z}}) = \frac{1}{2\pi}(f''(\theta_{\mathbf{z}}-\frac{\pi}{2}) + f(\theta_{\mathbf{z}}-\frac{\pi}{2}))$, convexity of $|\mathbf{q}|f(\theta)$ is equivalent to $f''+f \ge 0$, i.e.\ $k(\hat{\mathbf{z}}) \ge 0$. By Beurling--Deny Markov contraction ($U_{\mathrm{el}}^{\mathrm{aniso}}[\min(v,1)] \le U_{\mathrm{el}}^{\mathrm{aniso}}[v]$), the capacitary potential satisfies $0 \le v_\Omega \le 1$ and $\sigma_\Omega \ge 0$ on every bounded $\Omega$. With $\sigma_\Omega \ge 0$ and $G_{33} > 0$, the nonnegative-square algebra of Theorem~\ref{thm:jkr_ellipsoid}(a) and the capacity cross-talk deficit~\eqref{eq:thm2d_subadd} hold directly, and scaling $K_{\mathrm{aniso}}(D_{a_0 N^{-1/2}}) = N^{-1/2} K_{\mathrm{aniso}}(D_{a_0})$ gives $F_{\mathrm{EB}}^{\mathrm{aniso}}(\Omega) < N^{1/4} F_{\mathrm{EB}}^{\mathrm{aniso}}(D_{a_0})$.
+
+\emph{Part (b).}
+\textbf{(1)} By dimensional homogeneity of 3D linear elasticity on $\mathbb{R}^2 \times (0, H)$, rescaling $(\mathbf{x}, z) \mapsto (\lambda\mathbf{x}, \lambda z)$ yields $U_{\mathrm{el}}^{(H)}[u_\lambda] = \lambda^{-1} U_{\mathrm{el}}^{(\lambda H)}[u]$, and $\lambda \mapsto u_\lambda$ is strongly continuous in $\mathcal{V}_H$ (since $\int |\mathbf{q}|^{-2}|\widehat{u_\lambda}(\mathbf{q})|^2\,d^2\mathbf{q} = \lambda^{-4}\int |\mathbf{k}|^{-2}|\hat{u}(\mathbf{k})|^2\,d^2\mathbf{k}$, preserving $\dot{H}^{-1}(\mathbb{R}^2)$ and $\int u_\lambda = \lambda^{-2}\int u = 0$ in the incompressible bonded case).
+\textbf{(2)} Differentiating at $\lambda = 1$ gives $\frac{d}{d\lambda} U_{\mathrm{el}}^{(H)}[u_\lambda]\big|_{\lambda=1} = -U_{\mathrm{el}}^{(H)}[u] + H\partial_H U_{\mathrm{el}}^{(H)}[u]\big|_u$. For isotropic bonded $\nu = \tfrac{1}{2}$ layers, testing against mean-zero variations $\eta \in C_c^\infty(\mathbb{R}^2) \subset \mathcal{V}_H$ gives $p + \phi'(g) = c \in \mathbb{R}$, and far-field decay $p(\mathbf{x}), \phi'(g(\mathbf{x})) \to 0$ as $|\mathbf{x}|\to\infty$ forces $c = 0$, so $p = -\phi'(g)$. Combining with the cohesive derivative from Theorem~\ref{thm:virial}(a) Steps~3--4 yields the equality in~\eqref{eq:thm6b_vir}.
+\textbf{(3)} For Case~(i) (bonded rigid backing, arbitrary 21-constant anisotropy), pulling back compressible fields on $\Omega_H$ to the fixed slab $\Omega_1 = \mathbb{R}^2 \times (0, 1)$ via $z = H\zeta$ renders the strain energy quadratic with smooth $H$-dependent coefficients ($H$, $1$, $H^{-1}$) on a fixed Hilbert space, so the Envelope Theorem guarantees $C^1$ differentiability of $H \mapsto U_{\mathrm{el}}^{(H)}[u]$. For incompressible bonded layers ($\nu = \tfrac{1}{2}$, $\nabla\cdot\mathbf{w} = 0$), the divergence-preserving Piola pullback $(\tilde{w}_x, \tilde{w}_y, \tilde{w}_z)(\mathbf{x},\zeta) \equiv (H w_x, H w_y, w_z)(\mathbf{x}, H\zeta)$ makes both $\partial_x\tilde{w}_x + \partial_y\tilde{w}_y + \partial_\zeta\tilde{w}_z = H(\nabla\cdot\mathbf{w}) = 0$ and the boundary traces $\tilde{w}_z(\cdot,0) = u$, $\tilde{\mathbf{w}}(\cdot,1) = \mathbf{0}$ completely independent of $H$, with smooth Laurent-polynomial coefficients ($H, H^{-1}, H^{-3}$) in the quadratic strain energy, again proving $C^1$ differentiability by the Envelope Theorem. Moreover, for any $H_2 > H_1 > 0$, extending the minimizer $\mathbf{w}^{(H_1)} \in H^1(\Omega_{H_1}; \mathbb{R}^3)$ (which vanishes at $z = H_1$) by $\mathbf{0}$ on $\mathbb{R}^2 \times [H_1, H_2)$ yields an $H^1$-admissible 3D field $\mathbf{w}_{\mathrm{ext}}$ on $\Omega_{H_2}$ with identical surface trace $u$, identical strain energy, and preserved weak incompressibility $\nabla\cdot\mathbf{w}_{\mathrm{ext}} = 0$ when $\nu = \tfrac{1}{2}$; by minimum potential energy, $U_{\mathrm{el}}^{(H_2)}[u] \le U_{\mathrm{el}}^{(H_1)}[u]$, proving $\partial_H U_{\mathrm{el}}^{(H)}[u]\big|_u \le 0$.
+\textbf{(4)} Direct differentiation of~\eqref{eq:thm6b_phi} gives both closed-form negative derivatives in~\eqref{eq:thm6b_dphi} (since $\kappa\sinh(2\xi) - 2\xi > 0$ and $\kappa^2 - 1 + 4\xi^2 > 0$ for all $\kappa \in [1, 7)$ and $\xi > 0$, and because $|\xi\Phi'_{\mathrm{fric}}(\xi)| \le C\,\Phi_{\mathrm{fric}}(\xi)$ and $|\xi\Phi'_{\mathrm{bond}}(\xi)| \le C\,\Phi_{\mathrm{bond}}(\xi)$ uniformly for all $\xi > 0$, dominated convergence directly justifies $C^1$ differentiation of $H \mapsto U_{\mathrm{el}}^{(H)}[u]$ under the Fourier integral on $\mathcal{V}_H$ in both Cases~(i) and~(ii)), proving $H\partial_H U_{\mathrm{el}}^{(H)}[u]\big|_u < 0$ strictly for every nonzero $u \in \mathcal{V}_H$.
+\end{proof}
+
+\section{Numerical Discretizations and Mesh-Convergence Verification}
+\label{app:numerics}
+
+This appendix records the numerical discretizations, quadrature rules, solver tolerances, exact residuals, and five-grid convergence data underlying Section~\ref{sec:numerics}.
+
+\subsection*{Cohesive, finite-layer, Signorini, periodic, and anisotropic solvers (Section~\ref{sec:suite_a})}
+For the axisymmetric Tabor transition, we use a graded $420$-panel radial mesh reaching $R_{\max} = 35$ with panel edges $r_k = R_{\max}(0.04\xi_k + 0.16\xi_k^2 + 0.80\xi_k^4)$ ($\xi_k = k/420$). Axisymmetric kernel integrals use 16-point Gauss--Legendre quadrature on diagonal and near-neighbor panels ($|i-j| \le 2$) and 8-point Gauss--Legendre quadrature on far panels ($|i-j| > 2$). We solve cohesive equilibria by Newton--Raphson to residual tolerance $10^{-11}$ across $\mu_T \in \{0.05, 0.15, 0.3, 0.5, 0.8, 1.2, 1.8, 2.5, 3.5\}$, using $w = (\mu_T^3 E^{*2} z_{0,\mathrm{eff}}^3/R)^{1/2}$, loading $d \in [-0.02, 0.04]$ in 15 steps and retracting to $d = -0.35$ in 160 steps. Peak relative virial residuals (normalized by $|2U_{\mathrm{adh}}|$) span $[2.64 \times 10^{-6}, 6.70 \times 10^{-5}]$ for Morse (all-step max $7.64 \times 10^{-5}$), $[2.93 \times 10^{-6}, 3.45 \times 10^{-5}]$ for soft-exponential (all-step max $3.95 \times 10^{-5}$), and $[8.21 \times 10^{-6}, 4.05 \times 10^{-4}]$ for LJ~9--3 (all-step max $1.53 \times 10^{-3}$).
+
+For finite-thickness layers, we use $M = 180$ Bessel--Hankel modes with $N_r = 360$ Gauss--Legendre radial quadrature points on $r \in [0, R_{\max}]$ ($R_{\max} = 12$, Dirichlet truncation $u(R_{\max}) = 0$, restricting wavenumbers to $q_m \ge q_1 = j_{0,1}/12 = 0.2004 > 0$ to regularize the $q = 0$ incompressible singularity) at Newton tolerance $10^{-12}$. Relative layer virial residuals are $9.85 \times 10^{-15}$ (frictionless, $H/R = 0.25$), $9.27 \times 10^{-15}$ (bonded $\nu = 0.3$, $H/R = 0.5$), and $1.04 \times 10^{-14}$ (bonded $\nu = 0.5$, $H/R = 0.5$), rising smoothly to $6.24 \times 10^{-6}$, $2.23 \times 10^{-5}$, and $3.91 \times 10^{-4}$ at $H/R = 5.0$ from the finite box $R_{\max} = 12$.
+
+For Signorini contact, we use active-set projected axisymmetric BEM ($N_r = 300$, polynomial radial grading to $R_{\max} = 3$, $E^* = 1$) at $d \in \{0.25, 0.20, 0.15\}$ for $\alpha \in \{1, 2, 3\}$ (virial residuals $3.47 \times 10^{-5}\text{--}1.10 \times 10^{-4}$). For periodic cells on $\mathbb{T}_L^2$, we use $N = 128$ Fourier points ($w = 1$, $z_0 = 0.15$, $E^* = 1$, zero net load), minimized via L-BFGS-B to gradient tolerance $10^{-13}$ and function tolerance $10^{-15}$ (residuals $2.49 \times 10^{-12}\text{--}4.65 \times 10^{-8}$). For cohesive flat punches, we use $N_r = 140$ cosine-clustered panels on $r \le a = 1$ ($E^* = 1$, $w = 0.01$, $\sigma_0 = \sqrt{8 E^* w/(\pi a_c)}$, $z_0 = w/(2\sigma_0)$, Newton tolerance $10^{-10}$). For 21-constant anisotropic crystals, we evaluate $\mathbf{L}(\hat{\mathbf{q}})$ via 180-angle quadrature and periodic FFT spectral differentiation on $256$ angles (verified to $< 3 \times 10^{-11}$ against $512$ angles), and solve the free-space 2D Morse cohesive problem on a $64^2$ padded $128^2$ grid ($L = 12$, $h = \frac{x^2}{6} + \frac{y^2}{4}$, $w = 0.04$, $z_0 = 0.40$, $d = -0.05$, L-BFGS-B gradient tolerance $10^{-12}$) with the $\langle\gamma\rangle$-normalized anisotropic kernel $\tilde{G}_{33}(\mathbf{x}) = \gamma(\hat{\mathbf{t}})/(2\pi\langle\gamma\rangle|\mathbf{x}|)$ (interpolated across 256 angles) and isotropic-average square-cell diagonal $4\operatorname{arsinh}(1)\langle g\rangle\Delta x$.
+
+\subsection*{Spectral BEM and free-boundary 2D BEM (Sections~\ref{sec:suite_b}--\ref{sec:suite_c})}
+For pinned annuli, we use an $M = 80$ Chebyshev--log spectral expansion ($N_q = 161$ quadrature points) on $b/a \in [10^{-4}, 0.99]$. For multi-fibril arrays, we compute stiffness on $384^2$ padded FFT-CG grids (CG tolerance $10^{-8}$) and solve the oblate-spheroidal spectral BEM with truncation/quadrature orders $(L_{\max}, n_\sigma, n_\theta) = (8, 16, 32)$ for $N = 4$, $(6, 12, 24)$ for $N = 9$, and $(7, 12, 24)$ for $N = 64$ (360 perimeter points per disk; raising $L_{\max}$ from $7$ to $9$ at $N = 64, \phi_f \ge 0.50$ shifts $F_{\mathrm{pin}}/F_{\mathrm{Kendall}}$ by $\le 0.0014$ and $G_{\min}/G_{\max}$ by $\le 0.0004$).
+
+For free-boundary 2D BEM, we set $E^* = 1$, $R_e = 1$, $w = 0.04$, domain $L = 4$, and unload $d \in [0.00, -0.16]$ over 41 uniform load points ($\Delta d = 0.004$), with CG tolerance $10^{-6}$ during monotone peeling and $10^{-8}$ at equilibrium until zero violating pixels remain. Full five-grid convergence is reported in Table~\ref{tab:bem_conv}. For the 3D corrugated-ellipsoid virial convergence check, we minimize the 2D Morse energy on $128^2, 256^2, 512^2$ grids ($2N \times 2N$ zero-padded) via L-BFGS-B (gradient tolerance $10^{-12}$, function tolerance $10^{-15}$).
+
+\subsection*{Self-affine rough surfaces and \texorpdfstring{$N = 1024$}{N = 1024} calibration (Section~\ref{sec:suite_d})}
+We draw deterministic Gaussian white-noise realizations on $N_0 = 256^2$ using the PCG64 generator (seeds $1003, 1005, 1008$ for $H = 0.3, 0.5, 0.8$), filter on the Fourier annulus $q \in [4, q_{\max}]\cdot(2\pi/L)$ with amplitude $\propto (q/q_{\min})^{-(1+H)}$, normalize to $h_{\mathrm{rms}} = 0.01 L$ at $q_{\max} = 12$, and spectrally zero-pad to $N = 512$ ($1024^2$-padded FFT). The fixed 25\% multi-asperity patch is the lower-quartile excursion set $\{h_{q_{\max}=12} \le Q_{0.25}(h_{q_{\max}=12})\}$ inside $|x|,|y| \le 0.36 L$; the conformal disk is $r \le 0.30 L$. The Gagliardo integral $U_{\mathrm{Gag}}$ includes the exact Ewald--Madelung self-cell gradient correction $\frac{E^*}{16\pi} C_{\mathrm{self}}\,\Delta x^3 \sum_{\mathbf{x}_i\in\Omega}|\nabla h(\mathbf{x}_i)|^2$ ($C_{\mathrm{self}} = 1.95013246$, calibrated to $2.8 \times 10^{-5}$ on the exact sphere integral $\frac{2E^* a^5}{45 R^2}$ and agreeing to $0.054\%$ with $N = 1024$ at $H = 0.3, q_{\max} = 96$). Direct $N = 1024$ BEM calibration at $H = 0.3, q_{\max} = 96$ shows a modest $+1.16\%$ finite-grid bias in $N = 512$ discrete $U_{\mathrm{rough}}$ on the full disk and $+0.32\%$ on identical geometric pixels ($+0.65\%$ on the $N = 1024$ quantile patch) for the fixed 25\% patch, confirming $U_{\mathrm{rough}} \ge U_{\mathrm{Gag}}$ cleanly at $N = 1024$ ($U_{\mathrm{Gag}}/U_{\mathrm{rough}} = 0.8858$ full disk, $0.6717/0.6742$ partial patch).
+
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\caption{Five-grid Pohrt--Popov free-boundary 2D BEM convergence ($c_{\mathrm{sq}} = 0.473201$, $L = 4$, $w = 0.04$, $R_e = 1$) for the sphere ($R_1/R_2 = 1$; exact $a_{\mathrm{JKR}} = 0.5209$, $N=512$ area-equivalent radius $a_{\mathrm{area}} = 0.5206$, outer pixel radius $a_{\mathrm{out}} = 0.5234$) and elongated ellipsoid ($R_1/R_2 = 10$). Forces are normalized by $\frac{3}{2}\pi w R_e$; $b_{\mathrm{px}}$ is the semi-minor pixel count, and $A/(\pi a_{\mathrm{out}} b_{\mathrm{out}})$ measures non-elliptical patch squaring relative to outer semi-axes $a_{\mathrm{out}}, b_{\mathrm{out}}$.}
+\label{tab:bem_conv}
+\begin{tabular}{ccccccccc}
+\toprule
+$R_1/R_2$ & $N$ & $\Delta x$ & $F_{\mathrm{BEM}}^{\mathrm{raw}}$ & $\mathcal{B}_2(\Omega^*)$ & $F_{\mathrm{BEM}}^{\mathrm{raw}} - \mathcal{B}_2(\Omega^*)$ & $F_{\mathrm{BEM}}^{\mathrm{norm}}$ & $b_{\mathrm{px}}$ & $A/(\pi a_{\mathrm{out}} b_{\mathrm{out}})$ \\
+\midrule
+1  & 128 & 0.03125 & 1.0870 & 1.0107 & $+0.0763$ & 1.0000 & 17 & 0.9604 \\
+1  & 192 & 0.02083 & 1.0670 & 1.0070 & $+0.0600$ & 1.0000 & 25 & 0.9982 \\
+1  & 256 & 0.01562 & 1.0541 & 1.0053 & $+0.0488$ & 1.0000 & 33 & 1.0043 \\
+1  & 384 & 0.01042 & 1.0364 & 1.0028 & $+0.0336$ & 1.0000 & 50 & 0.9865 \\
+1  & 512 & 0.00781 & 1.0277 & 1.0019 & $+0.0258$ & 1.0000 & 67 & 0.9890 \\
+\midrule
+10 & 128 & 0.03125 & 1.0582 & 0.9875 & $+0.0707$ & 0.9735 &  9 & 0.9952 \\
+10 & 192 & 0.02083 & 1.0386 & 0.9815 & $+0.0571$ & 0.9734 & 13 & 1.0214 \\
+10 & 256 & 0.01562 & 1.0198 & 0.9792 & $+0.0406$ & 0.9675 & 18 & 1.0239 \\
+10 & 384 & 0.01042 & 1.0022 & 0.9717 & $+0.0305$ & 0.9670 & 26 & 1.0290 \\
+10 & 512 & 0.00781 & 0.9928 & 0.9725 & $+0.0203$ & 0.9660 & 35 & 1.0358 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\clearpage
+\begin{thebibliography}{42}
+\raggedright
+
+\bibitem{AlmgrenLieb1989}
+Frederick~J. Almgren, Jr. and Elliott~H. Lieb.
+\newblock Symmetric decreasing rearrangement is sometimes continuous.
+\newblock {\em Journal of the American Mathematical Society}, 2(4):683--773, 1989.
+\newblock \href{https://doi.org/10.1090/S0894-0347-1989-1002633-4}{doi:10.1090/S0894-0347-1989-1002633-4}
+
+\bibitem{Arzt2003}
+Eduard Arzt, Stanislav Gorb, and Ralph Spolenak.
+\newblock From micro to nano contacts in biological attachment devices.
+\newblock {\em Proceedings of the National Academy of Sciences}, 100(19):10603--10606, 2003.
+\newblock \href{https://doi.org/10.1073/pnas.1534701100}{doi:10.1073/pnas.1534701100}
+
+\bibitem{Barber2003}
+J.~R. Barber.
+\newblock Bounds on the electrical resistance between contacting elastic rough bodies.
+\newblock {\em Proceedings of the Royal Society of London A}, 459(2029):53--66, 2003.
+\newblock \href{https://doi.org/10.1098/rspa.2002.1038}{doi:10.1098/rspa.2002.1038}
+
+\bibitem{BarberCiavarella2014}
+J.~R. Barber and M.~Ciavarella.
+\newblock {JKR} solution for an anisotropic half space.
+\newblock {\em Journal of the Mechanics and Physics of Solids}, 64:367--376, 2014.
+\newblock \href{https://doi.org/10.1016/j.jmps.2013.12.002}{doi:10.1016/j.jmps.2013.12.002}
+
+\bibitem{BarnettLothe1975}
+D.~M. Barnett and J.~Lothe.
+\newblock Line force loadings on anisotropic half-spaces and wedges.
+\newblock {\em Physica Norvegica}, 8(1):13--22, 1975.
+
+\bibitem{Boussinesq1885}
+Joseph Boussinesq.
+\newblock {\em Application des potentiels {\`a} l'{\'e}tude de l'{\'e}quilibre et du mouvement des solides {\'e}lastiques}.
+\newblock Gauthier-Villars, Paris, 1885.
+
+\bibitem{BudianskyRice1973}
+B.~Budiansky and J.~R. Rice.
+\newblock Conservation laws and energy-release rates.
+\newblock {\em Journal of Applied Mechanics}, 40(1):201--203, 1973.
+\newblock \href{https://doi.org/10.1115/1.3422926}{doi:10.1115/1.3422926}
+
+\bibitem{Ciavarella2018}
+Michele Ciavarella.
+\newblock A very simple estimate of adhesion of hard solids with rough surfaces based on a bearing area model.
+\newblock {\em Meccanica}, 53:241--250, 2018.
+\newblock \href{https://doi.org/10.1007/s11012-017-0701-6}{doi:10.1007/s11012-017-0701-6}
+
+\bibitem{Dalvi2019}
+Siddhesh Dalvi, Abhijeet Gujrati, Subarna~R. Khanal, Lars Pastewka, Ali Dhinojwala, and Tevis D.~B. Jacobs.
+\newblock Linking energy loss in soft adhesion to surface roughness.
+\newblock {\em Proceedings of the National Academy of Sciences}, 116(51):25484--25490, 2019.
+\newblock \href{https://doi.org/10.1073/pnas.1913126116}{doi:10.1073/pnas.1913126116}
+
+\bibitem{Derjaguin1934}
+B.~Derjaguin.
+\newblock Untersuchungen {\"u}ber die {Reibung} und {Adh{\"a}sion}, {IV}.
+\newblock {\em Kolloid-Zeitschrift}, 69(2):155--164, 1934.
+\newblock \href{https://doi.org/10.1007/BF01433225}{doi:10.1007/BF01433225}
+
+\bibitem{DMT1975}
+B.~V. Derjaguin, V.~M. Muller, and Yu.~P. Toporov.
+\newblock Effect of contact deformations on the adhesion of particles.
+\newblock {\em Journal of Colloid and Interface Science}, 53(2):314--326, 1975.
+\newblock \href{https://doi.org/10.1016/0021-9797(75)90018-1}{doi:10.1016/0021-9797(75)90018-1}
+
+\bibitem{DiNezza2012}
+Eleonora Di~Nezza, Giampiero Palatucci, and Enrico Valdinoci.
+\newblock Hitchhiker's guide to the fractional {Sobolev} spaces.
+\newblock {\em Bulletin des Sciences Math{\'e}matiques}, 136(5):521--573, 2012.
+\newblock \href{https://doi.org/10.1016/j.bulsci.2011.12.004}{doi:10.1016/j.bulsci.2011.12.004}
+
+\bibitem{FallJarohs2015}
+Mouhamed~Moustapha Fall and Sven Jarohs.
+\newblock Overdetermined problems with fractional {Laplacian}.
+\newblock {\em ESAIM: Control, Optimisation and Calculus of Variations}, 21(4):924--938, 2015.
+\newblock \href{https://doi.org/10.1051/cocv/2014048}{doi:10.1051/cocv/2014048}
+
+\bibitem{FrankSeiringer2008}
+Rupert~L. Frank and Robert Seiringer.
+\newblock Non-linear ground state representations and sharp {Hardy} inequalities.
+\newblock {\em Journal of Functional Analysis}, 255(12):3407--3430, 2008.
+\newblock \href{https://doi.org/10.1016/j.jfa.2008.05.015}{doi:10.1016/j.jfa.2008.05.015}
+
+\bibitem{FullerTabor1975}
+K.~N.~G. Fuller and D.~Tabor.
+\newblock The effect of surface roughness on the adhesion of elastic solids.
+\newblock {\em Proceedings of the Royal Society of London A}, 345(1642):327--342, 1975.
+\newblock \href{https://doi.org/10.1098/rspa.1975.0138}{doi:10.1098/rspa.1975.0138}
+
+\bibitem{GaoYao2004}
+Huajian Gao and Haimin Yao.
+\newblock Shape insensitive optimal adhesion of nanoscale fibrillar structures.
+\newblock {\em Proceedings of the National Academy of Sciences}, 101(21):7851--7856, 2004.
+\newblock \href{https://doi.org/10.1073/pnas.0400757101}{doi:10.1073/pnas.0400757101}
+
+\bibitem{Giudici2025}
+Andrea Giudici, Dominic Vella, and Ian~M. Griffiths.
+\newblock Mechanics of elliptical {JKR}-type adhesive contact.
+\newblock {\em Journal of Physics D: Applied Physics}, 58(8):085301, 2025.
+\newblock Published online Dec. 2024. \href{https://doi.org/10.1088/1361-6463/ad983f}{doi:10.1088/1361-6463/ad983f}
+
+\bibitem{HeLiPopov2022}
+Xin He, Qiang Li, and Valentin~L. Popov.
+\newblock Strength of adhesive contact between a rough fibrillar structure and an elastic body: influence of fibrillar stiffness.
+\newblock {\em The Journal of Adhesion}, 98(12):1820--1833, 2022.
+\newblock \href{https://doi.org/10.1080/00218464.2021.1939017}{doi:10.1080/00218464.2021.1939017}
+
+\bibitem{Hertz1882}
+Heinrich Hertz.
+\newblock Ueber die {Ber{\"u}hrung} fester elastischer {K{\"o}rper}.
+\newblock {\em Journal f{\"u}r die reine und angewandte Mathematik}, 92:156--171, 1882.
+\newblock \href{https://doi.org/10.1515/crll.1882.92.156}{doi:10.1515/crll.1882.92.156}
+
+\bibitem{JacobsJungePastewka2017}
+Tevis D.~B. Jacobs, Till Junge, and Lars Pastewka.
+\newblock Quantitative characterization of surface topography using spectral analysis.
+\newblock {\em Surface Topography: Metrology and Properties}, 5(1):013001, 2017.
+\newblock \href{https://doi.org/10.1088/2051-672X/aa51f8}{doi:10.1088/2051-672X/aa51f8}
+
+\bibitem{Johnson1985}
+K.~L. Johnson.
+\newblock {\em Contact Mechanics}.
+\newblock Cambridge University Press, Cambridge, 1985.
+\newblock \href{https://doi.org/10.1017/CBO9781139171731}{doi:10.1017/CBO9781139171731}
+
+\bibitem{JohnsonGreenwood2005}
+K.~L. Johnson and J.~A. Greenwood.
+\newblock An approximate {JKR} theory for elliptical contacts.
+\newblock {\em Journal of Physics D: Applied Physics}, 38(7):1042--1046, 2005.
+\newblock \href{https://doi.org/10.1088/0022-3727/38/7/012}{doi:10.1088/0022-3727/38/7/012}
+
+\bibitem{JKR1971}
+K.~L. Johnson, K.~Kendall, and A.~D. Roberts.
+\newblock Surface energy and the contact of elastic solids.
+\newblock {\em Proceedings of the Royal Society of London A}, 324(1558):301--313, 1971.
+\newblock \href{https://doi.org/10.1098/rspa.1971.0141}{doi:10.1098/rspa.1971.0141}
+
+\bibitem{Kendall1971}
+K.~Kendall.
+\newblock The adhesion and surface energy of elastic solids.
+\newblock {\em Journal of Physics D: Applied Physics}, 4(8):1186--1195, 1971.
+\newblock \href{https://doi.org/10.1088/0022-3727/4/8/320}{doi:10.1088/0022-3727/4/8/320}
+
+\bibitem{KnowlesSternberg1972}
+James~K. Knowles and Eli Sternberg.
+\newblock On a class of conservation laws in linearized and finite elastostatics.
+\newblock {\em Archive for Rational Mechanics and Analysis}, 44:187--211, 1972.
+\newblock \href{https://doi.org/10.1007/BF00250778}{doi:10.1007/BF00250778}
+
+\bibitem{LiPopov2020}
+Qiang Li and Valentin~L. Popov.
+\newblock A numerical study of {JKR}-type adhesive contact of ellipsoids.
+\newblock {\em Journal of Physics D: Applied Physics}, 53(33):335303, 2020.
+\newblock \href{https://doi.org/10.1088/1361-6463/ab85e9}{doi:10.1088/1361-6463/ab85e9}
+
+\bibitem{Maugis1992}
+Daniel Maugis.
+\newblock Adhesion of spheres: The {JKR}--{DMT} transition using a {Dugdale} model.
+\newblock {\em Journal of Colloid and Interface Science}, 150(1):243--269, 1992.
+\newblock \href{https://doi.org/10.1016/0021-9797(92)90285-T}{doi:10.1016/0021-9797(92)90285-T}
+
+\bibitem{MaugisBarquins1983}
+D.~Maugis and M.~Barquins.
+\newblock Adhesive contact of sectionally smooth-ended punches on elastic half-spaces: theory and experiment.
+\newblock {\em Journal of Physics D: Applied Physics}, 16(10):1843--1874, 1983.
+\newblock \href{https://doi.org/10.1088/0022-3727/16/10/010}{doi:10.1088/0022-3727/16/10/010}
+
+\bibitem{Muser2017}
+Martin~H. M{\"u}ser, Wolf~B. Dapp, Romain Bugnicourt, Philippe Sainsot, Nicolas Lesaffre, Ton~A. Lubrecht, Bo~N.~J. Persson, Kathryn Harris, Alexander Bennett, Kyle Schulze, Sean Rohde, Peter Ifju, W.~Gregory Sawyer, Thomas Angelini, Hossein Ashtari~Esfahani, Mahmoud Kadkhodaei, Saleh Akbarzadeh, Jiunn-Jong Wu, Georg Vorlaufer, Andr{\'a}s Vernes, Soheil Solhjoo, Antonis~I. Vakis, Robert~L. Jackson, Yang Xu, Jeffrey Streator, Amir Rostami, Daniele Dini, Simon Medina, Giuseppe Carbone, Francesco Bottiglione, Luciano Afferrante, Joseph Monti, Lars Pastewka, Mark~O. Robbins, and James~A. Greenwood.
+\newblock Meeting the contact-mechanics challenge.
+\newblock {\em Tribology Letters}, 65:118, 2017.
+\newblock \href{https://doi.org/10.1007/s11249-017-0900-2}{doi:10.1007/s11249-017-0900-2}
+
+\bibitem{PastewkaRobbins2014}
+Lars Pastewka and Mark~O. Robbins.
+\newblock Contact between rough surfaces and a criterion for macroscopic adhesion.
+\newblock {\em Proceedings of the National Academy of Sciences}, 111(9):3298--3303, 2014.
+\newblock \href{https://doi.org/10.1073/pnas.1320846111}{doi:10.1073/pnas.1320846111}
+
+\bibitem{Persson2002}
+B.~N.~J. Persson.
+\newblock Adhesion between an elastic body and a randomly rough hard surface.
+\newblock {\em The European Physical Journal E}, 8:385--401, 2002.
+\newblock \href{https://doi.org/10.1140/epje/i2002-10025-1}{doi:10.1140/epje/i2002-10025-1}
+
+\bibitem{PerssonTosatti2001}
+B.~N.~J. Persson and E.~Tosatti.
+\newblock The effect of surface roughness on the adhesion of elastic solids.
+\newblock {\em The Journal of Chemical Physics}, 115(12):5597--5610, 2001.
+\newblock \href{https://doi.org/10.1063/1.1398300}{doi:10.1063/1.1398300}
+
+\bibitem{PohrtPopov2015}
+Roman Pohrt and Valentin~L. Popov.
+\newblock Adhesive contact simulation of elastic solids using local mesh-dependent detachment criterion in boundary elements method.
+\newblock {\em Facta Universitatis, Series: Mechanical Engineering}, 13(1):3--10, 2015.
+
+\bibitem{PolyaSzego1951}
+George P{\'o}lya and Gabor Szeg{\"o}.
+\newblock {\em Isoperimetric Inequalities in Mathematical Physics}.
+\newblock Princeton University Press, Princeton, NJ, 1951.
+\newblock \href{https://doi.org/10.1515/9781400882663}{doi:10.1515/9781400882663}
+
+\bibitem{RosOtonSerra2014}
+Xavier Ros-Oton and Joaquim Serra.
+\newblock The {Pohozaev} identity for the fractional {Laplacian}.
+\newblock {\em Archive for Rational Mechanics and Analysis}, 213(2):587--628, 2014.
+\newblock \href{https://doi.org/10.1007/s00205-014-0740-2}{doi:10.1007/s00205-014-0740-2}
+
+\bibitem{RosOtonSerraValdinoci2017}
+Xavier Ros-Oton, Joaquim Serra, and Enrico Valdinoci.
+\newblock Pohozaev identities for anisotropic integrodifferential operators.
+\newblock {\em Communications in Partial Differential Equations}, 42(8):1290--1321, 2017.
+\newblock \href{https://doi.org/10.1080/03605302.2017.1349148}{doi:10.1080/03605302.2017.1349148}
+
+\bibitem{SoaveValdinoci2019}
+Nicola Soave and Enrico Valdinoci.
+\newblock Overdetermined problems for the fractional {Laplacian} in exterior and annular sets.
+\newblock {\em Journal d'Analyse Math{\'e}matique}, 137(1):101--134, 2019.
+\newblock \href{https://doi.org/10.1007/s11854-018-0067-2}{doi:10.1007/s11854-018-0067-2}
+
+\bibitem{Spolenak2005}
+Ralph Spolenak, Stanislav Gorb, Huajian Gao, and Eduard Arzt.
+\newblock Effects of contact shape on the scaling of biological attachments.
+\newblock {\em Proceedings of the Royal Society A}, 461(2054):305--319, 2005.
+\newblock \href{https://doi.org/10.1098/rspa.2004.1326}{doi:10.1098/rspa.2004.1326}
+
+\bibitem{Szego1930}
+Gabor Szeg{\"o}.
+\newblock {\"U}ber einige {Extremalaufgaben} der {Potentialtheorie}.
+\newblock {\em Mathematische Zeitschrift}, 31:583--593, 1930.
+\newblock \href{https://doi.org/10.1007/BF01246436}{doi:10.1007/BF01246436}
+
+\bibitem{Tabor1977}
+D.~Tabor.
+\newblock Surface forces and surface interactions.
+\newblock {\em Journal of Colloid and Interface Science}, 58(1):2--13, 1977.
+\newblock \href{https://doi.org/10.1016/0021-9797(77)90366-6}{doi:10.1016/0021-9797(77)90366-6}
+
+\bibitem{WillertLiPopov2016}
+Emanuel Willert, Qiang Li, and Valentin~L. Popov.
+\newblock The {JKR}-adhesive normal contact problem of axisymmetric rigid punches with a flat annular shape or concave profiles.
+\newblock {\em Facta Universitatis, Series: Mechanical Engineering}, 14(3):281--292, 2016.
+\newblock \href{https://doi.org/10.22190/FUME1603281W}{doi:10.22190/FUME1603281W}
+
+\bibitem{Willis1966}
+J.~R. Willis.
+\newblock Hertzian contact of anisotropic bodies.
+\newblock {\em Journal of the Mechanics and Physics of Solids}, 14(3):163--176, 1966.
+\newblock \href{https://doi.org/10.1016/0022-5096(66)90036-6}{doi:10.1016/0022-5096(66)90036-6}
+
+\end{thebibliography}
+
+\end{document}
